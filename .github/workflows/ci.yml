@@ -258,6 +258,15 @@ jobs:
           # Uncomment this to run Behat tests using the Moodle App.
           # MOODLE_APP: 'true'
 
+      # The backup code of Moodle 4.0 strips control characters with an expression that current PCRE2 versions refuse to
+      # compile ("digits missing after \x"), so every backup fails there. Moodle 4.1 wrote it with two digits; this does the same.
+      - name: Make the backups of Moodle 4.0 work with the current PCRE2
+        if: matrix.moodle-branch == 'MOODLE_400_STABLE'
+        run: |
+          file=moodle/backup/util/xml/xml_writer.class.php
+          sed -i 's/\[\\x-\\x8\\xb-\\xc\\xe-/[\\x00-\\x08\\x0b-\\x0c\\x0e-/' "$file"
+          grep -qF '[\x00-\x08\x0b-\x0c\x0e-\x1f\x7f]' "$file"
+
       - name: PHP Lint
         if: ${{ !cancelled() }}
         run: moodle-plugin-ci phplint
