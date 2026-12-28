@@ -26,8 +26,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_autograder';
-$plugin->version = 2026112401;
+$plugin->version = 2026112402;
 $plugin->requires = 2022041900;
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = '1.3.1-m400';
+$plugin->release = '1.3.2-m400';
 $plugin->supported = [400, 502];
