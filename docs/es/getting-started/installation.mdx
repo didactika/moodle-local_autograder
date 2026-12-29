@@ -1,0 +1,58 @@
+---
+title: Instalación
+summary: Requisitos, y cómo instalar, actualizar y desinstalar el plugin.
+order: 10
+---
+
+Esta página es para administradores del sitio.
+
+## Requisitos
+
+- Moodle 5.3, con PHP 8.3 o posterior.
+- Moodle 4.0 a 5.2 tienen una línea propia. Consulta [Compatibilidad](page:reference/compatibility).
+- El cron cada minuto: cada calificación la da una tarea. Consulta [Cron](https://docs.moodle.org/es/Cron) en la documentación de Moodle.
+
+Instala con él el [informe de Autograder](https://github.com/didactika/moodle-report_autograder), para ver lo que se decidió.
+
+## Instalar
+
+<Tabs>
+  <TabItem label="Desde una versión publicada">
+
+1. Descarga el ZIP `-m503` más reciente de las [versiones publicadas](https://github.com/didactika/moodle-local_autograder/releases).
+2. Ve a **Administración del sitio > Extensiones > Instalar extensiones** y elige el ZIP.
+3. Pulsa **Instalar extensión desde el archivo ZIP** y sigue las indicaciones.
+4. Haz lo mismo con el ZIP del [informe](https://github.com/didactika/moodle-report_autograder/releases).
+
+  </TabItem>
+  <TabItem label="Con Git">
+
+Ejecuta estas órdenes desde la raíz de Moodle:
+
+```bash
+git clone -b main https://github.com/didactika/moodle-local_autograder.git public/local/autograder
+git clone -b main https://github.com/didactika/moodle-report_autograder.git public/report/autograder
+
+php admin/cli/upgrade.php
+```
+
+  </TabItem>
+</Tabs>
+
+Las tareas, los foros y los cuestionarios pueden usar Autograder desde ese momento, pero está desactivado en cada actividad hasta que un docente lo activa.
+
+## Actualizar
+
+Instala el ZIP nuevo de la misma forma, o ejecuta `git pull` en la carpeta del plugin y después `php admin/cli/upgrade.php`. Actualiza el informe a la vez.
+
+## Desinstalar
+
+Al desinstalar se borran los ajustes de todas las actividades, las decisiones y el historial. Las calificaciones ya puestas se quedan en el libro de calificaciones.
+
+1. Desinstala antes el informe de Autograder, porque necesita este plugin.
+2. Ve a **Administración del sitio > Extensiones > Vista general de extensiones**.
+3. Busca **Autograder** y pulsa **Desinstalar**. Moodle te pide que lo confirmes.
+
+## Siguiente paso
+
+[Califica una primera actividad](page:getting-started/quick-start).

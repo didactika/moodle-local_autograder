@@ -1,0 +1,34 @@
+---
+title: Elegir los tipos de actividad
+summary: Decide en qué clases de actividad pueden usar Autograder los docentes.
+order: 10
+---
+
+Esta página es para administradores. Necesitas `local/autograder:manage`, que los gestores tienen por defecto.
+
+<Steps>
+1. Ve a **Administración del sitio > Extensiones > Plugins locales > Autograder** y, en la pestaña **General**, selecciona **Tipos de actividad**.
+2. Busca el tipo. Los filtros **Todos**, **Activados** y **Desactivados** acotan la lista, y con ocho tipos o más hay un buscador.
+3. Usa su interruptor. El cambio se guarda en el acto y un mensaje lo dice. Si no se puede guardar, el interruptor vuelve a su sitio.
+</Steps>
+
+<Screenshot src="asset:lg-types.webp" alt="La página Tipos de actividad, con un interruptor por tipo de actividad y los filtros Todos, Activados y Desactivados" caption="Los tipos que pueden usar Autograder." url="/local/autograder/modules.php" width={1440} height={1139} />
+
+Las tareas, los foros y los cuestionarios están activados tras la instalación.
+
+## Qué hace desactivar un tipo
+
+La sección **Autograder** desaparece de las actividades de ese tipo, y sus calificaciones pendientes se cancelan. Cada actividad conserva sus ajustes, así que al activar el tipo otra vez se decide de nuevo a sus estudiantes. Las calificaciones ya puestas no cambian.
+
+## Qué tipos aparecen
+
+Los que tienen calificación y reciben el trabajo de los estudiantes: el tipo declara que su propósito es evaluar, o tiene una capacidad `mod/<tipo>:grade`. En un Moodle estándar son las tareas, los foros, las lecciones, los cuestionarios y los talleres. Un plugin de actividad que instales aparece solo si cumple la regla.
+
+## Qué lee Autograder en cada uno
+
+| Tipo | Qué dice que el estudiante la hizo |
+|---|---|
+| Tarea | Las entregas, o la finalización |
+| Foro | Los mensajes, o la finalización |
+| Cuestionario | Los intentos terminados, o la finalización |
+| Los demás | Solo la finalización: la actividad necesita una condición que el estudiante pueda cumplir sin una calificación |

@@ -9,30 +9,33 @@ sourceOfTruth: code
 
 ## Functional
 
-| ID | Requirement | Priority | Origin | Use cases |
-| --- | --- | --- | --- | --- |
-| RF-001 | A teacher can turn Autograder on in an activity and choose the grade to assign and the time to wait, with points, scale, rubric or marking guide. | Must | `classes/form/autograder_section.php` | UC-001 |
-| RF-002 | An administrator can choose which activity types may use Autograder. | Must | `classes/external/set_module_type.php` | UC-002 |
-| RF-003 | A student who did an activity is graded when the deadline plus the waiting time has passed, in the name of one of their teachers, unless a teacher graded first. | Must | `classes/task/grade_student.php` | UC-003 |
-| RF-004 | The decisions follow what happens in the course: submissions, completion, overrides, enrolments and roles. | Must | `classes/observer.php` | UC-004 |
-| RF-005 | Teachers are told weekly which students could not be graded. | Could | `classes/task/notify_failures.php` | UC-008 |
-| RF-006 | A teacher can choose the result that Autograder gives with a rubric or a marking guide. | Must | `advanced.php` | UC-005 |
-| RF-007 | A user can opt out of having grades recorded in their name, when the site offers it. | Could | `optout.php` | UC-006 |
-| RF-008 | An administrator can set the policy of the site: the notices, the retention, the roles that count as teachers, how to choose among them and the fallback grader. | Must | `settings.php` | UC-007 |
-| RF-009 | A decision that is due and has lost its task is queued again. | Should | `classes/task/reconcile_pending.php` | UC-009 |
-| RF-010 | The finished decisions and the log older than the retention of the site are deleted. | Should | `classes/task/purge_history.php` | UC-010 |
-| RF-011 | The configuration of an activity travels in a course backup, and the students are decided again after a restore. | Should | `backup/moodle2/` | UC-011 |
-| RF-012 | The data of a user can be exported and erased through the privacy API. | Must | `classes/privacy/provider.php` | UC-012 |
+| ID | Requirement | Priority | Origin | Confirmed by | Use cases |
+| --- | --- | --- | --- | --- | --- |
+| RF-001 | A teacher turns Autograder on in an activity and chooses the grade and the time to wait. | Must | `classes/form/autograder_section.php:62` | Product owner | UC-001 |
+| RF-002 | An administrator chooses which activity types can use Autograder. | Must | `classes/local/config/eligibility.php:111` | Product owner | UC-002 |
+| RF-003 | A student who did an activity is graded when its date arrives, in the name of one of their teachers, unless a teacher graded first. | Must | `classes/task/grade_student.php:56` | Product owner | UC-003 |
+| RF-004 | The decisions follow the submissions, the completion, the overrides, the enrolments, the groups and the roles of the course. | Must | `db/events.php:32` | Product owner | UC-004 |
+| RF-005 | Teachers can get a weekly summary of the students who could not be graded. | Could | `classes/task/notify_failures.php:61` | Product owner | UC-008 |
+| RF-006 | A teacher chooses the result that Autograder gives with a rubric or a marking guide. | Must | `classes/local/grading/advanced_grading.php:114` | Product owner | UC-005 |
+| RF-007 | A teacher can ask not to have automatic grades recorded in their name, where the site offers it. | Could | `classes/form/optout_form.php:32` | Product owner | UC-006 |
+| RF-008 | An administrator sets the notices, the history, who counts as a teacher, how one is chosen and the fallback grader. | Must | `classes/local/config/fallback_grader_setting.php:46`, `classes/local/grading/teacher_source.php:52` | Product owner | UC-007 |
+| RF-009 | A grade that is due and lost its task is queued again. | Should | `classes/task/reconcile_pending.php:45` | Product owner | UC-009 |
+| RF-010 | The history older than the days to keep is deleted. | Should | `classes/task/purge_history.php:42` | Product owner | UC-010 |
+| RF-011 | The configuration of an activity is kept in a backup and restored. | Should | `backup/moodle2/backup_local_autograder_plugin.class.php:49`, `backup/moodle2/restore_local_autograder_plugin.class.php:92` | Product owner | UC-011, UC-014 |
+| RF-012 | The data of a person is exported and deleted with the privacy requests. | Must | `classes/privacy/provider.php:53` | Product owner | UC-012, UC-013 |
+| RF-013 | What belonged to a deleted activity or course, or to a course that is reset, is deleted. | Must | `classes/observer.php:264`, `classes/observer.php:301` | Product owner | UC-015 |
 
 ## Non-functional
 
 | ID | Quality attribute | Requirement | Measure | Priority |
 | --- | --- | --- | --- | --- |
-| RNF-001 | Integrity | A manual grade is never overwritten. | `existing_person_grade` is checked before writing | Must |
-| RNF-002 | Correctness | A missed event costs promptness, never correctness: the grading task reads every condition again. | `grade_student::execute` | Must |
-| RNF-003 | Privacy | The plugin stores each decision and the grader of each grade, and implements the Privacy API. | `classes/privacy/provider.php` | Must |
-| RNF-004 | Recoverability | A grade whose task was lost is queued again. | `reconcile_pending` every 30 minutes | Should |
+| RNF-001 | Integrity | A grade given by a teacher is never overwritten. | 3 automatic tests of a grade by hand before, during and after the wait. | Must |
+| RNF-002 | Reliability | A lost event or task delays a grade, never makes it wrong. | A lost task is found in 30 minutes at most, 500 in each run. | Must |
+| RNF-003 | Performance | Choosing the grader of many students of a course costs the same queries as of one. | 1 automatic test counts the queries (`tests/local/grader_picker_test.php:476`). | Should |
+| RNF-004 | Privacy | The plugin declares, exports and deletes the personal data it keeps. | 3 tables and 1 preference declared; the 8 tests of the provider pass. | Must |
+| RNF-005 | Compatibility | The plugin works on Moodle 5.3. | 4 test jobs pass on Moodle 5.3, with PHP 8.3 and 8.4, on PostgreSQL and MariaDB. | Must |
+| RNF-006 | Localization | Every text of the interface is in English, Spanish, French, Italian and Portuguese. | 5 languages with 150 texts each. | Should |
 
 ## Business rules
 
-Rules live in the [domain model dictionary](../domain/README.md#business-rules). Rules that change behaviour are repeated here with their ID.
+The rules are in the [domain model](../domain/README.md); each use case repeats those it applies.

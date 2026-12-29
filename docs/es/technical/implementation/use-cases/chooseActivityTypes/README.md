@@ -19,16 +19,23 @@ Diseño: [README](../../../design/use-cases/chooseActivityTypes/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `set_module_type` | servicio web | `classes/external/set_module_type.php` | sí |
-| Página de tipos de actividad | componente React | `js/esm/src/Modules.tsx` | sí |
-| `modules_page` | renderable | `classes/output/modules_page.php` | sí |
-| `eligibility` | servicio | `classes/local/config/eligibility.php` | sí |
-| Paso de actualización | actualización | `db/upgrade.php` | sí |
+| `modules.php` | página | `modules.php:35` | sí |
+| `modules_page` | clase de salida | `classes/output/modules_page.php:35` | sí |
+| `Modules` | componente de React | `js/esm/src/Modules.tsx:35` | sí |
+| `set_module_type::execute` | servicio web | `classes/external/set_module_type.php:57` | sí |
+| `eligibility::set_module_type_enabled` | método | `classes/local/config/eligibility.php:111` | sí |
+| `eligibility::apply_type_switch` | método | `classes/local/config/eligibility.php:156` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| La regla de los tipos de actividad y la actualización que retira los demás | flujo principal, RN-010 | `tests/local/eligibility_test.php` |
-| | Cambiar un tipo modifica el ajuste | flujo principal | `tests/external/set_module_type_test.php` |
-| La página de tipos de actividad | flujo principal | `tests/behat/pages.feature` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| Un tipo se apaga y se enciende | flujo principal, A1 | `tests/external/set_module_type_test.php:34` | pasa |
+| Se rechaza un tipo que no se puede calificar | A2 | `tests/external/set_module_type_test.php:51` | pasa |
+| Necesita la capacidad de gestión | RF-002 | `tests/external/set_module_type_test.php:62` | pasa |
+| Un tipo de actividad se apaga y se enciende en la página | flujo principal, A1 | `tests/behat/pages.feature:19` | pasa |
+| Se admiten los tipos que reciben trabajo | RN-010 | `tests/local/eligibility_test.php:35` | pasa |
+| No se admiten los demás tipos | RN-010 | `tests/local/eligibility_test.php:45` | pasa |
+| No se puede activar un tipo no admitido | A2 | `tests/local/eligibility_test.php:65` | pasa |
+| Un tipo desactivado no tiene sección | A1 | `tests/form/module_form_test.php:122` | pasa |
+| Sin prueba automática | A3 |  | sin ejecutar |

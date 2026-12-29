@@ -1,0 +1,58 @@
+---
+title: Installation
+summary: Requirements, and how to install, update and remove the plugin.
+order: 10
+---
+
+This page is for site administrators.
+
+## Requirements
+
+- Moodle 5.3, with PHP 8.3 or later.
+- Moodle 4.0 to 5.2 have a line of their own. See [Compatibility](page:reference/compatibility).
+- Cron running every minute: each grade is given by a task. See [Cron](https://docs.moodle.org/en/Cron) in the documentation of Moodle.
+
+Install the [Autograder report](https://github.com/didactika/moodle-report_autograder) with it, to see what was decided.
+
+## Install
+
+<Tabs>
+  <TabItem label="From a release">
+
+1. Download the latest `-m503` ZIP from the [releases](https://github.com/didactika/moodle-local_autograder/releases).
+2. Go to **Site administration > Plugins > Install plugins** and choose the ZIP.
+3. Select **Install plugin from the ZIP file** and follow the prompts.
+4. Do the same with the ZIP of the [report](https://github.com/didactika/moodle-report_autograder/releases).
+
+  </TabItem>
+  <TabItem label="With Git">
+
+Run these commands from the root of Moodle:
+
+```bash
+git clone -b main https://github.com/didactika/moodle-local_autograder.git public/local/autograder
+git clone -b main https://github.com/didactika/moodle-report_autograder.git public/report/autograder
+
+php admin/cli/upgrade.php
+```
+
+  </TabItem>
+</Tabs>
+
+Assignments, forums and quizzes can use Autograder at once, but it stays off in each activity until a teacher turns it on.
+
+## Update
+
+Install the newer ZIP the same way, or run `git pull` in the folder of the plugin and then `php admin/cli/upgrade.php`. Update the report at the same time.
+
+## Uninstall
+
+Uninstalling deletes the settings of every activity, the decisions and the history. The grades already given stay in the gradebook.
+
+1. Uninstall the Autograder report first, because it needs this plugin.
+2. Go to **Site administration > Plugins > Plugins overview**.
+3. Find **Autograder** and select **Uninstall**. Moodle asks you to confirm.
+
+## Next
+
+[Grade a first activity](page:getting-started/quick-start).

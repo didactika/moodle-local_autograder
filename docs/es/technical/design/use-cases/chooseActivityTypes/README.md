@@ -19,13 +19,12 @@ Análisis: [README](../../../analysis/use-cases/chooseActivityTypes/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `set_module_type::execute` | servicio | `classes/external/set_module_type.php:57` |
-| `eligibility::set_module_type_enabled` | servicio | `classes/local/config/eligibility.php:111` |
-| `eligibility::is_module_type_supported` | servicio | `classes/local/config/eligibility.php:236` |
-| `eligibility::supported_module_types` | servicio | `classes/local/config/eligibility.php:211` |
-| `eligibility::withdraw_unsupported_types` | servicio | `classes/local/config/eligibility.php:182` |
-| Paso de actualización | actualización | `db/upgrade.php` |
-| Tarea `cancel_module` | tarea | `classes/task/cancel_module.php:41` |
+| `modules.php` | página | `modules.php:35` |
+| `modules_page` | clase de salida | `classes/output/modules_page.php:35` |
+| `Modules` | componente de React | `js/esm/src/Modules.tsx:35` |
+| `set_module_type::execute` | servicio web | `classes/external/set_module_type.php:57` |
+| `eligibility::set_module_type_enabled` | método | `classes/local/config/eligibility.php:111` |
+| `eligibility::apply_type_switch` | método | `classes/local/config/eligibility.php:156` |
 
 ## Secuencia
 
@@ -35,12 +34,12 @@ Análisis: [README](../../../analysis/use-cases/chooseActivityTypes/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `local_autograder_set_module_type(modname, enabled)` | el tipo y el nuevo estado | el estado guardado | tipo que no puede calificarse, sin capacidad |
+| `local_autograder_set_module_type` | `modname`, `enabled` | `modname`, `enabled` | `invalid_parameter_exception`; falta la capacidad |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `config_plugins` | actualización (tipos habilitados) |
-| `capabilities` | lectura (la capacidad `mod/<tipo>:grade` de cada tipo) |
-| `local_autograder_decision` | actualización (canceladas) |
+| `config_plugins` (`enabled_modules`) | cambio |
+| `task_adhoc` | creación |
+| `local_autograder_decision` | creación, cambio |
