@@ -1,37 +1,63 @@
 ---
 title: Instalación
-summary: Requisitos y cómo instalar el plugin y su informe desde una versión publicada o desde Git.
+summary: Requisitos, y cómo instalar, actualizar y desinstalar el plugin.
 order: 10
 ---
 
-**Requisitos:** Moodle 5.3 y PHP 8.3 o posterior para la rama `main`. Moodle 4.0 a 5.2 tienen una línea propia con las mismas funciones.
+Esta página es para administradores del sitio.
 
-| Moodle | Rama | Versiones |
-|---|---|---|
-| 4.0 a 5.2 | `MOODLE_400_STABLE` | `X.Y.Z-m400` |
-| 5.3 | `main` | `X.Y.Z-m503` |
+## Requisitos
 
-> [!IMPORTANT]
-> La calificación se realiza con tareas programadas y tareas ad hoc, de modo que [cron](https://docs.moodle.org/es/Cron) debe ejecutarse con regularidad para que las calificaciones se asignen a tiempo.
+- Moodle 4.0 a 5.2, con la versión de PHP que exija tu versión de Moodle.
+- Moodle 5.3 tiene una línea propia. Consulta [Compatibilidad](page:reference/compatibility).
+- El cron cada minuto: cada calificación la da una tarea. Consulta [Cron](https://docs.moodle.org/es/Cron) en la documentación de Moodle.
 
-Instale el [informe de Autograder](https://github.com/didactika/moodle-report_autograder) (`report_autograder`) junto con este plugin: el plugin califica y el informe es donde se revisan las decisiones.
+Instala con él el [informe de Autograder](https://github.com/didactika/moodle-report_autograder), para ver lo que se decidió.
+
+## Instalar
 
 <Tabs>
   <TabItem label="Desde una versión publicada">
-    Descargue los ZIP de la última versión de Autograder y del informe, vaya a **Administración del sitio > Extensiones > Instalar plugins**, suba cada archivo y siga las indicaciones.
+
+1. Descarga el ZIP `-m400` más reciente de las [versiones publicadas](https://github.com/didactika/moodle-local_autograder/releases).
+2. Ve a **Administración del sitio > Extensiones > Instalar extensiones** y elige el ZIP.
+3. Pulsa **Instalar extensión desde el archivo ZIP** y sigue las indicaciones.
+4. Haz lo mismo con el ZIP del [informe](https://github.com/didactika/moodle-report_autograder/releases).
+
   </TabItem>
-  <TabItem label="Desde Git">
+  <TabItem label="Con Git">
+
+Ejecuta estas órdenes desde la raíz de Moodle:
+
 ```bash
-cd /path/to/moodle
-# Moodle 5.3
-git clone https://github.com/didactika/moodle-local_autograder.git local/autograder
-git clone https://github.com/didactika/moodle-report_autograder.git report/autograder
-# Moodle 4.0 a 5.2
+# Moodle 4.0 a 5.0
 git clone -b MOODLE_400_STABLE https://github.com/didactika/moodle-local_autograder.git local/autograder
 git clone -b MOODLE_400_STABLE https://github.com/didactika/moodle-report_autograder.git report/autograder
+
+# Moodle 5.1 y 5.2
+git clone -b MOODLE_400_STABLE https://github.com/didactika/moodle-local_autograder.git public/local/autograder
+git clone -b MOODLE_400_STABLE https://github.com/didactika/moodle-report_autograder.git public/report/autograder
+
 php admin/cli/upgrade.php
 ```
+
   </TabItem>
 </Tabs>
 
-Tras la instalación, las tareas, los foros y los cuestionarios ya pueden usar Autograder. El siguiente paso es [calificar una primera actividad](page:getting-started/quick-start).
+Las tareas, los foros y los cuestionarios pueden usar Autograder desde ese momento, pero está desactivado en cada actividad hasta que un docente lo activa.
+
+## Actualizar
+
+Instala el ZIP nuevo de la misma forma, o ejecuta `git pull` en la carpeta del plugin y después `php admin/cli/upgrade.php`. Actualiza el informe a la vez.
+
+## Desinstalar
+
+Al desinstalar se borran los ajustes de todas las actividades, las decisiones y el historial. Las calificaciones ya puestas se quedan en el libro de calificaciones.
+
+1. Desinstala antes el informe de Autograder, porque necesita este plugin.
+2. Ve a **Administración del sitio > Extensiones > Vista general de extensiones**.
+3. Busca **Autograder** y pulsa **Desinstalar**. Moodle te pide que lo confirmes.
+
+## Siguiente paso
+
+[Califica una primera actividad](page:getting-started/quick-start).

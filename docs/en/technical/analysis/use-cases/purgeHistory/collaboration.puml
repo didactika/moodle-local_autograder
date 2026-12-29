@@ -1,19 +1,32 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "System" as user <<actor>>
-class "Purge task" as task <<control>>
-class "Decision store" as decisions <<control>>
-class "Log store" as log <<control>>
-class "Decision and grade log" as data <<entity>>
+actor "Scheduler" as actor1
 
-user --> task : 1: the task runs
-task --> decisions : 2: purge_settled_before(date)
-task --> log : 3: purge_before(date)
-decisions --> data : 4: deletes
-log --> data : 5: deletes
+package "Upkeep" as pkg {
+  rectangle "Incoming" <<externalLayer>> {
+    boundary "Scheduler" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DecisionController" as DecisionController
+    control "GradeLogController" as GradeLogController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "SitePolicy" as SitePolicy
+    entity "Decision" as Decision
+    entity "GradeLog" as GradeLog
+  }
+}
+
+actor1 -down-> view : 1: every day
+view -down-> DecisionController : 2: purgeHistory()
+DecisionController -down-> SitePolicy : 3: daysToKeep()
+DecisionController -down-> Decision : 4: deleteSettledBefore(date)
+DecisionController -right-> GradeLogController : 5: purgeBefore(date)
+GradeLogController -down-> GradeLog : 6: deleteBefore(date)
 
 @enduml

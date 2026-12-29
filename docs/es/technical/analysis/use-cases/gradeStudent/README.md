@@ -1,13 +1,13 @@
 ---
 id: UC-003
 name: gradeStudent
-title: Calificar a un estudiante
+title: Calificar a un estudiante cuando llega la fecha
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-003 Calificar a un estudiante — realización del análisis
+# UC-003 Calificar a un estudiante cuando llega la fecha — realización del análisis
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,18 +19,26 @@ Requisitos: [README](../../../requirements/use-cases/gradeStudent/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Tarea de calificación | control | Comprueba de nuevo y da la calificación. |
-| Planificador de decisiones | control | Planifica de nuevo con datos actuales. |
-| Selector de calificador | control | Elige al docente. |
-| Adaptador de la actividad | control | Escribe la calificación mediante la actividad. |
-| Almacén de decisiones | control | Cierra la decisión. |
-| Decisión | entidad | El registro que se cierra. |
-| Registro de calificación | entidad | La traza de auditoría del intento. |
+| Scheduler | frontera | Donde Moodle o el cron lo inicia. |
+| DecisionController | control | El único que crea, mueve y cierra decisiones. |
+| DueDateController | control | Dice si el estudiante hizo la actividad y cuándo vence la calificación. |
+| GraderController | control | Elige quién firma la calificación de un estudiante. |
+| GradeLogController | control | Escribe y borra las líneas del registro. |
+| Decisión | entidad | Lo que Autograder ha decidido para un estudiante en una actividad: esperar, calificar, cancelar o fallar. |
+| Fecha de vencimiento | entidad | Cuándo vence una decisión: una fecha base más el tiempo de espera. |
+| Docente calificador | entidad | El docente a cuyo nombre se registra una calificación, o el calificador de reserva del sitio. |
+| Registro de calificación | entidad | Una línea por cada cosa que se hizo con una decisión, separada de ella. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `cancel` con el motivo. |
+| A2 | `cancel` con el estado manual. |
+| A3 | `move` con la nueva fecha. |
+| A4 | `chooseGrader` no devuelve a nadie. |
+| A5 | `writeGrade` se llama de nuevo con el calificador de reserva. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-Una tarea que encuentra su decisión ya cerrada no hace nada. Un evento perdido cuesta rapidez, nunca corrección.

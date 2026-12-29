@@ -1,13 +1,13 @@
 ---
 id: UC-010
 name: purgeHistory
-title: Eliminar el historial antiguo
+title: Borrar el historial antiguo
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-010 Eliminar el historial antiguo — realización del análisis
+# UC-010 Borrar el historial antiguo — realización del análisis
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,15 +19,20 @@ Requisitos: [README](../../../requirements/use-cases/purgeHistory/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Tarea de depuración | control | Calcula la fecha y pide a ambos almacenes que eliminen. |
-| Almacén de decisiones | control | Elimina las decisiones terminadas anteriores a la fecha. |
-| Almacén del registro | control | Elimina las entradas del registro anteriores a la fecha. |
-| Decisión, Registro de calificación | entidad | Lo que se elimina. |
+| Scheduler | frontera | Donde Moodle o el cron lo inicia. |
+| DecisionController | control | El único que crea, mueve y cierra decisiones. |
+| GradeLogController | control | Escribe y borra las líneas del registro. |
+| Política del sitio | entidad | Los ajustes del sitio: avisos, historial, roles de docente, selección del docente, calificador de reserva y exclusión. |
+| Decisión | entidad | Lo que Autograder ha decidido para un estudiante en una actividad: esperar, calificar, cancelar o fallar. |
+| Registro de calificación | entidad | Una línea por cada cosa que se hizo con una decisión, separada de ella. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | El control termina antes de borrar. |
+| A2 | `deleteSettledBefore` se detiene en el límite. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-Las decisiones fallidas también se eliminan: una retención menor que el intervalo de los avisos de fallos eliminaría fallos antes de informarlos.

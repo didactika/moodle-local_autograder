@@ -2,22 +2,28 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "configureAutograder" as configureAutograder {
-  state " " as Form
-  state " " as Checking
-  state " " as Saved
-
-  [*] --> Form : Teacher opens the settings of an activity
-  Form --> Checking : Teacher saves with Autograder on
-  Checking --> Form : System refuses, for instance when the grade is above the maximum
-  Checking --> Saved : System saves the configuration and plans the decisions
-  Saved --> [*] : System leaves it on, or off with the reason when a rubric or a completion is missing
-
-  note on link
-    Teacher: chooses grade and waiting time
-    System: validates, saves, plans
-  end note
+  state "Rellenando la sección Autograder" as Filling
+  state valid <<choice>>
+  state "Aceptados" as Checked
+  state gradable <<choice>>
+  state "Configuración guardada" as Saved
+  state "Guardada con Autograder desactivado" as Off
+  [*] -down[bold]-> Filling : Docente: abre los ajustes
+  Filling -down[bold]-> valid : selecciona Guardar
+  valid -left[dashed]-> Filling : error: [calificación o tiempo erróneos] A1
+  valid -down[bold]-> Checked : [válidos]
+  Checked -down[bold]-> gradable
+  gradable -right[dashed]-> Off : error: [sin resultado elegido] A2
+  gradable -right[dashed]-> Off : error: [no sabe quién la hizo] A3
+  gradable -right[dashed]-> Off : [desmarcado] A4
+  gradable -down[bold]-> Saved : [activado]
+  Saved -down[bold]-> [*] : estudiantes decididos
+  Off -down-> [*]
 }
 
 @enduml

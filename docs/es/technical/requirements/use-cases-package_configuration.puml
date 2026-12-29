@@ -1,0 +1,23 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Docente" as A_Teacher
+
+rectangle "local_autograder" {
+  package "Configuración" {
+    usecase "Activar Autograder en una actividad" as UC_configureAutograder
+    usecase "Elegir el resultado de una rúbrica o una guía de evaluación" as UC_chooseAdvancedGrade
+  }
+}
+
+A_Teacher --> UC_configureAutograder
+A_Teacher --> UC_chooseAdvancedGrade
+
+legend
+  No dibujados: 13 casos de uso de otros paquetes
+end legend
+
+@enduml

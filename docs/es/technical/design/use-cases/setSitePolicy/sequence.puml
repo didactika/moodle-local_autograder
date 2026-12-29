@@ -2,19 +2,25 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Administrator" as actor
+actor "Administrador" as A
 participant "settings.php" as page
-participant "search_graders" as service
-participant "grader_search" as search
-database "config_plugins" as table
+participant "search_graders" as ws
+participant "fallback_grader_setting" as set
+participant "notify_failures" as task
 
-actor -> page : types the name of the fallback grader
-page -> service : search(query)
-service -> search : search(query)
-service --> page : the users that may sign
-actor -> page : saves the settings
-page -> table : the values of the policy
-page -> page : notify_failures::setting_changed
+A -> page : abre los ajustes
+opt A1 escribe un nombre
+  page -> ws : query
+  ws --> page : hasta 30 candidatos
+end
+A -> page : guarda
+page -> set : write_setting()
+set --> page : A2 no puede firmar
+opt A3 se activa el resumen
+  page -> task : setting_changed()
+end
+page --> A : cambios guardados
 
 @enduml

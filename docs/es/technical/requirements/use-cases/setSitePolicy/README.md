@@ -1,70 +1,76 @@
 ---
 id: UC-007
 name: setSitePolicy
-title: Establecer la política del sitio
+title: Fijar quién firma y qué se conserva
 actor: Administrator
-package: Configuration
-requirement: RF-008
-includes: 
-extends: 
+package: Site
 status: draft
 origin: code
 sourceOfTruth: code
+requirement: RF-008
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
-# UC-007 Establecer la política del sitio
+# UC-007 Fijar quién firma y qué se conserva
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
-| [Casos de uso](../../use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/setSitePolicy/README.md) | [Diseño](../../../design/use-cases/setSitePolicy/README.md) | [Implementación](../../../implementation/use-cases/setSitePolicy/README.md) | [Pruebas](../../../implementation/use-cases/setSitePolicy/README.md#pruebas) |
+| [Casos de uso](../../../requirements/use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/setSitePolicy/README.md) | [Diseño](../../../design/use-cases/setSitePolicy/README.md) | [Implementación](../../../implementation/use-cases/setSitePolicy/README.md) | [Pruebas](../../../implementation/use-cases/setSitePolicy/README.md#pruebas) |
 
 ## Información del caso de uso
 
 | Campo | Valor |
 | --- | --- |
 | Actor | Administrador |
-| Paquete | Configuration |
-| Objetivo | Decidir quién firma las calificaciones, qué avisos se envían y cuánto tiempo se conserva el historial. |
+| Paquete | Ajustes del sitio |
+| Objetivo | Fijar las reglas que siguen todas las actividades. |
 | Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
 | Requisito | RF-008 |
-| Entidades del dominio | SitePolicy, Grader, OptOut |
+| Entidades del dominio | Política del sitio, Docente calificador, Exclusión |
 
 ## Contexto
 
-Los ajustes del plugin están en dos pestañas de la administración: los generales (avisos e historial) y los de los docentes (qué roles, cómo elegir entre ellos, el calificador de reserva y si se ofrece la exclusión).
+Los ajustes del plugin tienen dos pestañas: **General**, con los avisos y el historial, y **Docentes**, con quién firma las calificaciones.
+
+Cómo se hace: [Elegir quién firma las calificaciones](page:guides/administrators/choose-who-signs).
 
 ## Precondiciones
 
-- El administrador tiene `moodle/site:config`.
+- El administrador puede cambiar los ajustes del sitio.
 
 ## Postcondiciones
 
-- Éxito: los ajustes quedan guardados y se aplican desde la siguiente calificación.
-- Fallo: un valor no válido se rechaza y se conserva el anterior.
+- Éxito: Las siguientes calificaciones siguen la nueva política.
+- Fallo: El ajuste no válido conserva su valor.
 
 ## Flujo principal
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Abre los ajustes de Autograder en la administración. | Muestra la pestaña general y la de los docentes. |
-| 2 | Elige si se notifica a los estudiantes, si se avisa a los docentes de los fallos y cuántos días se conserva el historial. | Valida los valores; cuando se activan los avisos de fallos, empieza su recuento desde ese momento. |
-| 3 | Elige los roles que cuentan como docentes, cómo elegir entre varios docentes y si se ofrece la exclusión. | Los guarda; la siguiente calificación se elige con ellos. |
-| 4 | Busca un calificador de reserva por nombre y elige uno. | Lista solo a los usuarios que pueden firmar y guarda el elegido. |
+| 1 | Abre los ajustes de Autograder. | Muestra las pestañas **General** y **Docentes**. |
+| 2 | Cambia **Roles de docente**, **Selección del docente** o **Calificador de reserva** y guarda. | Comprueba y guarda los ajustes. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 2 | La retención no es un número entero de días. | Rechaza el valor. | Paso 2 |
-| A2 | 4 | El usuario elegido no puede ser el calificador de reserva. | Lo rechaza con un mensaje: los administradores y los usuarios sin un rol que califique nunca se usan. | Paso 4 |
+| A1 | 2 | El administrador escribe un nombre en **Calificador de reserva**. | Ofrece hasta 30 usuarios con un rol que puede calificar. | Paso 2 |
+| A2 | 2 | El calificador de reserva es administrador del sitio o no tiene un rol que pueda calificar. | Lo rechaza y conserva el que tenía. | Paso 2 |
+| A3 | 2 | El administrador activa **Avisar a los docentes de los fallos de calificación**. | Cuenta los fallos a partir de ese momento. | Paso 0 |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-016 | Los administradores del sitio y los usuarios sin un rol que pueda calificar nunca son elegidos para firmar una calificación ni como calificador de reserva. |
-| RN-004 | La calificación se registra a nombre de un docente del estudiante; sin docente, firma el calificador de reserva. |
+| RN-004 | La calificación se registra a nombre de un docente del curso que puede calificar la actividad y ver al estudiante. Se prefiere al que comparte más grupos. Sin ninguno, o si falla al escribir a su nombre, firma el calificador de reserva; sin este, la calificación falla. |
+| RN-009 | Las decisiones cerradas y las líneas del registro más antiguas que los días de historial se borran cada día. Con 0 días, se conserva todo. |
+| RN-011 | Un docente que se excluyó nunca se elige para firmar, pero solo mientras el sitio ofrezca la exclusión. |
+| RN-012 | Cada fallo se comunica una vez, agrupado por actividad, a las personas matriculadas en el curso que pueden configurar Autograder en esa actividad. |
+| RN-016 | Los administradores del sitio nunca firman una calificación, ni como docentes ni como calificador de reserva. |
 
 ## Especificación
 

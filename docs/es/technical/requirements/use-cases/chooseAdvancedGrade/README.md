@@ -1,70 +1,74 @@
 ---
 id: UC-005
 name: chooseAdvancedGrade
-title: Elegir el resultado de una rúbrica o pauta de calificación
+title: Elegir el resultado de una rúbrica o una guía de evaluación
 actor: Teacher
 package: Configuration
-requirement: RF-006
-includes: 
-extends: configureAutograder
 status: draft
 origin: code
 sourceOfTruth: code
+requirement: RF-006
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
-# UC-005 Elegir el resultado de una rúbrica o pauta de calificación
+# UC-005 Elegir el resultado de una rúbrica o una guía de evaluación
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
-| [Casos de uso](../../use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/chooseAdvancedGrade/README.md) | [Diseño](../../../design/use-cases/chooseAdvancedGrade/README.md) | [Implementación](../../../implementation/use-cases/chooseAdvancedGrade/README.md) | [Pruebas](../../../implementation/use-cases/chooseAdvancedGrade/README.md#pruebas) |
+| [Casos de uso](../../../requirements/use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/chooseAdvancedGrade/README.md) | [Diseño](../../../design/use-cases/chooseAdvancedGrade/README.md) | [Implementación](../../../implementation/use-cases/chooseAdvancedGrade/README.md) | [Pruebas](../../../implementation/use-cases/chooseAdvancedGrade/README.md#pruebas) |
 
 ## Información del caso de uso
 
 | Campo | Valor |
 | --- | --- |
 | Actor | Docente |
-| Paquete | Configuration |
-| Objetivo | Elegir el nivel de cada criterio de la rúbrica, o la puntuación y el comentario de cada criterio de la pauta de calificación, que da Autograder. |
+| Paquete | Configuración |
+| Objetivo | Decir qué niveles o puntuaciones da Autograder en cada criterio. |
 | Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
 | Requisito | RF-006 |
-| Entidades del dominio | Configuration, Decision |
+| Entidades del dominio | Configuración |
 
 ## Contexto
 
-Una rúbrica o una pauta de calificación no da un único número. El docente rellena el formulario una vez, como si calificara a un estudiante, y Autograder da ese resultado a cada estudiante que califica en la actividad.
+La página **Niveles que marca Autograder** muestra la rúbrica o la guía de evaluación de la actividad, para rellenarla como al calificar a un estudiante.
+
+Cómo se hace: [Calificar con una rúbrica o una guía de evaluación](page:guides/teachers/rubrics-and-marking-guides).
 
 ## Precondiciones
 
 - El docente tiene `local/autograder:configure` en la actividad.
-- La actividad se califica con una rúbrica o una pauta de calificación que ya está definida.
+- La tarea o el foro está guardado con una rúbrica o una guía de evaluación.
 
 ## Postcondiciones
 
-- Éxito: el resultado elegido queda guardado con la configuración de la actividad.
-- Fallo: no cambia nada y el docente vuelve a los ajustes de la actividad con un mensaje.
+- Éxito: El resultado queda guardado y se puede activar Autograder.
+- Fallo: El resultado queda como estaba.
 
 ## Flujo principal
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Abre la elección del resultado desde la sección Autograder de los ajustes de la actividad. | Comprueba la capacidad, el método de calificación y que el formulario está definido, y muestra los criterios con la elección anterior. |
-| 2 | Elige un nivel, o una puntuación y un comentario, para cada criterio. | Valida las respuestas con la definición del formulario. |
-| 3 | Guarda. | Almacena la elección, registra que la configuración se actualizó y vuelve a los ajustes de la actividad con un mensaje. |
+| 1 | Abre el enlace de la sección **Autograder**. | Muestra la rúbrica o la guía, con el resultado elegido antes. |
+| 2 | Elige un nivel o una puntuación en cada criterio y selecciona **Guardar lo que marca Autograder**. | Guarda el resultado y vuelve a los ajustes de la actividad. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | La actividad no se califica con una rúbrica ni con una pauta de calificación. | Avisa y vuelve a los ajustes de la actividad. | Fin |
-| A2 | 1 | La rúbrica o la pauta de calificación todavía no está definida. | Envía al docente a definirla, con un mensaje. | Fin |
-| A3 | 2 | El docente cancela. | Vuelve a los ajustes sin guardar. | Fin |
+| A1 | 1 | La actividad no usa una rúbrica ni una guía de evaluación. | Vuelve a los ajustes con un aviso. | Paso 0 |
+| A2 | 1 | La rúbrica o la guía no está definida. | Va a la página de Moodle donde se define. | Paso 0 |
+| A3 | 2 | Un criterio no tiene respuesta o su puntuación supera el máximo. | Muestra el error de la rúbrica o la guía. | Paso 2 |
+| A4 | 2 | El docente cancela. | Vuelve a los ajustes de la actividad. | Paso 0 |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-017 | El resultado de una rúbrica o de una pauta de calificación se usa solo mientras sigue coincidiendo con la definición: cada criterio respondido y cada respuesta una que la definición ofrece. |
+| RN-017 | El resultado elegido en una rúbrica o una guía de evaluación se usa solo mientras coincide con la definición: todos los criterios respondidos, con un nivel o una puntuación que siguen existiendo. |
 
 ## Especificación
 

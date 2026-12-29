@@ -1,41 +1,45 @@
 ---
 title: Cuándo se califica a un estudiante
-summary: Qué cuenta como haber hecho una actividad y cómo se calcula el momento de la calificación.
+summary: Qué cuenta como haber hecho una actividad y cómo se calcula la fecha de la calificación.
 order: 10
 ---
 
-Autograder solo califica a los estudiantes que han **hecho** la actividad, y los califica en un momento que se deduce de las fechas límite de esa actividad.
+Autograder solo califica a los estudiantes que **hicieron** la actividad, y lo hace en una fecha que sale de las fechas de la actividad.
 
-## Qué cuenta como haber hecho la actividad
+## Qué cuenta como haberla hecho
 
 <FeatureGrid columns={2}>
-  <Feature icon="checklist-rounded" title="La actividad hace seguimiento de finalización">El estudiante debe cumplir las condiciones de finalización que fijó el docente. Por ejemplo, un foro que exige tres respuestas no está hecho tras una. Las condiciones que dependen de una calificación, como **Recibir una calificación** o **Recibir una calificación de aprobado**, se ignoran, porque Autograder es quien aportaría esa calificación.</Feature>
-  <Feature icon="upload-file-rounded" title="La actividad no hace seguimiento de finalización">El estudiante debe entregar algo: enviar una tarea, publicar en un foro o terminar un intento de cuestionario.</Feature>
+  <Feature icon="checklist-rounded" title="La actividad tiene seguimiento de finalización">El estudiante cumple las condiciones de finalización. En un foro que pide tres mensajes, uno no basta. Las condiciones que piden una calificación no cuentan, porque esa calificación es la que da Autograder.</Feature>
+  <Feature icon="upload-file-rounded" title="La actividad no tiene seguimiento de finalización">El estudiante entrega algo: envía una tarea, publica en un foro o termina un intento de un cuestionario.</Feature>
 </FeatureGrid>
 
-## Cuándo se programa la calificación
+## La fecha de la calificación
 
-Autograder programa la calificación de cada estudiante a partir de la primera fila de esta tabla que se aplique.
+El tiempo de espera se suma a la primera de estas fechas que tenga el estudiante:
 
-| Si la actividad… | El estudiante se califica en… |
+| Orden | Fecha |
 |---|---|
-| Tiene fecha de cierre | La fecha de cierre (la fecha de corte, o la fecha de entrega si no hay corte), más el tiempo de espera |
-| Tiene una excepción de usuario para el estudiante | La fecha de la excepción, más el tiempo de espera |
-| Tiene una excepción de grupo para el grupo del estudiante | La más tardía de las fechas de las excepciones de grupo, más el tiempo de espera |
-| No tiene fecha de cierre, o una excepción la quita | El momento en que el estudiante terminó, más el tiempo de espera |
+| 1 | La de una excepción de usuario |
+| 2 | La más tardía de las excepciones de sus grupos |
+| 3 | La fecha de cierre de la actividad: la fecha límite o, si no hay, la fecha de entrega |
+| 4 | El momento en que el estudiante hizo la actividad |
 
-Si el estudiante termina después del momento programado, se califica en cuanto termina. Si más adelante se añade o se cambia una excepción, la calificación se reprograma en consecuencia.
+- Una excepción que quita la fecha de cierre deja al estudiante con la última fila.
+- Un estudiante que hace la actividad después de esa fecha se califica en cuanto se ejecuta el cron.
+- Cuando cambia una fecha o una excepción, cambian con ella las fechas de los estudiantes que esperan.
 
-## Estados de un estudiante
+## Quién cuenta como estudiante
 
-Cada estudiante de una actividad con Autograder activado está en uno de estos estados. El [informe de Autograder](https://github.com/didactika/moodle-report_autograder) los muestra.
+Quienes tienen una matrícula activa y un rol que el libro de calificaciones califica. Si alguien deja el curso o pierde el rol, su calificación pendiente se cancela; si vuelve, se decide de nuevo.
+
+## El estado de cada estudiante
 
 | Estado | Significado |
 |---|---|
-| <Badge text="Pendiente" variant="note" /> | El estudiante está programado para calificarse en la fecha indicada |
-| <Badge text="Autocalificado" variant="success" /> | Autograder ha calificado al estudiante |
-| <Badge text="Calificado por un docente" variant="tip" /> | Un docente calificó antes al estudiante, de modo que Autograder no lo hizo |
+| <Badge text="Pendiente" variant="note" /> | El estudiante hizo la actividad y espera la fecha |
+| <Badge text="Autocalificado" variant="success" /> | Autograder calificó al estudiante |
+| <Badge text="Calificado por un docente" variant="tip" /> | Un docente calificó antes |
 | <Badge text="Con error" variant="danger" /> | Autograder intentó calificar al estudiante y no pudo |
-| <Badge text="No autocalificado" variant="caution" /> | Autograder no calificará al estudiante, por ejemplo porque la calificación se canceló |
+| <Badge text="No autocalificado" variant="caution" /> | La calificación se canceló |
 
-A nombre de quién se registra la calificación se explica en [A nombre de quién se registra la calificación](page:concepts/who-the-grade-is-attributed-to), y los casos en que no se califica nada en [Cuándo Autograder no califica](page:concepts/when-autograder-does-not-grade).
+Son los nombres que usa el [informe de Autograder](https://github.com/didactika/moodle-report_autograder).

@@ -1,0 +1,26 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Teacher" as actor1
+
+package "Data of the site" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "BackupConfigurationView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "BackupConfigurationController" as BackupConfigurationController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Configuration" as Configuration
+  }
+}
+
+actor1 -down-> view : 1: performs the backup
+view -down-> BackupConfigurationController : 2: backupConfiguration(activity)
+BackupConfigurationController -down-> Configuration : 3: findByActivity(activity)
+
+@enduml

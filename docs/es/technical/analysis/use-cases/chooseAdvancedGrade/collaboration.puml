@@ -1,20 +1,27 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Teacher" as user <<actor>>
-class "Choice of the result" as screen <<boundary>>
-class "Advanced grading" as adv <<control>>
-class "Configuration store" as store <<control>>
-class "Configuration" as config <<entity>>
+actor "Docente" as actor1
 
-user --> screen : 1: opens the choice
-screen --> adv : 2: template_instance(cm)
-user --> screen : 3: chooses a level or a score for each criterion
-screen --> adv : 4: encode(criteria)
-screen --> store : 5: upsert_for_cm(...)
-store --> config : 6: saves the choice
+package "Configuración" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ChooseAdvancedGradeView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ConfigurationController" as ConfigurationController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Configuración" as Configuration
+  }
+}
+
+actor1 -down-> view : 1: niveles y puntuaciones
+view -down-> ConfigurationController : 2: isDefined(activity) : boolean
+view -down-> ConfigurationController : 3: saveFilling(activity, criteria)
+ConfigurationController -down-> Configuration : 4: saveAdvancedGrading(criteria)
 
 @enduml

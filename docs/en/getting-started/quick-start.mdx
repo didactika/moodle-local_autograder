@@ -4,25 +4,23 @@ summary: Turn Autograder on for an assignment and see what it decides.
 order: 20
 ---
 
-This task takes about ten minutes. It turns Autograder on for one assignment of a course and shows how to follow what it does.
+This page is for teachers. You need an assignment, a forum or a quiz with a grade and a close date, in a course where you can edit activities.
 
 <Steps>
-1. Open the settings of an assignment, a forum or a quiz that has a deadline and a grade, and expand the **Autograder** section.
-2. Select **Enable Autograder**.
-3. Enter the **grade to assign**: a number, or an item of the scale, depending on how the activity is graded.
-4. Set the **time to wait** after the deadline before grading, in days, hours and minutes.
+1. Open the settings of the activity and expand the section **Autograder**.
+2. Tick **Enable Autograder**.
+3. In **Grade to assign**, enter the points or choose the item of the scale.
+4. Set the time to wait after the close date, in **Days**, **Hours** and **Minutes**.
 5. Save the settings.
 </Steps>
 
-<Screenshot src="asset:lg-activity-form.webp" alt="The Autograder section in the settings of an assignment" caption="The Autograder section, inside the settings of the activity." url="/course/modedit.php" />
+<Screenshot src="asset:lg-activity-form.webp" alt="The Autograder section in the settings of an assignment, with the switch, the grade to assign and the time to wait" caption="The Autograder section of an assignment." url="/course/modedit.php" width={820} height={410} />
 
-Students who have already done the activity are processed on the next run of cron. Each one is graded when the deadline plus the waiting period has passed, unless a teacher grades them first.
+The next time cron runs, Autograder decides the students who already did the activity. Each one is graded when the close date and the time to wait have passed, unless a teacher grades them first.
 
 ## See what was decided
 
-Open the activity menu and select **Autograder report**. For each student the report shows whether they are waiting, were graded, were graded by a teacher or failed, and when, with what grade and in whose name.
-
-<Screenshot src="asset:rp-activity.webp" alt="The Autograder report of an assignment, with one row per student and their status, date, grade and grader" caption="The report of an activity, with one row per student." url="/report/autograder/index.php" />
+If the site has the [Autograder report](https://github.com/didactika/moodle-report_autograder), open the menu of the activity and select **Autograder report**. Each student has a row that says whether they are waiting or were graded, when, with what grade and in whose name.
 
 > [!TIP]
-> A rubric or a marking guide needs one more step: after saving, follow the link in the Autograder section and fill in the rubric or the guide as you would for a student. See [Rubrics and marking guides](page:guides/rubrics-and-marking-guides).
+> If the activity uses a rubric or a marking guide, there is one more step. See [Grade with a rubric or a marking guide](page:guides/teachers/rubrics-and-marking-guides).

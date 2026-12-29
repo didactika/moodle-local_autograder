@@ -9,7 +9,7 @@ sourceOfTruth: code
 
 ## Purpose
 
-Some activities are assessed on whether students take part, not on the quality of their work. Autograder gives those students the grade a teacher configured, on time, in the name of one of their own teachers, unless a teacher has graded them first. This model names the concepts behind that decision.
+Some activities assess whether students take part, not the quality of their work. Autograder gives those students the grade a teacher chose, on time, in the name of one of their teachers, unless a teacher graded them first. This model names the concepts behind that decision. The words are in the [glossary](./glossary.md).
 
 ## Hierarchy of entities
 
@@ -18,9 +18,9 @@ The vertical position of an entity expresses its importance to the project objec
 | Level | Meaning | Entities | Why they are here |
 | --- | --- | --- | --- |
 | 1 | Core: the project cannot exist without them | Decision | The plugin exists to decide, for a student and an activity, whether and when to give a grade. |
-| 2 | Structural: depend directly on the core | Configuration, Student, Grader | A decision follows from the configuration of an activity, concerns a student and is signed by a grader. |
-| 3 | Detail: qualify or specialise level 2 | GradeLog, DueDate | They describe what happens to a decision: when it is due and what each attempt did. |
-| 4 | Support: catalogues, audit, configuration | ActivityType, SitePolicy, OptOut | They bound which activities, which teachers and which settings apply without changing the meaning of a decision. |
+| 2 | Structural: depend directly on the core | Configuration, Student, Grader | A decision follows from the configuration of an activity, is about a student and is signed by a grader. |
+| 3 | Detail: qualify or specialize level 2 | GradeLog, DueDate | They say when a decision is due and what each attempt did. |
+| 4 | Support: catalogues, audit, configuration | ActivityType, SitePolicy, OptOut | They limit which activities, teachers and settings apply. |
 
 ## Diagrams
 
@@ -32,40 +32,40 @@ The vertical position of an entity expresses its importance to the project objec
 
 | Entity | Level | Definition | Key attributes | Omitted attributes and why |
 | --- | --- | --- | --- | --- |
-| Decision | 1 | What Autograder has decided for one student in one activity: wait, grade, cancel or fail. | `status`, `scheduledgradetime`, `graderid`, `gradedvalue`, `failurereason` | Audit columns are in the [data model](../design/data-model/data-model.svg). |
-| Configuration | 2 | The settings of Autograder in one activity: whether it is on, the grade to assign and the time to wait. | `enabled`, `grademethod`, `gradevalue`, `advancedgrading`, `delayseconds` | |
-| Student | 2 | A person who is enrolled with a role the gradebook grades and who has done the activity. | Moodle user | It is Moodle's `user`, not a table of the plugin. |
-| Grader | 2 | The teacher in whose name a grade is recorded, or the fallback grader of the site. | Moodle user | It is Moodle's `user`, not a table of the plugin. |
-| GradeLog | 3 | The audit trail of each grading attempt, kept apart from the decision. | `outcome`, `message`, `graderid`, `gradevalue` | |
-| DueDate | 3 | The moment a decision is due: the baseline date plus the waiting time. | `baselineduedate`, `duedatereason`, `scheduledgradetime` | It is a set of columns of the decision. |
-| ActivityType | 4 | A kind of activity that may use Autograder: one that takes the work of students and has a grade that a teacher gives. | the type name | The types the site allows are a site setting, not a table; the types that qualify are worked out from the installed plugins. |
-| SitePolicy | 4 | The site settings: teaching roles, teacher selection, fallback grader, notifications and history. | `teacher_source_mode`, `tiebreak`, `fallback_grader` | They are plugin settings. |
-| OptOut | 4 | The preference of a teacher not to have grades recorded in their name. | user preference | It is a user preference, not a table. |
+| Decision | 1 | What Autograder has decided for one student in one activity: wait, grade, cancel or fail. | `status`, `scheduledgradetime`, `graderid`, `gradedvalue`, `failurereason` | The task and the dates of creation and change are in the [data model](../design/data-model/data-model.svg). |
+| Configuration | 2 | The settings of Autograder in one activity: whether it is on, the grade to assign and the time to wait. | `enabled`, `grademethod`, `gradevalue`, `advancedgrading`, `delayseconds` | None. |
+| Student | 2 | A person with an active enrolment and a role that the gradebook grades. | Moodle user | It is the user of Moodle, not a table of the plugin. |
+| Grader | 2 | The teacher in whose name a grade is recorded, or the fallback grader of the site. | Moodle user | It is the user of Moodle, not a table of the plugin. |
+| GradeLog | 3 | One line for each thing done with a decision, kept apart from it. | `outcome`, `message`, `graderid`, `gradevalue` | None. |
+| DueDate | 3 | When a decision is due: a baseline date plus the time to wait. | `baselineduedate`, `duedatereason` | It is saved in the decision. |
+| ActivityType | 4 | A kind of activity that can use Autograder. | name | The types that the site allows are a setting; those that qualify come from the installed plugins. |
+| SitePolicy | 4 | The settings of the site: notices, history, teaching roles, teacher selection, fallback grader and opt-out. | `teacher_source_mode`, `tiebreak`, `fallback_grader`, `allowoptout` | They are settings of the plugin, listed in [Settings](page:reference/settings). |
+| OptOut | 4 | The wish of a teacher not to have automatic grades recorded in their name. | `local_autograder_optout` | It is a user preference, not a table. |
 
 ## Business rules
 
 | ID | Rule | Entities | Source |
 | --- | --- | --- | --- |
-| RN-001 | A student is graded only after doing the activity: by meeting its completion conditions, ignoring those that ask for a grade, or by handing something in where completion is not tracked. | Student, Decision | `decision_planner::engagement` |
-| RN-002 | A grade is due at the baseline date plus the waiting time. The baseline is the close date, a user override, the latest group override or, without a close date, the moment the student finished. | DueDate | `due_date_calculator::calculate` |
-| RN-003 | A grade given by a teacher always wins: Autograder never overwrites it and a graded student is never graded again. | Decision | `grade_student::execute` |
-| RN-004 | The grade is recorded in the name of a teacher of the student who may grade the activity and see the student; the teacher who shares most groups is preferred. Without one, the fallback grader signs; without that, the grading fails. | Grader | `grader_picker::pick_for` |
-| RN-005 | Everything that matters is checked again when the grade is due: the activity, its type, its configuration, the enrolment and the role of the student. | Decision | `grade_student::execute` |
-| RN-006 | There is one decision per student and activity; a decision that is graded, failed, manual or cancelled is final until a new one is planned. | Decision | `decision_repository::ensure` |
-| RN-007 | Turning Autograder off in an activity, or the type of the activity off on the site, cancels the grades still pending. | Configuration, ActivityType | `cancel_module`, `eligibility::set_module_type_enabled` |
-| RN-008 | A quiz that grades itself keeps its own grade: Autograder only grades while a question waits to be marked by hand and gives the gradebook back afterwards. | Decision | `observer::hand_back` |
-| RN-009 | Finished decisions and log entries older than the retention setting are deleted daily. | Decision, GradeLog | `purge_history` |
-| RN-010 | An activity type qualifies when it has a grade and either declares the purpose "assessment" or defines the capability `mod/<type>:grade`. A type that stops qualifying is withdrawn from the enabled ones and what was pending for it is cancelled. | ActivityType | `eligibility::is_module_type_supported`, `eligibility::withdraw_unsupported_types` |
-| RN-011 | A teacher who opted out is never chosen to sign a grade, but only while the site allows opting out. | OptOut, Grader | `grader_picker::usable` |
-| RN-012 | Each failure is reported once, grouped by activity, to the people enrolled in the course who can configure Autograder in the activity. | Decision, Grader | `notify_failures::execute` |
-| RN-013 | A pending decision that is due and has no task behind it is queued again; a healthy site finds none. | Decision | `reconcile_pending::execute`, `decision_repository::orphaned_pending` |
-| RN-014 | The configuration travels in a course backup and the decisions and the log do not. It is restored switched on only where there is something to grade with, and the students are decided again. | Configuration, Decision | `restore_local_autograder_plugin::after_restore_module` |
-| RN-015 | The decisions and the log of a user can be exported and erased through the privacy API; erasing a whole activity also removes its configuration. | Decision, GradeLog, Configuration | `privacy\provider` |
-| RN-016 | Site administrators and users without a role that can grade are never chosen to sign a grade, nor as the fallback grader. | SitePolicy, Grader | `grader_picker::must_never_grade`, `fallback_grader_setting` |
-| RN-017 | The result of a rubric or a marking guide is used only while it still matches the definition: every criterion answered and every answer one that the definition offers. | Configuration | `advanced_grading::filling_is_current` |
+| RN-001 | A student is graded only after doing the activity: by meeting its completion conditions, leaving out those that ask for a grade, or by handing something in where completion is not tracked. | Student, Decision | `classes/local/decision/decision_planner.php:194` |
+| RN-002 | A grade is due at the baseline date plus the time to wait. The baseline is the user override; else the latest group override; else the close date; and without a close date, the moment the student did the activity. An override without a date lifts the close date. | DueDate | `classes/local/decision/due_date_calculator.php:92`, `classes/local/decision/due_date_calculator.php:133` |
+| RN-003 | A grade given by a teacher always wins: Autograder never overwrites it, and a student already graded is not graded again. | Decision | `classes/local/module/module_adapter.php:223`, `classes/local/decision/decision_repository.php:94` |
+| RN-004 | The grade is recorded in the name of a teacher of the course who can grade the activity and see the student. The one who shares the most groups is preferred. Without one, or if writing as them fails, the fallback grader signs; without that, the grading fails. | Grader | `classes/local/grading/grader_picker.php:56`, `classes/task/grade_student.php:138` |
+| RN-005 | When a grade is due, everything is read again: the activity, its type, its configuration, the enrolment, the role, the work of the student and the date. | Decision | `classes/task/grade_student.php:56` |
+| RN-006 | There is one decision for each student and activity. A graded or manual decision is not planned again; a cancelled or failed one is, if the student qualifies again. | Decision | `classes/local/decision/decision_repository.php:207`, `db/install.xml:54` |
+| RN-007 | Turning Autograder off in an activity, or its type off in the site, cancels the pending decisions. Turning it on decides every student again. | Configuration, ActivityType, Decision | `classes/form/autograder_section.php:859`, `classes/local/config/eligibility.php:156` |
+| RN-008 | A quiz that marks itself keeps its own grade: Autograder grades it only while a question waits to be marked by hand, and gives the gradebook back afterwards. | Decision | `classes/observer.php:367`, `classes/local/module/module_adapter.php:262` |
+| RN-009 | Settled decisions and log lines older than the days to keep are deleted every day. With 0 days, everything is kept. | Decision, GradeLog | `classes/task/purge_history.php:42`, `classes/local/decision/decision_repository.php:535` |
+| RN-010 | An activity type qualifies when it has a grade and either declares that its purpose is assessment or defines the capability `mod/<type>:grade`. | ActivityType | `classes/local/config/eligibility.php:236` |
+| RN-011 | A teacher who opted out is never chosen to sign, but only while the site offers the opt-out. | OptOut, Grader | `classes/local/grading/grader_picker.php:96` |
+| RN-012 | Each failure is told once, grouped by activity, to the people enrolled in the course who can configure Autograder in that activity. | Decision | `classes/task/notify_failures.php:216`, `classes/task/notify_failures.php:132` |
+| RN-013 | A pending decision that is due and has lost its task is queued again. | Decision | `classes/local/decision/decision_repository.php:172` |
+| RN-014 | A course backup carries the configuration, never the decisions or the log. It is restored on only if there is something to grade with, and the students are then decided again. | Configuration, Decision | `backup/moodle2/backup_local_autograder_plugin.class.php:49`, `backup/moodle2/restore_local_autograder_plugin.class.php:92` |
+| RN-015 | A privacy request exports and deletes the decisions and the log of a person. The grades they signed for others stay, without their name. | Decision, GradeLog, Configuration | `classes/privacy/provider.php:195`, `classes/privacy/provider.php:373` |
+| RN-016 | Site administrators never sign a grade, neither as teachers nor as the fallback grader. | SitePolicy, Grader | `classes/local/grading/grader_picker.php:219`, `classes/local/config/fallback_grader_setting.php:62` |
+| RN-017 | The result chosen for a rubric or a marking guide is used only while it matches the definition: every criterion answered, with a level or a score that still exists. | Configuration | `classes/local/grading/advanced_grading.php:271` |
+| RN-018 | Deleting an activity or a course deletes its decisions, its log and its configuration. Resetting a course keeps the configuration. | Decision, GradeLog, Configuration | `classes/observer.php:264`, `classes/observer.php:281`, `classes/observer.php:301` |
+| RN-019 | A type without an adapter is followed only through activity completion, with a condition that the student can meet without a grade. | Configuration, ActivityType | `classes/local/decision/decision_planner.php:105` |
 
-## Lifecycles
+## Life cycles
 
-### Decision
-
-![Lifecycle of a decision](./entity-states/entity-states.svg)
+![Life cycle of a decision](./entity-states/entity-states.svg)

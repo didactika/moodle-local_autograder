@@ -1,0 +1,46 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam nodesep 30
+skinparam ranksep 50
+top to bottom direction
+
+class observer
+class catch_up_module
+class decision_repository {
+  {static} ensure()
+  {static} move()
+  {static} settle()
+  {static} cancel()
+  {static} schedule()
+}
+class decision_planner {
+  {static} plan()
+  {static} is_gradable_student()
+  {static} can_tell_when_done()
+}
+class due_date_calculator {
+  {static} calculate()
+}
+class config_repository {
+  {static} get_for_cm()
+  {static} upsert_for_cm()
+}
+class grade_log_repository {
+  {static} record()
+}
+
+observer -down-> decision_repository
+catch_up_module -down-> decision_repository
+decision_repository -down-> decision_planner
+decision_planner -down-> due_date_calculator
+observer -down-> config_repository
+decision_repository -down-> grade_log_repository
+
+legend
+  Sin dibujar: eligibility y las demás tareas
+end legend
+
+@enduml

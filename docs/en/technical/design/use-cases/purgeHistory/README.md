@@ -20,8 +20,8 @@ Analysis: [README](../../../analysis/use-cases/purgeHistory/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `purge_history::execute` | task | `classes/task/purge_history.php:42` |
-| `decision_repository::purge_settled_before` | service | `classes/local/decision/decision_repository.php:535` |
-| `grade_log_repository::purge_before` | service | `classes/local/grading/grade_log_repository.php:129` |
+| `decision_repository::purge_settled_before` | method | `classes/local/decision/decision_repository.php:535` |
+| `grade_log_repository::purge_before` | method | `classes/local/grading/grade_log_repository.php:129` |
 
 ## Sequence
 
@@ -31,11 +31,10 @@ Analysis: [README](../../../analysis/use-cases/purgeHistory/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `purge_history::execute()` | none | the number of decisions and log entries deleted | none |
+| `local_autograder\task\purge_history` | `retentiondays` | rows deleted | none |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_autograder_decision` | delete |
-| `local_autograder_grade_log` | delete |
+| `local_autograder_decision`, `local_autograder_grade_log` | delete |

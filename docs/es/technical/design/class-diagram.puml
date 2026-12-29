@@ -1,44 +1,28 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
 top to bottom direction
 
-package "Entry points" {
-  class autograder_section
-  class modules_page
-  class set_module_type
-  class observer
-  class grade_student
+package "Puntos de entrada" as entry {
+  rectangle "páginas y formulario" as pages
+  rectangle "observer" as obs
+  rectangle "tareas" as tasks
 }
-package "Services" {
-  class config_repository
-  class eligibility
-  class decision_planner
-  class decision_repository
-  class grader_picker
-  class module_adapter
-  class due_date_calculator
-}
-package "Adapters" {
-  class assign_adapter
-  class forum_adapter
-  class quiz_adapter
-  class generic_adapter
+package "local_autograder\\local" as local {
+  rectangle "config" as config
+  rectangle "decision" as decision
+  rectangle "grading" as grading
+  rectangle "module" as module
 }
 
-autograder_section --> config_repository
-modules_page --> eligibility
-set_module_type --> eligibility
-observer --> decision_repository
-grade_student --> decision_planner
-grade_student --> grader_picker
-grade_student --> module_adapter
-decision_planner --> due_date_calculator
-decision_repository --> decision_planner
-module_adapter <|-- assign_adapter
-module_adapter <|-- forum_adapter
-module_adapter <|-- quiz_adapter
-module_adapter <|-- generic_adapter
+pages -down-> config
+obs -down-> decision
+tasks -down-> grading
+tasks -down-> decision
+decision -left-> config
+decision -down-> module
+module -up-> grading
 
 @enduml

@@ -1,18 +1,22 @@
 ---
 title: When Autograder does not grade
-summary: The cases in which a scheduled grade is cancelled or never given.
+summary: The cases in which a pending grade is called off or never given.
 order: 30
 ---
 
-Autograder is built so that it never takes the place of a teacher. These are the cases in which a scheduled grade is not given.
+Autograder never takes the place of a teacher. In these cases it does not give the grade.
 
 <FeatureGrid columns={2}>
-  <Feature icon="school-rounded" title="A teacher grades the student first">The scheduled grade is cancelled permanently. A manual grade always takes priority, and a student who has been graded by hand is never graded again.</Feature>
-  <Feature icon="undo-rounded" title="The student undoes their work">For example by unticking completion, withdrawing a submission or leaving the course. The scheduled grade is cancelled, and it is scheduled again if the student completes the activity later.</Feature>
-  <Feature icon="quiz-rounded" title="The activity grades itself">A quiz that is marked automatically keeps its own grade. Autograder only grades a quiz while a question, such as an essay, is waiting to be marked by hand. As soon as the teacher marks it, the grade of the quiz replaces the one from Autograder.</Feature>
-  <Feature icon="toggle-off-rounded" title="Autograder is switched off">Turning it off in an activity, or disabling the activity type, cancels the scheduled grades. Each activity keeps its own configuration, so turning it on again restores it.</Feature>
+  <Feature icon="school-rounded" title="A teacher grades first">The grade of the teacher stays. If they take it away before the date, the student goes back to waiting.</Feature>
+  <Feature icon="undo-rounded" title="The student undoes the work">For example, by unticking the completion or taking back a submission. The pending grade is called off, and decided again if the student does the activity later.</Feature>
+  <Feature icon="quiz-rounded" title="The quiz marks itself">A quiz without questions to mark by hand keeps its own grade. Autograder only grades it while a question, such as an essay, waits for the teacher. Once it is marked, the grade of the quiz takes its place.</Feature>
+  <Feature icon="toggle-off-rounded" title="Autograder is off">Turning it off in the activity, or its type in the site, calls off the pending grades. Turning it on again decides the students again.</Feature>
 </FeatureGrid>
 
-## Checked again when the grade is due
+## Everything is checked when the date arrives
 
-Autograder does not trust what was true when the grade was scheduled. Everything that matters is checked again at the moment of grading: that the student is still enrolled, that the activity still exists and that a teacher can grade it. A student who no longer meets them is not graded, and the report shows the reason.
+Before it grades, Autograder reads everything again: that the activity is still there and has Autograder on, that the student is still enrolled and has done the work, that nobody graded them, and that the date is still the same. If something changed, the grade is moved or called off.
+
+## Deleting and resetting
+
+Deleting an activity or a course deletes what Autograder kept about it. Resetting a course deletes its decisions and its history, but keeps the settings of the activities for the next edition.

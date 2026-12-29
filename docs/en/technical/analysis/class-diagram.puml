@@ -1,36 +1,46 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
-top to bottom direction
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
 
-class "Activity form" as form <<boundary>>
-class "Activity types page" as types <<boundary>>
-class "Teacher preference page" as optout <<boundary>>
-class "Configuration store" as config <<control>>
-class "Type policy" as policy <<control>>
-class "Decision planner" as planner <<control>>
-class "Decision store" as store <<control>>
-class "Event observer" as observer <<control>>
-class "Grading task" as task <<control>>
-class "Grader picker" as picker <<control>>
-class "Activity adapter" as adapter <<control>>
-class "Configuration" as c <<entity>>
-class "Decision" as d <<entity>>
-class "Grade log" as l <<entity>>
+package "Autograder" {
+  rectangle "Control" <<controlLayer>> {
+    control ConfigurationController
+    control DecisionController
+    control ActivityTypeController
+    control DueDateController
+    control GraderController
+    control GradeLogController
+    control OptOutController
+    control SitePolicyController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Configuration" as Configuration
+    entity "Decision" as Decision
+    entity "ActivityType" as ActivityType
+    entity "DueDate" as DueDate
+    entity "Grader" as Grader
+    entity "GradeLog" as GradeLog
+    entity "OptOut" as OptOut
+    entity "SitePolicy" as SitePolicy
+  }
+}
 
-form --> config
-types --> policy
-optout --> picker
-observer --> store
-task --> planner
-task --> picker
-task --> adapter
-task --> store
-store --> planner
-store --> d
-config --> c
-store --> l
-policy --> store
+ConfigurationController --> Configuration
+DecisionController --> Decision
+ActivityTypeController --> ActivityType
+DueDateController --> DueDate
+GraderController --> Grader
+GradeLogController --> GradeLog
+DecisionController --> Configuration
+OptOutController --> OptOut
+SitePolicyController --> SitePolicy
+
+legend
+  Not drawn: the boundaries, in the diagram of each package,
+and the controls and links of a single use case, in its collaboration
+end legend
 
 @enduml

@@ -1,13 +1,13 @@
 ---
 id: UC-009
 name: requeueLostGrades
-title: Poner de nuevo en cola las calificaciones que perdieron su tarea
+title: Volver a encolar las calificaciones que perdieron su tarea
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-009 Poner de nuevo en cola las calificaciones que perdieron su tarea — realización del análisis
+# UC-009 Volver a encolar las calificaciones que perdieron su tarea — realización del análisis
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,14 +19,17 @@ Requisitos: [README](../../../requirements/use-cases/requeueLostGrades/README.md
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Tarea de red de seguridad | control | Busca las decisiones huérfanas y pide ponerlas en cola. |
-| Almacén de decisiones | control | Encuentra las decisiones huérfanas y programa sus tareas. |
-| Decisión | entidad | El registro pendiente que perdió su tarea. |
+| Scheduler | frontera | Donde Moodle o el cron lo inicia. |
+| DecisionController | control | El único que crea, mueve y cierra decisiones. |
+| Decisión | entidad | Lo que Autograder ha decidido para un estudiante en una actividad: esperar, calificar, cancelar o fallar. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `findDueWithoutTask` no devuelve nada. |
+| A2 | `findDueWithoutTask` se detiene en 500. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-La tarea de calificación que esta pone en cola vuelve a comprobarlo todo antes de escribir una calificación.

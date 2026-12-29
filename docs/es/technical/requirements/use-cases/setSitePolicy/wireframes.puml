@@ -1,15 +1,13 @@
 @startsalt
-{
-  {* Site administration | Plugins | Autograder | Teachers }
-  ==
-  Teachers
-  --
+{+
+  <b>Autograder</b>
+  {/ General | <b>Docentes</b>}
   {
-    Teaching roles | ^Automatic: any role that can grade^
-    Teacher selection | ^Lowest user ID^
-    Fallback grader | "Search for a user..."
-    [ ] Allow teachers to opt out
-    [Save changes]
+    Roles de docente | ^Automático: cualquier rol que pueda calificar^
+    Selección del docente | ^ID de usuario más bajo^
+    Calificador de reserva | ^Buscar un usuario^
+    . | [X] Permitir que los docentes se excluyan
   }
+  {[Guardar cambios]}
 }
 @endsalt

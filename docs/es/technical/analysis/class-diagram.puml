@@ -1,36 +1,46 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
-top to bottom direction
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
 
-class "Activity form" as form <<boundary>>
-class "Activity types page" as types <<boundary>>
-class "Teacher preference page" as optout <<boundary>>
-class "Configuration store" as config <<control>>
-class "Type policy" as policy <<control>>
-class "Decision planner" as planner <<control>>
-class "Decision store" as store <<control>>
-class "Event observer" as observer <<control>>
-class "Grading task" as task <<control>>
-class "Grader picker" as picker <<control>>
-class "Activity adapter" as adapter <<control>>
-class "Configuration" as c <<entity>>
-class "Decision" as d <<entity>>
-class "Grade log" as l <<entity>>
+package "Autograder" {
+  rectangle "Control" <<controlLayer>> {
+    control ConfigurationController
+    control DecisionController
+    control ActivityTypeController
+    control DueDateController
+    control GraderController
+    control GradeLogController
+    control OptOutController
+    control SitePolicyController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Configuración" as Configuration
+    entity "Decisión" as Decision
+    entity "Tipo de actividad" as ActivityType
+    entity "Fecha de vencimiento" as DueDate
+    entity "Docente calificador" as Grader
+    entity "Registro de calificación" as GradeLog
+    entity "Exclusión" as OptOut
+    entity "Política del sitio" as SitePolicy
+  }
+}
 
-form --> config
-types --> policy
-optout --> picker
-observer --> store
-task --> planner
-task --> picker
-task --> adapter
-task --> store
-store --> planner
-store --> d
-config --> c
-store --> l
-policy --> store
+ConfigurationController --> Configuration
+DecisionController --> Decision
+ActivityTypeController --> ActivityType
+DueDateController --> DueDate
+GraderController --> Grader
+GradeLogController --> GradeLog
+DecisionController --> Configuration
+OptOutController --> OptOut
+SitePolicyController --> SitePolicy
+
+legend
+  Sin dibujar: las fronteras, en el diagrama de cada paquete,
+y los controles y enlaces de un solo caso de uso, en su colaboración
+end legend
 
 @enduml

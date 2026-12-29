@@ -1,24 +1,39 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Cron" as user <<actor>>
-class "Grading task" as task <<control>>
-class "Decision planner" as planner <<control>>
-class "Grader picker" as picker <<control>>
-class "Activity adapter" as adapter <<control>>
-class "Decision store" as store <<control>>
-class "Decision" as decision <<entity>>
-class "Grade log" as log <<entity>>
+actor "Planificador" as actor1
 
-user --> task : 1: runs the task of a decision
-task --> planner : 2: plan again from live data
-task --> picker : 3: choose the teacher
-task --> adapter : 4: write the grade
-task --> store : 5: settle the decision
-store --> decision : 6: graded or failed
-store --> log : 7: record the attempt
+package "Calificación" as pkg {
+  rectangle "Entrada" <<externalLayer>> {
+    boundary "Planificador" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DecisionController" as DecisionController
+    control "DueDateController" as DueDateController
+    control "GraderController" as GraderController
+    control "GradeLogController" as GradeLogController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Decisión" as Decision
+    entity "Fecha de vencimiento" as DueDate
+    entity "Docente calificador" as Grader
+    entity "Registro de calificación" as GradeLog
+  }
+}
+
+actor1 -down-> view : 1: llega la fecha
+view -down-> DecisionController : 2: gradeStudent(decision)
+DecisionController -down-> Decision : 3: findPending(decision)
+DecisionController -right-> DueDateController : 4: planDate(activity, student) : date
+DueDateController -down-> DueDate : 5: calculate(overrides, closeDate)
+DecisionController -right-> GraderController : 6: chooseGrader(activity, student) : grader
+GraderController -down-> Grader : 7: findClosest(student)
+DecisionController -down-> Decision : 8: writeGrade(grader, grade)
+DecisionController -left-> GradeLogController : 9: recordOutcome(decision)
+GradeLogController -down-> GradeLog : 10: create(outcome)
 
 @enduml

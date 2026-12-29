@@ -1,0 +1,31 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Administrator" as actor1
+
+package "Data of the site" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "DeletePersonalDataView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DeletePersonalDataController" as DeletePersonalDataController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Decision" as Decision
+    entity "GradeLog" as GradeLog
+    entity "Configuration" as Configuration
+  }
+}
+
+actor1 -down-> view : 1: approves the request
+view -down-> DeletePersonalDataController : 2: deletePersonalData(person)
+DeletePersonalDataController -down-> Decision : 3: deleteByPerson(person)
+DeletePersonalDataController -down-> GradeLog : 4: deleteByPerson(person)
+DeletePersonalDataController -down-> Decision : 5: removeGrader(person)
+DeletePersonalDataController -down-> Configuration : 6: removeAuthor(person)
+
+@enduml

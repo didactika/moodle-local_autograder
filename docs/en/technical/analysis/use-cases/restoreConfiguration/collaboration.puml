@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Teacher" as actor1
+
+package "Data of the site" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "RestoreConfigurationView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "BackupConfigurationController" as BackupConfigurationController
+    control "ActivityTypeController" as ActivityTypeController
+    control "DecisionController" as DecisionController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "ActivityType" as ActivityType
+    entity "Configuration" as Configuration
+    entity "Decision" as Decision
+  }
+}
+
+actor1 -down-> view : 1: performs the restore
+view -down-> BackupConfigurationController : 2: restoreConfiguration(activity, settings)
+BackupConfigurationController -right-> ActivityTypeController : 3: isTypeEnabled(type) : boolean
+ActivityTypeController -down-> ActivityType : 4: qualifies() : boolean
+BackupConfigurationController -down-> Configuration : 5: save(settings)
+BackupConfigurationController -right-> DecisionController : 6: decideStudents(activity)
+DecisionController -down-> Decision : 7: create(student, date)
+
+@enduml

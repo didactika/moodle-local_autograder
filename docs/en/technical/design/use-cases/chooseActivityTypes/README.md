@@ -19,13 +19,11 @@ Analysis: [README](../../../analysis/use-cases/chooseActivityTypes/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `modules.php` | page | `modules.php` |
-| `eligibility::set_module_type_enabled` | service | `classes/local/config/eligibility.php:111` |
-| `eligibility::is_module_type_supported` | service | `classes/local/config/eligibility.php:236` |
-| `eligibility::supported_module_types` | service | `classes/local/config/eligibility.php:211` |
-| `eligibility::withdraw_unsupported_types` | service | `classes/local/config/eligibility.php:182` |
-| Upgrade step | upgrade | `db/upgrade.php` |
-| `cancel_module` task | task | `classes/task/cancel_module.php:41` |
+| `modules.php` | page | `modules.php:35` |
+| `local_autograder/modules` | template | `templates/modules.mustache:73` |
+| `local_autograder/modules (AMD)` | script | `amd/src/modules.js:97` |
+| `eligibility::set_module_type_enabled` | method | `classes/local/config/eligibility.php:111` |
+| `eligibility::apply_type_switch` | method | `classes/local/config/eligibility.php:156` |
 
 ## Sequence
 
@@ -35,12 +33,12 @@ Analysis: [README](../../../analysis/use-cases/chooseActivityTypes/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `modules.php?modname=&enabled=&sesskey=` | the type, the new state and the session key | a redirect with a message | invalid session key, no capability |
+| `modules.php` | `modname`, `enabled`, `sesskey` | redirect with a notice | `invalid_parameter_exception`; the capability is missing |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `config_plugins` | update (enabled types) |
-| `capabilities` | read (the capability `mod/<type>:grade` of each type) |
-| `local_autograder_decision` | update (cancelled) |
+| `config_plugins` (`enabled_modules`) | update |
+| `task_adhoc` | create |
+| `local_autograder_decision` | create, update |

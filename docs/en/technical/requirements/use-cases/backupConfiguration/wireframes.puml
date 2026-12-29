@@ -1,0 +1,7 @@
+@startsalt
+{+
+  <b>Course backup</b>
+  [X] Include activities and resources
+  {[Perform backup] | [Cancel]}
+}
+@endsalt

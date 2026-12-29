@@ -19,16 +19,20 @@ Requisitos: [README](../../../requirements/use-cases/chooseActivityTypes/README.
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Página de tipos de actividad | frontera | Una fila y un interruptor por cada tipo. |
-| Política de tipos | control | Guarda los tipos habilitados. |
-| Almacén de decisiones | control | Cancela las decisiones pendientes del tipo. |
-| Ajuste del sitio | entidad | La lista de tipos habilitados. |
-| Decisión | entidad | El registro que se cancela. |
+| ChooseActivityTypesView | frontera | La página que usa el actor. |
+| ActivityTypeController | control | Sabe qué tipos cumplen y cuáles permite el sitio. |
+| DecisionController | control | El único que crea, mueve y cierra decisiones. |
+| Tipo de actividad | entidad | Una clase de actividad que puede usar Autograder. |
+| Configuración | entidad | Los ajustes de Autograder en una actividad: si está activado, la calificación que asigna y el tiempo de espera. |
+| Decisión | entidad | Lo que Autograder ha decidido para un estudiante en una actividad: esperar, calificar, cancelar o fallar. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `cancelPending` por cada actividad del tipo. |
+| A2 | `setTypeEnabled` lanza un error. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-Cada actividad conserva su propia configuración, de modo que al activar de nuevo el tipo se reanuda, salvo donde ya se registró una calificación.

@@ -19,15 +19,20 @@ Requirements: [README](../../../requirements/use-cases/purgeHistory/README.md)
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Purge task | control | Works out the date and asks both stores to delete. |
-| Decision store | control | Deletes the settled decisions before the date. |
-| Log store | control | Deletes the log entries before the date. |
-| Decision, Grade log | entity | What is deleted. |
+| Scheduler | boundary | Where Moodle or the cron starts it. |
+| DecisionController | control | The only one that creates, moves and settles decisions. |
+| GradeLogController | control | Writes and deletes the lines of the log. |
+| SitePolicy | entity | The settings of the site: notices, history, teaching roles, teacher selection, fallback grader and opt-out. |
+| Decision | entity | What Autograder has decided for one student in one activity: wait, grade, cancel or fail. |
+| GradeLog | entity | One line for each thing done with a decision, kept apart from it. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | The control ends before deleting. |
+| A2 | `deleteSettledBefore` stops at the limit. |
 
 ## Collaboration
 
 ![Collaboration](./collaboration.svg)
-
-## Notes
-
-Failed decisions are deleted too: a retention shorter than the interval of the failure notices would delete failures before they were reported.

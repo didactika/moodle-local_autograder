@@ -3,28 +3,30 @@ id: UC-002
 name: chooseActivityTypes
 title: Choose the activity types
 actor: Administrator
-package: Configuration
+package: Site
 status: draft
 origin: code
 sourceOfTruth: code
 requirement: RF-002
-includes: 
-extends: 
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
 # UC-002 Choose the activity types
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
-| [Use cases](../../use-case-overview.svg) | **Requirements** | [Analysis](../../../analysis/use-cases/chooseActivityTypes/README.md) | [Design](../../../design/use-cases/chooseActivityTypes/README.md) | [Implementation](../../../implementation/use-cases/chooseActivityTypes/README.md) | [Tests](../../../implementation/use-cases/chooseActivityTypes/README.md#tests) |
+| [Use cases](../../../requirements/use-case-overview.svg) | **Requirements** | [Analysis](../../../analysis/use-cases/chooseActivityTypes/README.md) | [Design](../../../design/use-cases/chooseActivityTypes/README.md) | [Implementation](../../../implementation/use-cases/chooseActivityTypes/README.md) | [Tests](../../../implementation/use-cases/chooseActivityTypes/README.md#tests) |
 
 ## Use-case information
 
 | Field | Value |
 | --- | --- |
 | Actor | Administrator |
-| Package | Configuration |
-| Goal | Decide which kinds of activity may use Autograder. |
+| Package | Site settings |
+| Goal | Decide in which activity types the teachers can use Autograder. |
 | Type | Primary, essential |
 | Level | User goal |
 | Requirement | RF-002 |
@@ -32,38 +34,40 @@ extends:
 
 ## Context
 
-The site decides which activity types Autograder may grade, among the installed ones that take the work of students and have a grade that a teacher gives. A type that is switched off hides the settings and stops the grades that were waiting.
+The page **Activity types** lists the types that qualify, with what Autograder reads in each and a switch. Assignments, forums and quizzes are on after the installation.
+
+How it is done: [Choose the activity types](page:guides/administrators/choose-activity-types).
 
 ## Preconditions
 
-- The administrator holds `local/autograder:manage`.
+- The administrator has `local/autograder:manage`.
 
 ## Postconditions
 
-- Success: the type is saved as on or off and, when off, its pending grades are cancelled.
-- Failure: the setting stays as it was.
+- Success: The type is on or off, and its activities follow it.
+- Failure: The type keeps the state it had.
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Opens **Activity types** from the settings of the plugin. | Lists the installed types that meet RN-010, with what Autograder reads in each and its switch. |
-| 2 | Flips the switch of a type. | Saves it at once: the page posts the switch and shows a message. |
-| 3 |  | When the type goes off, queues the cancellation of the pending grades of its activities. |
-| 4 |  | Shows a message with the result. |
+| 1 | Opens **Activity types**. | Lists the types that qualify. |
+| 2 | Turns on the switch of a type. | Saves it and decides again the students of the activities of that type that have Autograder on. |
+| 3 |  | Says that the type is on. |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 2 | The type cannot be graded. | Leaves the setting as it is. | Step 1 |
+| A1 | 2 | The administrator turns the switch off. | Hides the section in the activities of the type and cancels their pending decisions. Each activity keeps its configuration. | Step 3 |
+| A2 | 2 | The type does not qualify. | Refuses it. | Step 0 |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
-| RN-007 | Turning the type of an activity off on the site cancels the grades still pending. |
-| RN-010 | A type is offered only when it has a grade and either declares the purpose "assessment" or defines the capability `mod/<type>:grade`. An installed plugin that meets it is offered with no change. |
+| RN-007 | Turning Autograder off in an activity, or its type off in the site, cancels the pending decisions. Turning it on decides every student again. |
+| RN-010 | An activity type qualifies when it has a grade and either declares that its purpose is assessment or defines the capability `mod/<type>:grade`. |
 
 ## Specification
 

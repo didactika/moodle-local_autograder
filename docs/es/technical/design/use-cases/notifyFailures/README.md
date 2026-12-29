@@ -1,13 +1,13 @@
 ---
 id: UC-008
 name: notifyFailures
-title: Avisar a los docentes de los estudiantes que no se pudieron calificar
+title: Avisar a los docentes de las calificaciones fallidas
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-008 Avisar a los docentes de los estudiantes que no se pudieron calificar — realización del diseño
+# UC-008 Avisar a los docentes de las calificaciones fallidas — realización del diseño
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -20,10 +20,9 @@ Análisis: [README](../../../analysis/use-cases/notifyFailures/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `notify_failures::execute` | tarea | `classes/task/notify_failures.php:61` |
-| `notify_failures::setting_changed` | servicio | `classes/task/notify_failures.php:115` |
-| `notify_failures::recipients_for` | servicio | `classes/task/notify_failures.php:216` |
-| `notify_failures::send` | servicio | `classes/task/notify_failures.php:235` |
-| Message provider `failuredigest` | mensaje | `db/messages.php` |
+| `notify_failures::failures_between` | método | `classes/task/notify_failures.php:132` |
+| `notify_failures::recipients_for` | método | `classes/task/notify_failures.php:216` |
+| `notify_failures::send` | método | `classes/task/notify_failures.php:235` |
 
 ## Secuencia
 
@@ -33,11 +32,12 @@ Análisis: [README](../../../analysis/use-cases/notifyFailures/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `notify_failures::execute()` | ninguna | un mensaje por docente afectado | ninguno: se omite al destinatario que no puede recibirlo |
+| `local_autograder\task\notify_failures` | `lastnotified` | mensaje `failuredigest`, `lastnotified` | ninguno |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
 | `local_autograder_decision` | lectura |
-| `config_plugins` (`lastnotified`) | actualización |
+| `config_plugins` (`lastnotified`) | cambio |
+| `notifications` | creación, a través de los mensajes de Moodle |

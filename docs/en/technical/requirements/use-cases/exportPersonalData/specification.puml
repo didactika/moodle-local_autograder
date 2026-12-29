@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "exportPersonalData" as exportPersonalData {
+  state data <<choice>>
+  state "Exporting each activity" as Exporting
+  state "Exporting the opt-out" as Preference
+  [*] -down[bold]-> data : Administrator: approves the request
+  data -right[dashed]-> [*] : [no data] A1
+  data -down[bold]-> Exporting : [with data]
+  Exporting -down[bold]-> Preference
+  Preference -down[bold]-> [*] : file ready
+}
+
+@enduml

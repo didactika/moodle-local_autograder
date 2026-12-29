@@ -2,23 +2,21 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "setSitePolicy" as setSitePolicy {
-  state " " as Settings
-  state " " as Searching
-  state " " as Saved
-
-  [*] --> Settings : Administrator opens the settings
-  Settings --> Saved : Administrator saves the values
-  Settings --> Searching : Administrator types the name of the fallback grader
-  Searching --> Settings : System lists the users that may sign
-  Saved --> Settings : System refuses a value that is not valid
-  Saved --> [*] : System stores the settings
-
-  note on link
-    Administrator: chooses the policy
-    System: validates and stores
-  end note
+  state "Settings open" as Editing
+  state valid <<choice>>
+  state "Policy saved" as Saved
+  [*] -down[bold]-> Editing : Administrator: opens the settings
+  Editing -left[dashed]-> Editing : types a name: candidates A1
+  Editing -down[bold]-> valid : saves
+  valid -left[dashed]-> Editing : error: [not allowed to sign] A2
+  valid -down[bold]-> Saved : [valid]
+  Saved -down[bold]-> [*]
+  Saved -right[dashed]-> [*] : [summary turned on] A3
 }
 
 @enduml

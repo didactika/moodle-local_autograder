@@ -1,13 +1,13 @@
 ---
 id: UC-006
 name: optOutOfGrading
-title: Excluirme de que se registren calificaciones a mi nombre
+title: Pedir no firmar calificaciones automáticas
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-006 Excluirme de que se registren calificaciones a mi nombre — implementación
+# UC-006 Pedir no firmar calificaciones automáticas — implementación
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,14 +19,15 @@ Diseño: [README](../../../design/use-cases/optOutOfGrading/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `optout.php` | página | `optout.php` | sí |
-| `optout_form` | formulario | `classes/form/optout_form.php` | sí |
-| `grader_picker` | servicio | `classes/local/grading/grader_picker.php` | sí |
-| Privacy provider | proveedor | `classes/privacy/provider.php` | sí |
+| `local_autograder_extend_navigation_user_settings` | función de Moodle | `lib.php:76` | sí |
+| `optout.php` | página | `optout.php:36` | sí |
+| `optout_form` | formulario | `classes/form/optout_form.php:32` | sí |
+| `grader_picker::usable` | método | `classes/local/grading/grader_picker.php:96` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Los usuarios que se excluyeron no son elegidos para firmar | RN-011 | `tests/local/grader_picker_test.php` |
-| La preferencia se exporta | flujo principal | `tests/privacy/provider_test.php` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| La exclusión cuenta mientras el sitio la ofrece | flujo principal, A3, RN-011 | `tests/local/grader_picker_test.php:143` | pasa |
+| Firma en su lugar el siguiente docente más cercano | RN-004, RN-011 | `tests/local/grader_picker_test.php:239` | pasa |
+| Sin prueba automática | A1, A2 |  | sin ejecutar |

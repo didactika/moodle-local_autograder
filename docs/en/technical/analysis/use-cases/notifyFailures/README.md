@@ -1,13 +1,13 @@
 ---
 id: UC-008
 name: notifyFailures
-title: Tell the teachers which students could not be graded
+title: Report the failed grades to the teachers
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-008 Tell the teachers which students could not be graded — analysis realization
+# UC-008 Report the failed grades to the teachers — analysis realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,15 +19,19 @@ Requirements: [README](../../../requirements/use-cases/notifyFailures/README.md)
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Failure task | control | Finds the failures, groups them and sends the summaries. |
-| Decision | entity | The record that failed, with its reason. |
-| Site setting | entity | Whether the notices are on and the instant of the last run. |
-| Message | boundary | What the teacher reads. |
+| Scheduler | boundary | Where Moodle or the cron starts it. |
+| NotifyFailuresController | control | Groups the failures by activity and by person, and sends one message to each. |
+| SitePolicy | entity | The settings of the site: notices, history, teaching roles, teacher selection, fallback grader and opt-out. |
+| Decision | entity | What Autograder has decided for one student in one activity: wait, grade, cancel or fail. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | The control ends at once. |
+| A2 | The control saves the time. |
+| A3 | `sendSummary` cuts the list. |
 
 ## Collaboration
 
 ![Collaboration](./collaboration.svg)
-
-## Notes
-
-The summary goes to the people who can act on it, not to the teacher a grade would have been recorded as: a failed decision stores no grader.

@@ -1,75 +1,74 @@
 ---
 id: UC-009
 name: requeueLostGrades
-title: Poner de nuevo en cola las calificaciones que perdieron su tarea
-actor: System
+title: Volver a encolar las calificaciones que perdieron su tarea
+actor: Scheduler
 package: Grading
-requirement: RF-009
-includes: 
-extends: 
 status: draft
 origin: code
 sourceOfTruth: code
+requirement: RF-009
+includes:
+extends:
+entryPoints:
+interface: api
 ---
 
-# UC-009 Poner de nuevo en cola las calificaciones que perdieron su tarea
+# UC-009 Volver a encolar las calificaciones que perdieron su tarea
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
-| [Casos de uso](../../use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/requeueLostGrades/README.md) | [Diseño](../../../design/use-cases/requeueLostGrades/README.md) | [Implementación](../../../implementation/use-cases/requeueLostGrades/README.md) | [Pruebas](../../../implementation/use-cases/requeueLostGrades/README.md#pruebas) |
+| [Casos de uso](../../../requirements/use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/requeueLostGrades/README.md) | [Diseño](../../../design/use-cases/requeueLostGrades/README.md) | [Implementación](../../../implementation/use-cases/requeueLostGrades/README.md) | [Pruebas](../../../implementation/use-cases/requeueLostGrades/README.md#pruebas) |
 
 ## Información del caso de uso
 
 | Campo | Valor |
 | --- | --- |
-| Actor | Sistema |
-| Paquete | Grading |
-| Objetivo | Asegurar que ninguna decisión que ya venció se queda sin una tarea que la califique. |
+| Actor | Planificador |
+| Paquete | Calificación |
+| Objetivo | Calificar a un estudiante aunque se perdiera la tarea de su decisión. |
 | Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
 | Requisito | RF-009 |
-| Entidades del dominio | Decision |
+| Entidades del dominio | Decisión |
 
 ## Contexto
 
-Cada decisión tiene una tarea para su propio momento. Una cola vaciada a mano, un sitio trasladado entre servidores o un fallo pueden dejar una decisión vencida sin ella. Esta red de seguridad se ejecuta cada treinta minutos y, en un sitio sano, no encuentra nada.
+La tarea se ejecuta cada 30 minutos.
+
+Cómo se hace: [Solución de problemas](page:guides/troubleshooting).
 
 ## Precondiciones
 
-- Hay decisiones pendientes.
+- El cron se ejecuta.
 
 ## Postcondiciones
 
-- Éxito: cada decisión vencida sin tarea vuelve a tener una.
-- Fallo: un lote completo lo continúa la siguiente ejecución.
+- Éxito: Toda decisión que ha vencido tiene una tarea.
+- Fallo: La siguiente ejecución vuelve a mirar.
 
 ## Flujo principal
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 |  | Se ejecuta cada treinta minutos y busca decisiones pendientes que ya vencieron y no tienen tarea. |
-| 2 |  | Pone en cola una tarea de calificación para cada una. |
-| 3 |  | Indica cuántas puso de nuevo en cola y, cuando el lote estaba completo, que la siguiente ejecución continuará. |
+| 1 | Inicia la tarea. | Busca las decisiones pendientes que han vencido y no tienen tarea. |
+| 2 |  | Encola una tarea nueva para cada una. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | No hay ninguna. | No hace nada. | Fin |
+| A1 | 1 | No hay ninguna. | Termina. | Paso 0 |
+| A2 | 2 | Hay 500 o más. | Encola 500 y deja el resto para la siguiente ejecución. | Paso 0 |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-013 | Una decisión pendiente que venció y no tiene tarea detrás se pone de nuevo en cola; un sitio sano no encuentra ninguna. |
-| RN-005 | Todo lo que importa se comprueba de nuevo cuando vence la calificación. |
+| RN-013 | Una decisión pendiente que ha vencido y ha perdido su tarea se pone de nuevo en cola. |
 
 ## Especificación
 
 Fuente de verdad del comportamiento: [specification.puml](./specification.puml)
 
 ![Especificación](./specification.svg)
-
-## Prototipos
-
-![Prototipos](./wireframes.svg)

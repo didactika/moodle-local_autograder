@@ -2,19 +2,18 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "requeueLostGrades" as requeueLostGrades {
-  state " " as Looking
-  state " " as Queueing
-
-  [*] --> Looking : The task runs
-  Looking --> [*] : System finds nothing
-  Looking --> Queueing : System finds due decisions without a task
-  Queueing --> [*] : System queues a task for each and reports how many
-
-  note on link
-    System: finds, queues
-  end note
+  state found <<choice>>
+  state "Tasks queued again" as Queued
+  [*] -down[bold]-> found : Scheduler: every 30 minutes
+  found -right[dashed]-> [*] : [none] A1
+  found -down[bold]-> Queued : [lost tasks]
+  Queued -down[bold]-> [*]
+  Queued -right[dashed]-> [*] : [500, more next time] A2
 }
 
 @enduml

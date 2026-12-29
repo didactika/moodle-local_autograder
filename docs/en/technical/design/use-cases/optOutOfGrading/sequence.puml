@@ -2,21 +2,19 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Teacher" as actor
+actor "Teacher" as A
 participant "optout.php" as page
 participant "optout_form" as form
-database "user_preferences" as table
-participant "grader_picker" as picker
+database "user_preferences" as db
 
-actor -> page : opens the preference (userid)
-page -> page : permissions and allowoptout
-page --> actor : the form with the current value
-actor -> form : ticks the option and saves
-form -> page : optout
-page -> table : set local_autograder_optout
-page --> actor : message and back to the preferences
-...later...
-picker -> table : usable(userids) reads the preference
+A -> page : userid
+page -> page : own profile, or A2 the capability
+page --> A : A1 not offered
+page -> form : optout
+A -> form : ticked, or A3 unticked
+page -> db : set_user_preference()
+page --> A : preferences of the user
 
 @enduml

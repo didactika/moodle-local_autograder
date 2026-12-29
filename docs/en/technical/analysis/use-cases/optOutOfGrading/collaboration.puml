@@ -1,19 +1,29 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Teacher" as user <<actor>>
-class "Preference page" as screen <<boundary>>
-class "Grader picker" as picker <<control>>
-class "Site policy" as policy <<entity>>
-class "Opt-out" as optout <<entity>>
+actor "Teacher" as actor1
 
-user --> screen : 1: opens the preference
-screen --> policy : 2: is opting out allowed?
-user --> screen : 3: saves the option
-screen --> optout : 4: stores the preference
-picker --> optout : 5: reads it when choosing who signs
+package "Site settings" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "OptOutOfGradingView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "OptOutController" as OptOutController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "SitePolicy" as SitePolicy
+    entity "OptOut" as OptOut
+  }
+}
+
+actor1 -down-> view : 1: does not want to sign
+view -down-> OptOutController : 2: isOffered() : boolean
+OptOutController -down-> SitePolicy : 3: allowsOptOut()
+view -down-> OptOutController : 4: savePreference(teacher, value)
+OptOutController -down-> OptOut : 5: save(value)
 
 @enduml

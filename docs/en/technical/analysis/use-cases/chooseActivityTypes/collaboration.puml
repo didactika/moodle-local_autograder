@@ -1,20 +1,33 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Administrator" as user <<actor>>
-class "Activity types page" as screen <<boundary>>
-class "Type policy" as policy <<control>>
-class "Decision store" as decisions <<control>>
-class "Site setting" as setting <<entity>>
-class "Decision" as decision <<entity>>
+actor "Administrator" as actor1
 
-user --> screen : 1: flips the switch of a type
-screen --> policy : 2: set_module_type(type, enabled)
-policy --> setting : 3: saves the enabled types
-policy --> decisions : 4: cancels the pending grades of the type
-decisions --> decision : 5: marks them cancelled
+package "Site settings" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "ChooseActivityTypesView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ActivityTypeController" as ActivityTypeController
+    control "DecisionController" as DecisionController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "ActivityType" as ActivityType
+    entity "Configuration" as Configuration
+    entity "Decision" as Decision
+  }
+}
+
+actor1 -down-> view : 1: turns a type on or off
+view -down-> ActivityTypeController : 2: listSupportedTypes() : types
+view -down-> ActivityTypeController : 3: setTypeEnabled(type, enabled)
+ActivityTypeController -down-> ActivityType : 4: qualifies() : boolean
+ActivityTypeController -down-> Configuration : 5: findEnabledOfType(type)
+ActivityTypeController -right-> DecisionController : 6: decideStudents(activity)
+DecisionController -down-> Decision : 7: cancelPending(activity)
 
 @enduml

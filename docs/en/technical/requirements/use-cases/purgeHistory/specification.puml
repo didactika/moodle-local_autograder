@@ -2,19 +2,22 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "purgeHistory" as purgeHistory {
-  state " " as Reading
-  state " " as Deleting
-
-  [*] --> Reading : The task runs
-  Reading --> [*] : System keeps everything, the retention is zero
-  Reading --> Deleting : System works out the date from the retention
-  Deleting --> [*] : System deletes the old decisions and log entries and reports how many
-
-  note on link
-    System: deletes what is older than the retention
-  end note
+  state days <<choice>>
+  state "Deleting the settled decisions" as Deleting
+  state "Deleting the lines of the log" as Logs
+  state "Rest left for the next day" as Tomorrow
+  [*] -down[bold]-> days : Scheduler: every day at 3:30
+  days -right[dashed]-> [*] : [0 days] A1
+  days -down[bold]-> Deleting : [some days]
+  Deleting -down[bold]-> Logs : old decisions deleted
+  Deleting -down[dashed]-> Tomorrow : [50,000 rows] A2
+  Logs -down[bold]-> [*] : old lines deleted
+  Tomorrow -down-> [*]
 }
 
 @enduml

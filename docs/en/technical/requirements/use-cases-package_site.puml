@@ -1,0 +1,26 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrator" as A_Administrator
+actor "Teacher" as A_Teacher
+
+rectangle "local_autograder" {
+  package "Site" {
+    usecase "Choose the activity types" as UC_chooseActivityTypes
+    usecase "Ask not to sign automatic grades" as UC_optOutOfGrading
+    usecase "Set who signs and what is kept" as UC_setSitePolicy
+  }
+}
+
+A_Administrator --> UC_chooseActivityTypes
+A_Teacher --> UC_optOutOfGrading
+A_Administrator --> UC_setSitePolicy
+
+legend
+  Not drawn: 12 use cases of other packages
+end legend
+
+@enduml

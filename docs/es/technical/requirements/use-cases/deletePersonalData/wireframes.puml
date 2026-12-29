@@ -1,0 +1,9 @@
+@startsalt
+{+
+  <b>Solicitudes de datos</b>
+  {#
+    Tipo | Usuario | Estado | Acciones
+    Eliminar | Una persona | En espera de aprobación | [Aprobar solicitud]
+  }
+}
+@endsalt

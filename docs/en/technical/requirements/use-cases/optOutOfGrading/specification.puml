@@ -2,23 +2,25 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "optOutOfGrading" as optOutOfGrading {
-  state " " as Checking
-  state " " as Form
-  state " " as Saved
-
-  [*] --> Checking : User opens the preference
-  Checking --> [*] : System refuses, the site does not offer it or the user has no permission
-  Checking --> Form : System shows the current value
-  Form --> [*] : User cancels
-  Form --> Saved : User saves the option
-  Saved --> [*] : System stores the preference and returns to the preferences
-
-  note on link
-    User: ticks or clears the option
-    System: stores the preference
-  end note
+  state offered <<choice>>
+  state "Preference shown" as Editing
+  state choice <<choice>>
+  state "Never chosen to sign" as Out
+  state "Can be chosen" as In
+  [*] -down[bold]-> offered : Teacher: opens the page
+  offered -right[dashed]-> [*] : error: [not offered] A1
+  offered -down[bold]-> Editing : [offered]
+  offered -left[dashed]-> Editing : [another user] A2
+  Editing -down[bold]-> choice : saves
+  choice -down[bold]-> Out : [ticked]
+  choice -down[dashed]-> In : [unticked] A3
+  Out -down[bold]-> [*]
+  In -down-> [*]
 }
 
 @enduml

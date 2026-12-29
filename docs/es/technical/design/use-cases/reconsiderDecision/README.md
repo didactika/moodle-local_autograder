@@ -1,13 +1,13 @@
 ---
 id: UC-004
 name: reconsiderDecision
-title: Reconsiderar una decisión cuando algo cambia
+title: Reconsiderar una decisión tras un cambio
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-004 Reconsiderar una decisión cuando algo cambia — realización del diseño
+# UC-004 Reconsiderar una decisión tras un cambio — realización del diseño
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,10 +19,13 @@ Análisis: [README](../../../analysis/use-cases/reconsiderDecision/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `observer::reconsider` | servicio | `classes/observer.php:318` |
-| `decision_repository::ensure` | servicio | `classes/local/decision/decision_repository.php:207` |
-| `decision_planner::plan` | servicio | `classes/local/decision/decision_planner.php:62` |
-| Tarea `reconcile_pending` | tarea | `classes/task/reconcile_pending.php:45` |
+| `observer` | clase | `classes/observer.php:41` |
+| `observer::graded` | método | `classes/observer.php:97` |
+| `observer::hand_back` | método | `classes/observer.php:367` |
+| `decision_repository::ensure` | método | `classes/local/decision/decision_repository.php:207` |
+| `decision_repository::move` | método | `classes/local/decision/decision_repository.php:333` |
+| `module_adapter::release_override` | método | `classes/local/module/module_adapter.php:262` |
+| `recalculate_module` | tarea | `classes/task/recalculate_module.php:36` |
 
 ## Secuencia
 
@@ -32,11 +35,13 @@ Análisis: [README](../../../analysis/use-cases/reconsiderDecision/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `ensure(cm, config, userid)` | la actividad, su configuración y el estudiante | la decisión, o null | ninguno: nunca lanza error por un estudiante que no ha participado |
+| `local_autograder\observer` | 26 eventos de Moodle de `db/events.php:32` | `decision_cancelled` cuando se cancela | ninguno |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_autograder_decision` | inserción, actualización |
-| `task_adhoc` | inserción, borrado |
+| `local_autograder_decision` | creación, cambio |
+| `task_adhoc` | creación o borrado |
+| `local_autograder_grade_log` | creación |
+| `grade_grades` | cambio en A4 |

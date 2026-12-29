@@ -1,13 +1,13 @@
 ---
 id: UC-001
 name: configureAutograder
-title: Configurar Autograder en una actividad
+title: Activar Autograder en una actividad
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-001 Configurar Autograder en una actividad — realización del diseño
+# UC-001 Activar Autograder en una actividad — realización del diseño
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,9 +19,13 @@ Análisis: [README](../../../analysis/use-cases/configureAutograder/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `autograder_section::validate` | servicio | `classes/form/autograder_section.php:442` |
-| `autograder_section::save` | servicio | `classes/form/autograder_section.php:729` |
-| `config_repository::upsert_for_cm` | servicio | `classes/local/config/config_repository.php:101` |
+| `local_autograder_coursemodule_standard_elements` | función de Moodle | `lib.php:35` |
+| `autograder_section::add_elements` | método | `classes/form/autograder_section.php:62` |
+| `autograder_section::validate` | método | `classes/form/autograder_section.php:442` |
+| `autograder_section::save` | método | `classes/form/autograder_section.php:729` |
+| `config_repository::upsert_for_cm` | método | `classes/local/config/config_repository.php:101` |
+| `catch_up_module` | tarea | `classes/task/catch_up_module.php:37` |
+| `cancel_module` | tarea | `classes/task/cancel_module.php:30` |
 
 ## Secuencia
 
@@ -31,11 +35,13 @@ Análisis: [README](../../../analysis/use-cases/configureAutograder/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `upsert_for_cm(cmid, courseid, enabled, grademethod, gradevalue, advancedgrading, delayseconds, userid)` | los ajustes de una actividad | el registro guardado | calificación no válida, selección ausente |
+| `autograder_section::validate(array)` | `autograder_enabled`, `autograder_grade_point` o `autograder_grade_scale_<id>`, `autograder_days`, `autograder_hours`, `autograder_minutes` | errores por campo | ninguno |
+| `autograder_section::save(stdClass)` | los datos del formulario | `config_created`, `config_updated` o `config_deleted` | sin la capacidad no hace nada |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_autograder_config` | inserción o actualización |
-| `local_autograder_decision` | inserción (decisiones planificadas) |
+| `local_autograder_config` | creación, cambio o borrado |
+| `local_autograder_decision` | creación, cambio |
+| `task_adhoc` | creación |

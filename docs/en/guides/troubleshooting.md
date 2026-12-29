@@ -1,15 +1,17 @@
 ---
 title: Troubleshooting
 summary: What to check when something does not work as expected.
-order: 80
+order: 90
 ---
 
-The [Autograder report](page:guides/review-decisions) shows the status of each student and, for a failed grading, the reason. That is usually the quickest way to find out what happened.
+Look at the row of the student in the [Autograder report](page:guides/teachers/review-decisions) first: it has the status, the date and, for those who can see failures, the reason.
 
-| Problem | Possible cause |
-|---|---|
-| A student who completed the activity is not graded | The deadline plus the waiting period has not passed yet, not all the completion conditions are met, or cron is not running |
-| The Autograder section does not appear in the settings of an activity | The activity type is not enabled on the **Activity types** page, the activity is not graded, or you do not have `local/autograder:configure` |
-| "Autograder was left switched off" appears after saving | The selection of the rubric or the marking guide has not been made, or, for other activity types, there is no completion condition that the student can meet. The message states which one |
-| Grading fails because no grader is found | None of the teachers of the student can grade the activity or see the group of the student, and no fallback grader is set |
-| A quiz still shows the grade of Autograder after marking | Another question of the quiz is still waiting to be marked by hand. The grade of the quiz replaces the one from Autograder once every question is marked |
+| Symptom | Cause | Solution |
+|---|---|---|
+| The section **Autograder** is not in the settings of the activity | The type is off in the site, or you do not have `local/autograder:configure` | Ask an administrator to [turn the type on](page:guides/administrators/choose-activity-types) or to give you the capability |
+| Autograder is off after saving | There is no result for the rubric or the marking guide, or no condition that says who did the activity | [Choose the result](page:guides/teachers/rubrics-and-marking-guides), or add a completion condition |
+| A student who did the activity is not graded | The date has not arrived, or a completion condition is missing | Check the grading date in the report and the completion of the student |
+| The date has passed and the student is still pending | Cron is not running | Check cron. What is due is graded when it runs again, and a grade that lost its task is found in 30 minutes |
+| The grading failed because there is no grader | No teacher of the student can grade the activity, and there is no fallback grader | Give a teacher the role or the group, or [set a fallback grader](page:guides/administrators/choose-who-signs) |
+| The grading failed because the rubric changed | The result no longer matches the criteria | [Choose the result again](page:guides/teachers/rubrics-and-marking-guides) and save the activity |
+| A quiz still has the automatic grade after marking a question | Another question waits to be marked | Mark all of them |

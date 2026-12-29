@@ -1,13 +1,13 @@
 ---
 id: UC-007
 name: setSitePolicy
-title: Set the policy of the site
+title: Set who signs and what is kept
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-007 Set the policy of the site — analysis realization
+# UC-007 Set who signs and what is kept — analysis realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,15 +19,20 @@ Requirements: [README](../../../requirements/use-cases/setSitePolicy/README.md)
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Settings page | boundary | Shows and validates the settings. |
-| Grader search | control | Finds the users that may be the fallback grader. |
-| Grader picker | control | Applies the policy when it chooses who signs. |
-| Site policy | entity | The stored settings. |
+| SetSitePolicyView | boundary | The page that the actor uses. |
+| GraderController | control | Chooses who signs the grade of a student. |
+| SitePolicyController | control | Keeps the settings of the site. |
+| Grader | entity | The teacher in whose name a grade is recorded, or the fallback grader of the site. |
+| SitePolicy | entity | The settings of the site: notices, history, teaching roles, teacher selection, fallback grader and opt-out. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | `searchGraders` returns the candidates. |
+| A2 | `saveSettings` returns the error. |
+| A3 | `saveSettings` keeps the moment. |
 
 ## Collaboration
 
 ![Collaboration](./collaboration.svg)
-
-## Notes
-
-The search of users is a web-service function that only a user who can change the settings may call.

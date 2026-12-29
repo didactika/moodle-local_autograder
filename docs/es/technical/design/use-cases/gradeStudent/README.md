@@ -1,13 +1,13 @@
 ---
 id: UC-003
 name: gradeStudent
-title: Calificar a un estudiante
+title: Calificar a un estudiante cuando llega la fecha
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-003 Calificar a un estudiante — realización del diseño
+# UC-003 Calificar a un estudiante cuando llega la fecha — realización del diseño
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -20,9 +20,12 @@ Análisis: [README](../../../analysis/use-cases/gradeStudent/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `grade_student::execute` | tarea | `classes/task/grade_student.php:56` |
-| `grader_picker::pick_for` | servicio | `classes/local/grading/grader_picker.php:56` |
-| `module_adapter::write_grade` | servicio | `classes/local/module/module_adapter.php:173` |
-| `decision_repository::settle` | servicio | `classes/local/decision/decision_repository.php:413` |
+| `decision_planner::plan` | método | `classes/local/decision/decision_planner.php:62` |
+| `grader_picker::pick_for` | método | `classes/local/grading/grader_picker.php:56` |
+| `teacher_source::closest_to` | método | `classes/local/grading/teacher_source.php:215` |
+| `module_adapter::write_grade` | método | `classes/local/module/module_adapter.php:173` |
+| `acting_as::user` | método | `classes/local/grading/acting_as.php:61` |
+| `decision_repository::settle` | método | `classes/local/decision/decision_repository.php:413` |
 
 ## Secuencia
 
@@ -32,13 +35,13 @@ Análisis: [README](../../../analysis/use-cases/gradeStudent/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `write_grade(userid, graderid)` | el estudiante y el docente | la calificación que se publicó | rechazo de la calificación, tipo de calificación no admitido |
+| `local_autograder\task\grade_student` | `decisionid` | `student_graded` | `grading_failed` con `no_grader` o `grade_write_failed` |
+| `module_adapter::write_grade(int, int)` | estudiante, calificador | la calificación escrita | `moodle_exception` |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_autograder_decision` | actualización |
-| `local_autograder_grade_log` | inserción |
-| `grade_grades` | actualización (mediante la actividad) |
-| `logstore_standard_log` | inserción (`student_graded`) |
+| `local_autograder_decision` | lectura, cambio |
+| `local_autograder_grade_log` | creación |
+| `assign_grades`, `forum_grades`, `grade_grades` | creación o cambio, a través de la actividad o del libro de calificaciones |

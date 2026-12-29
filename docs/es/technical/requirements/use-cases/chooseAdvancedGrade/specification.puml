@@ -2,23 +2,26 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "chooseAdvancedGrade" as chooseAdvancedGrade {
-  state " " as Checking
-  state " " as Filling
-  state " " as Saved
-
-  [*] --> Checking : Teacher opens the choice of the result
-  Checking --> [*] : System warns, the activity has no rubric or guide, or it is not defined
-  Checking --> Filling : System shows the criteria with the previous choice
-  Filling --> [*] : Teacher cancels
-  Filling --> Saved : Teacher saves the choice
-  Saved --> [*] : System stores it and returns to the settings of the activity
-
-  note on link
-    Teacher: chooses a level, or a score and a remark, for each criterion
-    System: checks, stores
-  end note
+  state method <<choice>>
+  state defined <<choice>>
+  state "Rellenando los criterios" as Filling
+  state complete <<choice>>
+  state "Resultado guardado" as Saved
+  [*] -down[bold]-> method : Docente: abre el enlace
+  method -right[dashed]-> [*] : error: [sin rúbrica ni guía] A1
+  method -down[bold]-> defined : [rúbrica o guía]
+  defined -down[dashed]-> [*] : error: [sin definir] A2
+  defined -down[bold]-> Filling : [definida]
+  Filling -down[dotted]-> [*] : cancelar A4
+  Filling -down[bold]-> complete : selecciona Guardar
+  complete -right[dashed]-> Filling : error: [falta un criterio] A3
+  complete -down[bold]-> Saved : [completo]
+  Saved -down[bold]-> [*]
 }
 
 @enduml

@@ -1,0 +1,9 @@
+@startsalt
+{+
+  <b>Data requests</b>
+  {#
+    Type | User | Status | Actions
+    Delete | A person | Awaiting approval | [Approve request]
+  }
+}
+@endsalt

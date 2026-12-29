@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "restoreConfiguration" as restoreConfiguration {
+  state "Activity created" as Created
+  state allowed <<choice>>
+  state "Mapping the rubric or guide" as Mapping
+  state usable <<choice>>
+  state "Restored with Autograder on" as On
+  state "Restored with Autograder off" as Off
+  [*] -down[bold]-> Created : Teacher: performs the restore
+  Created -down[bold]-> allowed
+  allowed -right[dashed]-> [*] : [type off or no grade] A1
+  allowed -down[bold]-> Mapping : [allowed]
+  Mapping -down[bold]-> usable
+  usable -right[dashed]-> Off : [result does not match] A2
+  usable -right[dashed]-> Off : [was off] A3
+  usable -down[bold]-> On : [can grade]
+  On -down[bold]-> [*] : students decided again
+  Off -down-> [*]
+}
+
+@enduml

@@ -2,31 +2,30 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-participant "Cron" as cron
+participant "Cron" as A
 participant "grade_student" as task
-participant "decision_planner" as planner
-participant "grader_picker" as picker
-participant "module_adapter" as adapter
-participant "decision_repository" as store
-database "local_autograder_decision" as table
-database "local_autograder_grade_log" as log
+participant "decision_planner" as plan
+participant "grader_picker" as pick
+participant "module_adapter" as mod
+participant "decision_repository" as dec
 
-cron -> task : execute() for a decision
-task -> store : get(decisionid)
-task -> task : the activity, the type and the configuration still hold?
-task -> planner : is_still_enrolled, is_gradable_student, plan
-task -> adapter : existing_person_grade()
-alt anything fails or a teacher graded
-  task -> store : cancel(decision, reason)
-else the time has not come
-  task -> store : move(decision, plan)
-else
-  task -> picker : pick_for(cmid, student)
-  task -> adapter : write_grade(student, teacher or fallback)
-  task -> store : settle(decision, graded)
-  store -> table : update
-  task -> log : record(graded)
+A -> task : execute()
+task -> plan : is_gradable_student(), plan()
+task -> mod : existing_person_grade()
+alt A1 ya no corresponde, A2 calificada a mano
+  task -> dec : cancel()
+else A3 la fecha se movió
+  task -> dec : move()
+else vence
+  task -> pick : pick_for(), fallback_for()
+  task -> mod : write_grade()
+  mod -> mod : acting_as::user()
+  opt A5 rechazada
+    task -> mod : write_grade() como el calificador de reserva
+  end
+  task -> dec : settle(graded), o failed en A4 y A5
 end
 
 @enduml

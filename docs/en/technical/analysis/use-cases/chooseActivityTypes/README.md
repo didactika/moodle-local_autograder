@@ -19,16 +19,20 @@ Requirements: [README](../../../requirements/use-cases/chooseActivityTypes/READM
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Activity types page | boundary | One row and one switch for each type. |
-| Type policy | control | Saves the enabled types. |
-| Decision store | control | Cancels the pending decisions of the type. |
-| Site setting | entity | The list of enabled types. |
-| Decision | entity | The record that is cancelled. |
+| ChooseActivityTypesView | boundary | The page that the actor uses. |
+| ActivityTypeController | control | Knows which types qualify and which the site allows. |
+| DecisionController | control | The only one that creates, moves and settles decisions. |
+| ActivityType | entity | A kind of activity that can use Autograder. |
+| Configuration | entity | The settings of Autograder in one activity: whether it is on, the grade to assign and the time to wait. |
+| Decision | entity | What Autograder has decided for one student in one activity: wait, grade, cancel or fail. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | `cancelPending` for each activity of the type. |
+| A2 | `setTypeEnabled` raises an error. |
 
 ## Collaboration
 
 ![Collaboration](./collaboration.svg)
-
-## Notes
-
-Each activity keeps its own configuration, so turning the type on again resumes it, except where a grade was already recorded.

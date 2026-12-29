@@ -1,0 +1,48 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam nodesep 30
+skinparam ranksep 50
+top to bottom direction
+
+class grade_student {
+  execute()
+}
+class grader_picker {
+  {static} pick_for()
+  {static} fallback_for()
+}
+class teacher_source {
+  {static} possible_graders_in()
+  {static} closest_to()
+}
+class acting_as {
+  {static} user()
+}
+class advanced_grading {
+  {static} filling_is_current()
+}
+abstract class module_adapter {
+  close_date()
+  submitted_at()
+  write_grade()
+  release_override()
+}
+class assign_adapter
+class forum_adapter
+class quiz_adapter
+class generic_adapter
+
+grade_student -down-> grader_picker
+grade_student -down-> module_adapter
+grader_picker -down-> teacher_source
+module_adapter -right-> acting_as
+module_adapter -left-> advanced_grading
+module_adapter <|-down- assign_adapter
+module_adapter <|-down- forum_adapter
+module_adapter <|-down- quiz_adapter
+module_adapter <|-down- generic_adapter
+
+@enduml

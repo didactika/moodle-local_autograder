@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 70
+skinparam ranksep 45
+top to bottom direction
+title Context - System
+
+state "EVENT_ANNOUNCED" as EVENT_ANNOUNCED
+state "DECISION_UPDATED" as DECISION_UPDATED
+state "DATA_CLEANED" as DATA_CLEANED
+
+[*] -down-> EVENT_ANNOUNCED
+EVENT_ANNOUNCED -down-> DECISION_UPDATED : reconsiderDecision
+EVENT_ANNOUNCED -down-> DATA_CLEANED : deleteObsoleteData
+DECISION_UPDATED -down-> [*]
+DATA_CLEANED -down-> [*]
+
+@enduml

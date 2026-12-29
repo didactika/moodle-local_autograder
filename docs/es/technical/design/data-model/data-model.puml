@@ -1,54 +1,68 @@
 @startuml
 !theme plain
-hide circle
 skinparam linetype polyline
+hide empty members
+hide circle
+skinparam nodesep 30
+skinparam ranksep 60
+top to bottom direction
 
-entity local_autograder_config {
-  * id : int
+entity "local_autograder_config" as c {
+  * id : int <<PK>>
   --
-  cmid : int <<unique>>
-  courseid : int
-  enabled : bool
-  grademethod : char(20)
+  * cmid : int <<FK>>
+  * courseid : int <<FK>>
+  * enabled : int
+  * grademethod : char(20)
   gradevalue : number
   advancedgrading : text
-  delayseconds : int
-  usermodified : int
-  timecreated : int
-  timemodified : int
+  * delayseconds : int
+  * usermodified : int
 }
-entity local_autograder_decision {
-  * id : int
+entity "local_autograder_decision" as d {
+  * id : int <<PK>>
   --
-  cmid : int
-  courseid : int
-  userid : int
-  status : char(20)
-  baselineduedate : int
-  duedatereason : char(20)
-  scheduledgradetime : int
+  * cmid : int <<FK>>
+  * courseid : int <<FK>>
+  * userid : int <<FK>>
+  * status : char(20)
+  * baselineduedate : int
+  * duedatereason : char(20)
+  * scheduledgradetime : int
   adhoctaskid : int
-  graderid : int
+  graderid : int <<FK>>
   gradedvalue : number
   failurereason : char(40)
-  timecreated : int
-  timemodified : int
 }
-entity local_autograder_grade_log {
-  * id : int
+entity "local_autograder_grade_log" as g {
+  * id : int <<PK>>
   --
   decisionid : int
-  cmid : int
-  courseid : int
-  userid : int
-  outcome : char(20)
+  * cmid : int <<FK>>
+  * courseid : int <<FK>>
+  * userid : int <<FK>>
+  * outcome : char(20)
   graderid : int
   gradevalue : number
   message : text
-  timecreated : int
+}
+entity "course_modules (Moodle)" as cm {
+  * id : int <<PK>>
+}
+entity "task_adhoc (Moodle)" as t {
+  * id : int <<PK>>
 }
 
-local_autograder_config ||..o{ local_autograder_decision : cmid
-local_autograder_decision ||..o{ local_autograder_grade_log : decisionid
+cm ||-down-o| c : tiene
+cm ||-down-o{ d : tiene
+d ||-down-o{ g : se registra en
+d |o-right-o| t : espera
+
+note bottom of c
+  Único: cmid
+end note
+note right of d
+  Único: cmid, userid
+end note
 
 @enduml

@@ -1,15 +1,17 @@
 ---
 title: Solución de problemas
-summary: Qué comprobar cuando algo no funciona como se espera.
-order: 80
+summary: Qué comprobar cuando algo no funciona como esperas.
+order: 90
 ---
 
-El [informe de Autograder](page:guides/review-decisions) muestra el estado de cada estudiante y, en una calificación fallida, el motivo. Suele ser la forma más rápida de saber qué ocurrió.
+Mira primero la fila del estudiante en el [informe de Autograder](page:guides/teachers/review-decisions): tiene el estado, la fecha y, para quien puede ver los fallos, el motivo.
 
-| Problema | Causa posible |
-|---|---|
-| Un estudiante que completó la actividad no se califica | La fecha límite más el tiempo de espera todavía no han pasado, no se cumplen todas las condiciones de finalización, o cron no se ejecuta |
-| La sección Autograder no aparece en los ajustes de una actividad | El tipo de actividad no está habilitado en la página **Tipos de actividad**, la actividad no se califica, o no tiene `local/autograder:configure` |
-| Tras guardar aparece «Autograder se dejó desactivado» | No se ha hecho la selección de la rúbrica o de la guía de evaluación, o, en otros tipos de actividad, no hay una condición de finalización que el estudiante pueda cumplir. El mensaje indica cuál |
-| La calificación falla porque no se encuentra calificador | Ninguno de los docentes del estudiante puede calificar la actividad o ver el grupo del estudiante, y no hay calificador de reserva |
-| Un cuestionario sigue mostrando la calificación de Autograder tras corregirlo | Otra pregunta del cuestionario sigue esperando corrección manual. La calificación del cuestionario sustituye a la de Autograder cuando todas las preguntas están corregidas |
+| Síntoma | Causa | Solución |
+|---|---|---|
+| La sección **Autograder** no está en los ajustes de la actividad | El tipo está desactivado en el sitio, o no tienes `local/autograder:configure` | Pide a un administrador que [active el tipo](page:guides/administrators/choose-activity-types) o que te dé la capacidad |
+| Autograder queda desactivado al guardar | No hay resultado para la rúbrica o la guía de evaluación, o no hay una condición que diga quién hizo la actividad | [Elige el resultado](page:guides/teachers/rubrics-and-marking-guides), o añade una condición de finalización |
+| Un estudiante que hizo la actividad no se califica | La fecha no ha llegado, o falta una condición de finalización | Mira la fecha de calificación en el informe y la finalización del estudiante |
+| La fecha ha pasado y el estudiante sigue pendiente | El cron no se ejecuta | Comprueba el cron. Lo que ha vencido se califica cuando vuelve a ejecutarse, y una calificación que perdió su tarea se encuentra en 30 minutos |
+| La calificación falló porque no hay calificador | Ningún docente del estudiante puede calificar la actividad, y no hay calificador de reserva | Da el rol o el grupo a un docente, o [fija un calificador de reserva](page:guides/administrators/choose-who-signs) |
+| La calificación falló porque cambió la rúbrica | El resultado ya no coincide con los criterios | [Elige el resultado otra vez](page:guides/teachers/rubrics-and-marking-guides) y guarda la actividad |
+| Un cuestionario sigue con la calificación automática tras corregir una pregunta | Otra pregunta espera corrección | Corrígelas todas |

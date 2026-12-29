@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Teacher" as A
+participant "Backup of Moodle" as core
+participant "backup_local_autograder_plugin" as plugin
+database "local_autograder_config" as db
+
+A -> core : performs the backup
+loop each activity
+  core -> plugin : define_module_plugin_structure()
+  plugin -> db : cmid
+  db --> plugin : settings, or nothing (A1)
+end
+core --> A : backup file
+
+@enduml

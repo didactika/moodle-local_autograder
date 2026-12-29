@@ -2,24 +2,27 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Teacher" as actor
+actor "Docente" as A
 participant "advanced.php" as page
 participant "advanced_grading" as adv
-participant "config_repository" as store
-database "local_autograder_config" as table
+participant "advanced_grading_form" as form
+participant "config_repository" as cfg
 
-actor -> page : opens the choice (cmid)
-page -> adv : is_defined(cm), template_instance(cm)
-alt not a rubric or a guide, or not defined
-  page --> actor : message and back to the settings
+A -> page : cmid
+page -> page : ¿rúbrica o guía? (A1)
+page -> adv : is_defined() (A2)
+page -> adv : template_instance()
+page -> form : criterios con el resultado guardado
+alt A4 cancelar
+  form --> A : ajustes de la actividad
+else A3 falta un criterio
+  form --> A : error
 else
-  page --> actor : the criteria with the previous choice
-  actor -> page : chooses and saves
-  page -> adv : encode(criteria)
-  page -> store : upsert_for_cm(cmid, ..., encoded choice)
-  store -> table : update
-  page --> actor : message and back to the settings
+  page -> adv : encode()
+  page -> cfg : upsert_for_cm()
+  page --> A : ajustes de la actividad
 end
 
 @enduml

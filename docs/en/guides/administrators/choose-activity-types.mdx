@@ -1,0 +1,34 @@
+---
+title: Choose the activity types
+summary: Decide in which kinds of activity the teachers can use Autograder.
+order: 10
+---
+
+This page is for administrators. You need `local/autograder:manage`, which managers have by default.
+
+<Steps>
+1. Go to **Site administration > Plugins > Local plugins > Autograder** and, in the tab **General**, select **Activity types**.
+2. Find the type. The filters **All**, **On** and **Off** narrow the list, and with eight types or more there is a search.
+3. Use its switch. The change is saved at once and a message says so.
+</Steps>
+
+<Screenshot src="asset:lg-types.webp" alt="The Activity types page, with a switch for each type of activity and the filters All, On and Off" caption="The types that can use Autograder." url="/local/autograder/modules.php" width={1440} height={1139} />
+
+Assignments, forums and quizzes are on after the installation.
+
+## What turning a type off does
+
+The section **Autograder** disappears from the activities of that type, and their pending grades are called off. Each activity keeps its settings, so turning the type on again decides its students again. The grades already given do not change.
+
+## Which types are listed
+
+Those that have a grade and take the work of students: the type declares that its purpose is assessment, or has a capability `mod/<type>:grade`. In a standard Moodle, they are assignments, forums, lessons, quizzes and workshops. An activity plugin that you install appears by itself if it meets the rule.
+
+## What Autograder reads in each
+
+| Type | What says that the student did it |
+|---|---|
+| Assignment | The submissions, or the completion |
+| Forum | The posts, or the completion |
+| Quiz | The finished attempts, or the completion |
+| The others | Only the completion: the activity needs a condition that the student can meet without a grade |

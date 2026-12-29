@@ -2,22 +2,30 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 70
+top to bottom direction
 
-[*] --> Pending : the student did the activity, with its time
-Pending --> Graded : the time came and the grade was saved
-Pending --> Failed : the time came and nobody could grade
-Pending --> Manual : a teacher graded first
-Pending --> Cancelled : the work was undone, the student left or Autograder went off
-Pending --> Pending : an override or an extension moves the time
-Graded --> [*]
-Failed --> [*]
-Manual --> [*]
-Cancelled --> [*]
+state "Pending: waits for its date" as Pending
+state "Graded" as Graded
+state "Manual: a teacher graded" as Manual
+state "Failed" as Failed
+state "Cancelled" as Cancelled
 
-note right of Cancelled
-  A decision that is not pending is kept
-  until the history is purged; a new one
-  is planned if the student does the work again.
-end note
+[*] -down-> Pending : configureAutograder,\nreconsiderDecision
+Pending -down-> Graded : gradeStudent
+Pending -down-> Failed : gradeStudent
+Pending -left-> Manual : reconsiderDecision,\ngradeStudent
+Manual -down-> Pending : reconsiderDecision
+Pending -right-> Cancelled : reconsiderDecision,\nconfigureAutograder,\nchooseActivityTypes
+Cancelled -down-> Pending : reconsiderDecision
+Failed -up-> Pending : reconsiderDecision
+Graded -down-> [*] : purgeHistory
+Failed -down-> [*] : purgeHistory
+
+legend
+  A manual decision goes back to pending only if the grade is
+  withdrawn before the date. Manual and cancelled decisions
+  are purged too.
+end legend
 
 @enduml

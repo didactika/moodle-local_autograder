@@ -1,19 +1,30 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Administrator" as user <<actor>>
-class "Settings page" as screen <<boundary>>
-class "Grader search" as search <<control>>
-class "Grader picker" as picker <<control>>
-class "Site policy" as policy <<entity>>
+actor "Administrador" as actor1
 
-user --> screen : 1: opens the settings
-screen --> search : 2: search(query)
-user --> screen : 3: saves the values
-screen --> policy : 4: stores the settings
-picker --> policy : 5: reads them when it chooses who signs
+package "Ajustes del sitio" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "SetSitePolicyView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "GraderController" as GraderController
+    control "SitePolicyController" as SitePolicyController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Docente calificador" as Grader
+    entity "Política del sitio" as SitePolicy
+  }
+}
+
+actor1 -down-> view : 1: reglas del sitio
+view -down-> GraderController : 2: searchGraders(text) : candidates
+GraderController -down-> Grader : 3: findWithGradingRole(text)
+view -down-> SitePolicyController : 4: saveSettings(settings)
+SitePolicyController -down-> SitePolicy : 5: save(settings)
 
 @enduml
