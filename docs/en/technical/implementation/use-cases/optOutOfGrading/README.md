@@ -30,4 +30,6 @@ Design: [README](../../../design/use-cases/optOutOfGrading/README.md)
 | --- | --- | --- | --- |
 | The opt-out counts while the site offers it | main flow, A3, RN-011 | `tests/local/grader_picker_test.php:143` | passing |
 | The next closest teacher signs instead | RN-004, RN-011 | `tests/local/grader_picker_test.php:239` | passing |
-| No automated test | A1, A2 |  | not run |
+| The preferences link to the page only while the site offers it | main flow, A1 | `tests/optout_test.php:39` | passing |
+| Changing the preference of somebody else takes the right to edit their profile | A2 | `tests/optout_test.php:58` | passing |
+| The form sends what was ticked | main flow | `tests/optout_test.php:75` | passing |

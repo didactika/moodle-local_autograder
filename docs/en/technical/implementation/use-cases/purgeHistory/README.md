@@ -28,4 +28,6 @@ Design: [README](../../../design/use-cases/purgeHistory/README.md)
 | Test | Covers | Location | Result |
 | --- | --- | --- | --- |
 | The purge spares pending decisions | main flow, RN-009 | `tests/local/decision_repository_test.php:233` | passing |
-| No automated test | A1, A2 |  | not run |
+| The task deletes only what is finished and old | main flow, RN-009 | `tests/task/purge_history_test.php:32` | passing |
+| A retention of zero keeps everything | A1 | `tests/task/purge_history_test.php:58` | passing |
+| No automated test | A2 |  | not run |

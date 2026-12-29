@@ -28,4 +28,6 @@ Diseño: [README](../../../design/use-cases/purgeHistory/README.md)
 | Prueba | Cubre | Ubicación | Resultado |
 | --- | --- | --- | --- |
 | La limpieza respeta las decisiones pendientes | flujo principal, RN-009 | `tests/local/decision_repository_test.php:233` | pasa |
-| Sin prueba automática | A1, A2 |  | sin ejecutar |
+| La tarea borra solo lo terminado y antiguo | flujo principal, RN-009 | `tests/task/purge_history_test.php:32` | pasa |
+| Con cero días se conserva todo | A1 | `tests/task/purge_history_test.php:58` | pasa |
+| Sin prueba automática | A2 |  | sin ejecutar |
