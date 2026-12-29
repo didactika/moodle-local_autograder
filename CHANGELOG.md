@@ -25,6 +25,7 @@ its own $plugin->release line -- no need to reconcile entries across branches.
 
 ### Fixed
 
+- The Spanish interface says **guía de evaluación** for a marking guide.
 - The text of a warning reads on its yellow tint: its contrast reaches the 4.5:1 that WCAG 2 AA asks for.
 
 ## [1.3.1-m503] - 2026-11-25
