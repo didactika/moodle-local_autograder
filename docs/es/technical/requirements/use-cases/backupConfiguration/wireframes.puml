@@ -1,0 +1,7 @@
+@startsalt
+{+
+  <b>Copia de seguridad del curso</b>
+  [X] Incluir actividades y recursos
+  {[Ejecutar copia de seguridad] | [Cancelar]}
+}
+@endsalt

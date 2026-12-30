@@ -2,23 +2,25 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "optOutOfGrading" as optOutOfGrading {
-  state " " as Checking
-  state " " as Form
-  state " " as Saved
-
-  [*] --> Checking : User opens the preference
-  Checking --> [*] : System refuses, the site does not offer it or the user has no permission
-  Checking --> Form : System shows the current value
-  Form --> [*] : User cancels
-  Form --> Saved : User saves the option
-  Saved --> [*] : System stores the preference and returns to the preferences
-
-  note on link
-    User: ticks or clears the option
-    System: stores the preference
-  end note
+  state offered <<choice>>
+  state "Preferencia a la vista" as Editing
+  state choice <<choice>>
+  state "Nunca se le elige para firmar" as Out
+  state "Se le puede elegir" as In
+  [*] -down[bold]-> offered : Docente: abre la página
+  offered -right[dashed]-> [*] : error: [no se ofrece] A1
+  offered -down[bold]-> Editing : [se ofrece]
+  offered -left[dashed]-> Editing : [otro usuario] A2
+  Editing -down[bold]-> choice : guarda
+  choice -down[bold]-> Out : [marcada]
+  choice -down[dashed]-> In : [desmarcada] A3
+  Out -down[bold]-> [*]
+  In -down-> [*]
 }
 
 @enduml

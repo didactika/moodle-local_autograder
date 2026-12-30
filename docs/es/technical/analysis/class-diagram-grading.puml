@@ -1,0 +1,31 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Calificación" {
+  rectangle "Frontera" <<viewLayer>> {
+    boundary Scheduler
+    boundary System
+  }
+  rectangle "Control" <<controlLayer>> {
+    control DecisionController
+    control DueDateController
+    control GraderController
+    control GradeLogController
+  }
+}
+
+Scheduler --> DecisionController
+DecisionController --> DueDateController
+DecisionController --> GraderController
+DecisionController --> GradeLogController
+System --> DecisionController
+
+legend
+  Sin dibujar: las entidades
+end legend
+
+@enduml

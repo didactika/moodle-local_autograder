@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "System" as actor1
+
+package "Upkeep" as pkg {
+  rectangle "Incoming" <<externalLayer>> {
+    boundary "System" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DecisionController" as DecisionController
+    control "GradeLogController" as GradeLogController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Decision" as Decision
+    entity "GradeLog" as GradeLog
+    entity "Configuration" as Configuration
+  }
+}
+
+actor1 -down-> view : 1: event
+view -down-> DecisionController : 2: deleteObsoleteData(activity)
+DecisionController -down-> Decision : 3: deleteByActivity(activity)
+DecisionController -right-> GradeLogController : 4: deleteLog(activity)
+GradeLogController -down-> GradeLog : 5: deleteByActivity(activity)
+DecisionController -down-> Configuration : 6: deleteByActivity(activity)
+
+@enduml

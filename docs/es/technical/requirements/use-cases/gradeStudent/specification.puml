@@ -2,27 +2,35 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "gradeStudent" as gradeStudent {
-  state " " as Waiting
-  state " " as Checking
-  state " " as Picking
-  state " " as Writing
-  state " " as Settled
-
-  [*] --> Waiting : A decision is pending with its time
-  Waiting --> Checking : The task of the decision runs
-  Checking --> Settled : System cancels it, for instance a teacher graded first
-  Checking --> Waiting : System moves it, for instance an extension arrived
-  Checking --> Picking : Everything holds at the time of the grade
-  Picking --> Writing : System chooses the teacher, or the fallback grader
-  Picking --> Settled : System fails it, there is nobody to grade as
-  Writing --> Settled : System saves the grade through the activity, or fails it
-  Settled --> [*] : System keeps the record in the log
-
-  note on link
-    System: checks again, chooses, writes, records
-  end note
+  state "Leyendo todo de nuevo" as Checking
+  state still <<choice>>
+  state "Eligiendo quién firma" as Choosing
+  state someone <<choice>>
+  state "Escribiendo la calificación" as Writing
+  state written <<choice>>
+  state "Estudiante calificado" as Graded
+  state "Decisión cerrada o movida" as Closed
+  state "Decisión fallida" as Failed
+  [*] -down[bold]-> Checking : Planificador: inicia la tarea
+  Checking -down[bold]-> still
+  still -right[dashed]-> Closed : [ya no corresponde] A1
+  still -right[dashed]-> Closed : [calificó un docente] A2
+  still -right[dashed]-> Closed : [fecha movida] A3
+  still -down[bold]-> Choosing : [vence]
+  Choosing -down[bold]-> someone
+  someone -right[dashed]-> Failed : error: [nadie] A4
+  someone -down[bold]-> Writing : [hay calificador]
+  Writing -down[bold]-> written
+  written -right[dashed]-> Failed : error: [rechazada dos veces] A5
+  written -down[bold]-> Graded : [escrita]
+  Graded -down[bold]-> [*]
+  Closed -down-> [*]
+  Failed -down-> [*]
 }
 
 @enduml

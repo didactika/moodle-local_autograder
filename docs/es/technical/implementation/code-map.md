@@ -9,21 +9,32 @@ sourceOfTruth: code
 
 | Elemento del modelo | Tipo | Ubicación en el código | Verificado |
 | --- | --- | --- | --- |
-| Configuration | tabla | `db/install.xml` (`local_autograder_config`) | sí |
-| Decision | tabla | `db/install.xml` (`local_autograder_decision`) | sí |
-| Registro de calificación | tabla | `db/install.xml` (`local_autograder_grade_log`) | sí |
-| Guardar la configuración | método | `classes/local/config/config_repository.php:101` | sí |
-| Sección del formulario de la actividad | clase | `classes/form/autograder_section.php` | sí |
-| Tipos de actividad habilitados | método | `classes/local/config/eligibility.php:111` | sí |
-| Regla de los tipos de actividad | métodos | `classes/local/config/eligibility.php:182`, `:211`, `:236` | sí |
-| Planificar una decisión | método | `classes/local/decision/decision_planner.php:62` | sí |
-| Fecha de vencimiento | método | `classes/local/decision/due_date_calculator.php` | sí |
-| Ciclo de vida de la decisión | métodos | `classes/local/decision/decision_repository.php:207`, `:413`, `:440` | sí |
-| Tarea de calificación | método | `classes/task/grade_student.php:56` | sí |
-| Elección del docente | método | `classes/local/grading/grader_picker.php:56` | sí |
-| Escribir la calificación | método | `classes/local/module/module_adapter.php:173` | sí |
-| Observadores de eventos | clase | `classes/observer.php`, `db/events.php` | sí |
-| Capacidades del plugin | archivo | `db/access.php` | sí |
-| Tareas programadas | archivo | `db/tasks.php` | sí |
-| Eventos del plugin | clases | `classes/event/` | sí |
-| Privacidad | clase | `classes/privacy/provider.php` | sí |
+| Decisión | entidad | `classes/local/decision/decision_repository.php:39` | sí |
+| Configuración | entidad | `classes/local/config/config_repository.php:28` | sí |
+| Estudiante | entidad | `classes/local/decision/decision_planner.php:273` | sí |
+| Docente calificador | entidad | `classes/local/grading/grader_picker.php:42` | sí |
+| Registro de calificación | entidad | `classes/local/grading/grade_log_repository.php:34` | sí |
+| Fecha de vencimiento | entidad | `classes/local/decision/due_date_calculator.php:34` | sí |
+| Tipo de actividad | entidad | `classes/local/config/eligibility.php:211` | sí |
+| Política del sitio | entidad | `settings.php:42` | sí |
+| Exclusión | entidad | `lib.php:99` | sí |
+| ConfigurationController | clase | `classes/form/autograder_section.php:729` | sí |
+| ActivityTypeController | clase | `classes/local/config/eligibility.php:32` | sí |
+| DecisionController | clase | `classes/local/decision/decision_repository.php:39` | sí |
+| DueDateController | clase | `classes/local/decision/decision_planner.php:38` | sí |
+| GraderController | clase | `classes/local/grading/grader_picker.php:42` | sí |
+| GradeLogController | clase | `classes/local/grading/grade_log_repository.php:34` | sí |
+| SitePolicyController | clase | `settings.php:44` | sí |
+| OptOutController | clase | `optout.php:29` | sí |
+| NotifyFailuresController | clase | `classes/task/notify_failures.php:47` | sí |
+| ExportPersonalDataController | clase | `classes/privacy/provider.php:195` | sí |
+| DeletePersonalDataController | clase | `classes/privacy/provider.php:373` | sí |
+| BackupConfigurationController | clase | `backup/moodle2/restore_local_autograder_plugin.class.php:55` | sí |
+| Adaptador de la tarea | clase | `classes/local/module/assign_adapter.php:42` | sí |
+| Adaptador del foro | clase | `classes/local/module/forum_adapter.php:37` | sí |
+| Adaptador del cuestionario | clase | `classes/local/module/quiz_adapter.php:36` | sí |
+| Adaptador de los demás tipos | clase | `classes/local/module/generic_adapter.php:32` | sí |
+| Actuar como el calificador | clase | `classes/local/grading/acting_as.php:47` | sí |
+| Quién cuenta como docente | clase | `classes/local/grading/teacher_source.php:52` | sí |
+| Comprobación de permisos | fichero | `db/access.php:35` | sí |
+| Eventos del registro | clase | `classes/event/student_graded.php:29` | sí |

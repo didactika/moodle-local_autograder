@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+participant "Moodle" as A
+participant "observer" as obs
+participant "repositories" as rep
+participant "catch_up_module" as task
+
+alt activity deleted
+  A -> obs : module_deleted()
+  obs -> rep : delete_for_cm()
+else A1 course deleted
+  A -> obs : course_deleted()
+  obs -> rep : delete_for_course()
+else A2 course reset
+  A -> obs : course_reset()
+  obs -> rep : delete_for_course(), without the configuration
+  obs -> task : queue for each activity
+end
+
+@enduml

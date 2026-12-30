@@ -1,19 +1,29 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "System" as user <<actor>>
-class "Failure task" as task <<control>>
-class "Site setting" as setting <<entity>>
-class "Decision" as decision <<entity>>
-class "Message" as message <<boundary>>
+actor "Planificador" as actor1
 
-user --> task : 1: the task runs
-task --> setting : 2: reads the point of the last run
-task --> decision : 3: finds the failures since then
-task --> message : 4: sends one summary to each teacher
-task --> setting : 5: remembers the instant
+package "Mantenimiento" as pkg {
+  rectangle "Entrada" <<externalLayer>> {
+    boundary "Planificador" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "NotifyFailuresController" as NotifyFailuresController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Política del sitio" as SitePolicy
+    entity "Decisión" as Decision
+  }
+}
+
+actor1 -down-> view : 1: cada lunes
+view -down-> NotifyFailuresController : 2: notifyFailures()
+NotifyFailuresController -down-> SitePolicy : 3: notifiesFailures()
+NotifyFailuresController -down-> Decision : 4: countFailedSince(date)
+NotifyFailuresController -down-> Decision : 5: sendSummary(teacher)
 
 @enduml

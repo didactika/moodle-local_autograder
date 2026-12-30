@@ -4,51 +4,37 @@ summary: Grades completed activities that no teacher has graded, on time and in 
 order: 1
 ---
 
-Autograder (`local_autograder`) is a Moodle local plugin that grades students automatically. Once a student has completed an activity and its deadline has passed, Autograder waits for a configured period and then assigns the grade that the teacher configured, unless a teacher has already graded the student. The grade is recorded in the name of one of the student's own teachers and goes through the normal grading process of the activity, including rubrics and marking guides.
+Autograder (`local_autograder`) is a Moodle local plugin that gives the students who did an activity the grade that a teacher chose. It waits for the close date of the activity and for the time you set, checks that no teacher has graded the student, and records the grade in the name of one of their own teachers.
 
-<Screenshot src="asset:lg-activity-form.webp" alt="The Autograder section in the settings of an assignment, with the switch, the grade to assign and the time to wait" caption="The Autograder section of an activity: whether it is on, the grade to assign and how long to wait." url="/course/modedit.php" />
+<Screenshot src="asset:lg-activity-form.webp" alt="The Autograder section in the settings of an assignment, with the switch, the grade to assign and the time to wait" caption="The Autograder section of an assignment." url="/course/modedit.php" width={820} height={410} />
 
 > [!IMPORTANT]
-> **Install the [Autograder report](https://github.com/didactika/moodle-report_autograder) (`report_autograder`) as well.** This plugin only does the grading and has no pages of its own for reviewing it. The report is where teachers and administrators see what Autograder decided for each student: who is waiting, who was graded and with what grade, in whose name, and what failed.
+> **Install the [Autograder report](https://github.com/didactika/moodle-report_autograder) as well.** Autograder only grades. The report is where teachers and administrators see who is waiting, who was graded, in whose name, and what failed.
 
 > [!NOTE]
-> Autograder never changes a grade given by a teacher. A manual grade always takes priority, and a student who has already been graded by hand is never graded again.
+> A grade given by a teacher always wins. Autograder never changes it, and never grades that student again.
+
+It works on Moodle 4.0 to 5.2, and on Moodle 5.3 through a line of its own. See [Compatibility](page:reference/compatibility).
+
+## What it is for
+
+Some activities assess whether students take part, not the quality of their work: a forum contribution, a reflection, a practice quiz. Grading each one by hand takes time, and the students wait. Autograder gives those grades on time.
+
+<FeatureGrid>
+  <Feature icon="tune-rounded" title="Set in each activity">The grade and the time to wait are in the settings of the activity.</Feature>
+  <Feature icon="grade-rounded" title="Every way of grading">Points, scales, rubrics and marking guides.</Feature>
+  <Feature icon="event-rounded" title="Dates that fit each student">Close dates, cut-off dates, and user and group overrides.</Feature>
+  <Feature icon="person-rounded" title="A teacher signs">Each grade carries the name of the closest teacher of the student.</Feature>
+  <Feature icon="verified-rounded" title="Graded as usual">The grade goes through the grading of the activity, as one given by hand.</Feature>
+  <Feature icon="notifications-rounded" title="Failures told">An optional weekly message says which students could not be graded.</Feature>
+</FeatureGrid>
+
+Assignments, forums and quizzes can use it from the start. Administrators can add other types, such as lessons and workshops.
 
 ## Find your way
 
-Pick the route that matches what you want to do. Each one lists the pages to read, in order, with what each is for.
-
-<div class="d-paths">
-<Path title="I administer the site" icon="admin-panel-settings-rounded" time="15 min" goal="Install the plugin, choose the activity types and set the site policy." pages={['getting-started/installation', 'guides/choose-activity-types', 'reference/settings', 'reference/capabilities']} />
-<Path title="I teach a course" icon="school-rounded" time="10 min" goal="Turn Autograder on for an activity and understand when students are graded." pages={['getting-started/quick-start', 'guides/enable-on-an-activity', 'guides/rubrics-and-marking-guides', 'concepts/when-a-student-is-graded']} />
-<Path title="I build on it or review it" icon="code-rounded" time="45 min" goal="Understand how decisions are planned and executed, and how the plugin is built." pages={['concepts/who-the-grade-is-attributed-to', 'concepts/when-autograder-does-not-grade', 'technical/index', 'reference/scheduled-tasks']} />
-</div>
-
-## How this documentation is organised
-
-<FeatureGrid>
-  <Feature icon="rocket-launch-rounded" title="Getting started" href="page:getting-started/installation">Install the plugin and grade a first activity.</Feature>
-  <Feature icon="lightbulb-rounded" title="Concepts" href="page:concepts/when-a-student-is-graded">When a student is graded, who the grade is attributed to and when nothing is graded.</Feature>
-  <Feature icon="task-alt-rounded" title="Guides" href="page:guides/enable-on-an-activity">One task per page, with the screens you will see.</Feature>
-  <Feature icon="menu-book-rounded" title="Reference" href="page:reference/settings">Every setting, capability and scheduled task, and what is stored.</Feature>
-  <Feature icon="schema-rounded" title="Technical documentation" href="page:technical">The domain model, use cases, analysis, design and a map to the code.</Feature>
-</FeatureGrid>
-
-## Why it exists
-
-Some activities are assessed on whether students take part rather than on the quality of their work: a forum contribution, a reflection, a practice quiz. Grading each one by hand takes time, and students who did the work may wait weeks for a grade. Autograder assigns these grades on time.
-
-Assignments, forums and quizzes are supported out of the box. Administrators can enable any other activity type that takes the work of students and has a grade that a teacher gives, such as lessons and workshops.
-
-## What it does
-
-<FeatureGrid>
-  <Feature icon="tune-rounded" title="Per-activity setup">Enable Autograder, and set its grade and waiting period, in the settings of each activity.</Feature>
-  <Feature icon="grade-rounded" title="All grade types">Points, scales, rubrics and marking guides.</Feature>
-  <Feature icon="verified-rounded" title="Native grading">Grades are saved through the grading process of the activity, so submission status, feedback and the gradebook update as they would for a manual grade.</Feature>
-  <Feature icon="event-rounded" title="Deadline handling">Close dates, cut-off dates, and user and group overrides.</Feature>
-  <Feature icon="person-rounded" title="Teacher attribution">Each grade is recorded in the name of the closest teacher of the student who is allowed to grade them.</Feature>
-  <Feature icon="notifications-rounded" title="Failure summary">An optional weekly message to teachers listing the students who could not be graded.</Feature>
-</FeatureGrid>
-
-Besides, teachers can choose not to have grades recorded in their name when the site allows it, and the plugin supports the Privacy API and the backup and restore of its settings.
+| You | Start here |
+|---|---|
+| Teach a course | [Quick start](page:getting-started/quick-start), then [enable it on an activity](page:guides/teachers/enable-on-an-activity) |
+| Administer the site | [Installation](page:getting-started/installation), [activity types](page:guides/administrators/choose-activity-types) and [who signs the grades](page:guides/administrators/choose-who-signs) |
+| Change or review the plugin | [Technical documentation](page:technical) |

@@ -1,34 +1,50 @@
 ---
-title: Ajustes
-summary: Cada ajuste del sitio del plugin, su valor predeterminado y lo que hace.
-order: 40
+title: Ajustes y tareas
+summary: Todos los ajustes del sitio, su valor inicial y las tareas del plugin.
+order: 10
 ---
 
-Los ajustes están en **Administración del sitio > Extensiones > Plugins locales > Autograder**. Se organizan en dos pestañas.
-
-<Screenshot src="asset:lg-settings-general.webp" alt="La pestaña General de los ajustes de Autograder" caption="La pestaña General." url="/admin/settings.php?section=local_autograder_settings" />
+Los ajustes están en **Administración del sitio > Extensiones > Plugins locales > Autograder**, en dos pestañas.
 
 ## General
 
-| Ajuste | Valor predeterminado | Descripción |
+| Ajuste | Valor inicial | Qué hace |
 |---|---|---|
-| Notificar a los estudiantes | Desactivado | Envía a los estudiantes la notificación de calificación de Moodle cuando Autograder califica una tarea o un foro, como puede hacerlo un docente al calificar manualmente |
-| Notificar a los docentes los fallos de calificación | Desactivado | Envía un resumen semanal a los docentes que configuran Autograder, con los estudiantes que no pudieron ser calificados |
-| Conservar el historial durante (días) | 120 | Las decisiones completadas y las entradas del registro más antiguas se eliminan a diario. Introduzca `0` para conservarlo todo |
+| **Notificar a los estudiantes** | Desactivado | Envía la notificación de calificación de Moodle cuando Autograder califica una tarea o un foro |
+| **Avisar a los docentes de los fallos de calificación** | Desactivado | Envía cada semana, a quienes pueden configurar Autograder en la actividad, cuántos estudiantes no se pudieron calificar y por qué. Cuenta desde el día en que se activa |
+| **Conservar el historial durante (días)** | 120 | Borra cada día las decisiones terminadas y el historial más antiguos. Con 0, se conserva todo |
 
-La pestaña incluye también el enlace a la página de [Tipos de actividad](page:guides/choose-activity-types).
+<Screenshot src="asset:lg-settings-general.webp" alt="La pestaña General de los ajustes de Autograder, con los avisos y los días que se conserva el historial" caption="La pestaña General." url="/admin/settings.php?section=local_autograder_settings" width={1440} height={900} />
+
+La pestaña tiene también el enlace a [Tipos de actividad](page:guides/administrators/choose-activity-types).
 
 ## Docentes
 
-| Ajuste | Valor predeterminado | Descripción |
+[Elegir quién firma las calificaciones](page:guides/administrators/choose-who-signs) enseña a usarlos.
+
+| Ajuste | Valor inicial | Qué hace |
 |---|---|---|
-| Roles de docente | Automático | **Automático** incluye todos los roles que pueden calificar. **Solo los roles seleccionados** usa los roles elegidos en el ajuste siguiente |
-| Roles de docente seleccionados | Ninguno | Solo se muestra cuando se elige **Solo los roles seleccionados** |
-| Selección del docente | Menor ID de usuario | Cómo elegir entre docentes igual de adecuados: **Menor ID de usuario** o **Acceso más reciente al curso** |
-| Calificador de reserva | Ninguno | El usuario a cuyo nombre se registran las calificaciones cuando ningún docente cumple |
-| Permitir que los docentes se excluyan | Desactivado | Permite que los docentes elijan que no se registren calificaciones a su nombre. Mientras esté desactivado, las exclusiones existentes se ignoran |
+| **Roles de docente** | Automático: cualquier rol que pueda calificar | Qué roles cuentan como docentes |
+| **Roles de docente seleccionados** | Los roles de los arquetipos de profesor y profesor sin permiso de edición | Los roles que cuentan con **Solo los roles seleccionados** |
+| **Selección del docente** | ID de usuario más bajo | Quién firma entre docentes igual de cercanos al estudiante |
+| **Calificador de reserva** | Ninguno | Quién firma cuando no puede ningún docente |
+| **Permitir que los docentes se excluyan** | Desactivado | Permite que cada docente pida no firmar. Mientras está desactivado, lo que pidieron no se tiene en cuenta |
 
-<Screenshot src="asset:lg-settings-teachers.webp" alt="La pestaña Docentes de los ajustes de Autograder" caption="La pestaña Docentes." url="/admin/settings.php?section=local_autograder_settings" />
+## Tareas programadas
 
-> [!WARNING]
-> A diferencia de los docentes, el calificador de reserva no se comprueba contra cada actividad. Elija a alguien que tenga permiso para calificar en todos los lugares donde se use Autograder.
+Están en **Administración del sitio > Servidor > Tareas programadas**.
+
+| Tarea | Clase | Horario inicial | Qué hace |
+|---|---|---|---|
+| **Volver a poner en cola las decisiones de Autograder que perdieron su tarea** | `local_autograder\task\reconcile_pending` | Cada 30 minutos | Encola de nuevo las calificaciones que han vencido y perdieron su tarea |
+| **Depurar las decisiones terminadas de Autograder y el registro de calificaciones** | `local_autograder\task\purge_history` | Cada día a las 3:30 | Borra el historial más antiguo que los días fijados |
+| **Avisar a los docentes de los estudiantes que Autograder no pudo calificar** | `local_autograder\task\notify_failures` | Los lunes, entre las 7:00 y las 7:59 | Envía el resumen semanal, si está activado |
+
+## Tareas ad hoc
+
+| Clase | Cuándo se ejecuta |
+|---|---|
+| `local_autograder\task\grade_student` | Una vez por cada estudiante que espera, en la fecha de la calificación |
+| `local_autograder\task\catch_up_module` | Al activar Autograder en una actividad, al restaurarla y al reiniciar su curso |
+| `local_autograder\task\recalculate_module` | Al cambiar las fechas, las excepciones, los grupos o los ajustes de una actividad |
+| `local_autograder\task\cancel_module` | Al desactivar Autograder en una actividad o en su tipo |

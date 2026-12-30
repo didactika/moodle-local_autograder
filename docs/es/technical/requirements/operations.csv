@@ -1,0 +1,48 @@
+entity,operation,use_case,reason
+Decision,list,,"The Autograder report, a separate plugin, lists them"
+Decision,open,gradeStudent,
+Decision,create,configureAutograder;reconsiderDecision;restoreConfiguration,
+Decision,edit,gradeStudent;reconsiderDecision;requeueLostGrades,
+Decision,delete,purgeHistory;deletePersonalData;deleteObsoleteData,
+Decision,relate Grader,gradeStudent,
+Decision,unrelate Grader,deletePersonalData;reconsiderDecision,
+Configuration,list,,Each activity shows its own; the Autograder report lists the activities
+Configuration,open,configureAutograder,
+Configuration,create,configureAutograder;chooseAdvancedGrade;restoreConfiguration,
+Configuration,edit,configureAutograder;chooseAdvancedGrade,
+Configuration,delete,configureAutograder;deleteObsoleteData;deletePersonalData,
+Student,list,,"Belongs to Moodle; the plugin does not create, change or delete users"
+Student,open,,"Belongs to Moodle; the plugin does not create, change or delete users"
+Student,create,,"Belongs to Moodle; the plugin does not create, change or delete users"
+Student,edit,,"Belongs to Moodle; the plugin does not create, change or delete users"
+Student,delete,,"Belongs to Moodle; the plugin does not create, change or delete users"
+Grader,list,setSitePolicy,
+Grader,open,,"Belongs to Moodle; the plugin does not create, change or delete users"
+Grader,create,,"Belongs to Moodle; the plugin does not create, change or delete users"
+Grader,edit,,"Belongs to Moodle; the plugin does not create, change or delete users"
+Grader,delete,,"Belongs to Moodle; the plugin does not create, change or delete users"
+GradeLog,list,exportPersonalData,
+GradeLog,open,,No page shows a line of the log on its own
+GradeLog,create,gradeStudent;reconsiderDecision,
+GradeLog,edit,,A line of the log is never changed
+GradeLog,delete,purgeHistory;deletePersonalData;deleteObsoleteData,
+DueDate,list,,"Saved, read and deleted with its decision"
+DueDate,open,,"Saved, read and deleted with its decision"
+DueDate,create,,"Saved, read and deleted with its decision"
+DueDate,edit,,"Saved, read and deleted with its decision"
+DueDate,delete,,"Saved, read and deleted with its decision"
+ActivityType,list,chooseActivityTypes,
+ActivityType,open,,The list shows all there is to know of a type
+ActivityType,create,,Comes with the activity plugins of the site
+ActivityType,edit,chooseActivityTypes,
+ActivityType,delete,,Comes with the activity plugins of the site
+SitePolicy,list,,There is one for the site
+SitePolicy,open,setSitePolicy,
+SitePolicy,create,,The installation creates it with its default values
+SitePolicy,edit,setSitePolicy,
+SitePolicy,delete,,Moodle deletes the settings when the plugin is uninstalled
+OptOut,list,,No page lists who opted out
+OptOut,open,optOutOfGrading,
+OptOut,create,optOutOfGrading,
+OptOut,edit,optOutOfGrading,
+OptOut,delete,,"It is turned off, never deleted by the plugin"

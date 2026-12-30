@@ -2,21 +2,23 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "notifyFailures" as notifyFailures {
-  state " " as Reading
-  state " " as Grouping
-  state " " as Sending
-
-  [*] --> Reading : The task runs
-  Reading --> [*] : System does nothing, the notices are off
-  Reading --> Grouping : System finds the failures since the last run
-  Grouping --> Sending : System finds the teachers of each activity
-  Sending --> [*] : System sends one summary to each teacher and remembers the instant
-
-  note on link
-    System: finds, groups, sends
-  end note
+  state enabled <<choice>>
+  state first <<choice>>
+  state "Contando los fallos" as Counting
+  state "Enviando un mensaje a cada docente" as Sending
+  [*] -down[bold]-> enabled : Planificador: lunes a las 7
+  enabled -right[dashed]-> [*] : [ajuste desactivado] A1
+  enabled -down[bold]-> first : [activado]
+  first -right[dashed]-> [*] : [sin resumen anterior] A2
+  first -down[bold]-> Counting : [siguientes]
+  Counting -down[bold]-> Sending
+  Sending -left[dashed]-> Sending : [más de 20 actividades] A3
+  Sending -down[bold]-> [*] : hora guardada
 }
 
 @enduml

@@ -1,70 +1,72 @@
 ---
 id: UC-006
 name: optOutOfGrading
-title: Opt out of having grades recorded in my name
+title: Ask not to sign automatic grades
 actor: Teacher
-package: Configuration
-requirement: RF-007
-includes: 
-extends: 
+package: Site
 status: draft
 origin: code
 sourceOfTruth: code
+requirement: RF-007
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
-# UC-006 Opt out of having grades recorded in my name
+# UC-006 Ask not to sign automatic grades
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
-| [Use cases](../../use-case-overview.svg) | **Requirements** | [Analysis](../../../analysis/use-cases/optOutOfGrading/README.md) | [Design](../../../design/use-cases/optOutOfGrading/README.md) | [Implementation](../../../implementation/use-cases/optOutOfGrading/README.md) | [Tests](../../../implementation/use-cases/optOutOfGrading/README.md#tests) |
+| [Use cases](../../../requirements/use-case-overview.svg) | **Requirements** | [Analysis](../../../analysis/use-cases/optOutOfGrading/README.md) | [Design](../../../design/use-cases/optOutOfGrading/README.md) | [Implementation](../../../implementation/use-cases/optOutOfGrading/README.md) | [Tests](../../../implementation/use-cases/optOutOfGrading/README.md#tests) |
 
 ## Use-case information
 
 | Field | Value |
 | --- | --- |
 | Actor | Teacher |
-| Package | Configuration |
-| Goal | Ask that Autograder never records a grade in the name of the user. |
+| Package | Site settings |
+| Goal | Keep the name of the teacher out of the automatic grades. |
 | Type | Primary, essential |
 | Level | User goal |
 | Requirement | RF-007 |
-| Domain entities | OptOut, Grader, SitePolicy |
+| Domain entities | OptOut, SitePolicy, Grader |
 
 ## Context
 
-Autograder records each grade in the name of a teacher of the student. A teacher who does not want to sign grades given by Autograder can say so in their preferences, when the site offers it.
+The preferences of the user have the page **Autograder preferences** while the site offers the opt-out.
+
+How it is done: [Keep your name out of automatic grades](page:guides/teachers/teacher-opt-out).
 
 ## Preconditions
 
-- The site allows opting out.
-- The user may edit their own profile, or the profile of the user, with `moodle/user:editownprofile` or `moodle/user:editprofile`.
+- The site has **Allow teachers to opt out** turned on.
 
 ## Postconditions
 
-- Success: the preference is saved and the user is no longer chosen to sign grades.
-- Failure: the page is refused and the preference stays as it was.
+- Success: The next grades are signed by another teacher.
+- Failure: The preference stays as it was.
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | Opens **Autograder** from the preferences of the user. | Checks the permissions and that the site offers the preference, and shows the form with the current value. |
-| 2 | Ticks or clears the option and saves. | Stores the preference and returns to the preferences with a message. |
-| 3 |  | From then on, leaves the user out of the teachers that can sign a grade, while the site allows opting out. |
+| 1 | Opens **Autograder preferences**. | Shows the checkbox with its value. |
+| 2 | Ticks **Never record automatic grades in my name** and saves. | Saves the preference and goes back to the preferences of the user. |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | The site does not offer the preference. | Refuses the page with a message, even if its address is typed. | End |
-| A2 | 1 | The user has no permission over that profile. | Refuses the page. | End |
-| A3 | 2 | The user cancels. | Returns to the preferences without saving. | End |
+| A1 | 1 | The site does not offer the opt-out. | Hides the link and refuses the page. | Step 0 |
+| A2 | 1 | It is the page of another user. | Asks for the capability to edit that profile. | Step 2 |
+| A3 | 2 | The teacher unticks the checkbox. | Lets the teacher be chosen again. | Step 0 |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
-| RN-011 | A teacher who opted out is never chosen to sign a grade, but only while the site allows opting out. |
+| RN-011 | A teacher who opted out is never chosen to sign, but only while the site offers the opt-out. |
 
 ## Specification
 

@@ -19,15 +19,17 @@ Diseño: [README](../../../design/use-cases/chooseActivityTypes/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `modules.php` | página | `modules.php` | sí |
-| Script de tipos de actividad | AMD | `amd/src/modules.js` | sí |
-| Plantilla de tipos de actividad | plantilla | `templates/modules.mustache` | sí |
-| `eligibility` | servicio | `classes/local/config/eligibility.php` | sí |
-| Paso de actualización | actualización | `db/upgrade.php` | sí |
+| `modules.php` | página | `modules.php:35` | sí |
+| `local_autograder/modules` | plantilla | `templates/modules.mustache:73` | sí |
+| `local_autograder/modules (AMD)` | script | `amd/src/modules.js:97` | sí |
+| `eligibility::set_module_type_enabled` | método | `classes/local/config/eligibility.php:111` | sí |
+| `eligibility::apply_type_switch` | método | `classes/local/config/eligibility.php:156` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| La regla de los tipos de actividad y la actualización que retira los demás | flujo principal, RN-010 | `tests/local/eligibility_test.php` |
-| | El formulario de la actividad sigue a los tipos habilitados | flujo principal, RN-007 | `tests/form/module_form_test.php` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| Se admiten los tipos que reciben trabajo | RN-010 | `tests/local/eligibility_test.php:35` | pasa |
+| No se admiten los demás tipos | RN-010 | `tests/local/eligibility_test.php:45` | pasa |
+| No se puede activar un tipo no admitido | A2 | `tests/local/eligibility_test.php:65` | pasa |
+| Un tipo desactivado no tiene sección | A1 | `tests/form/module_form_test.php:122` | pasa |

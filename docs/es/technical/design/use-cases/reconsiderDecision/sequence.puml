@@ -2,26 +2,28 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-participant "Moodle event" as event
-participant "observer" as observer
-participant "config_repository" as config
-participant "decision_repository" as store
-participant "decision_planner" as planner
-database "local_autograder_decision" as table
+participant "Moodle" as A
+participant "observer" as obs
+participant "decision_repository" as dec
+participant "decision_planner" as plan
+participant "module_adapter" as mod
+participant "recalculate_module" as task
 
-event -> observer : completion_changed, submitted, override_changed...
-observer -> config : get_for_cm(cmid)
-alt Autograder is off here
-  observer --> event : nothing to do
-else
-  observer -> store : ensure(cm, config, userid)
-  store -> planner : plan(cm, config, userid)
-  alt not engaged, or graded by hand
-    store -> table : cancelled or manual
-  else
-    store -> table : insert or move, schedule the task
-  end
+A -> obs : evento
+obs -> obs : ¿está activado Autograder? (A1)
+alt el estudiante hizo algo
+  obs -> dec : ensure()
+  dec -> plan : plan()
+  dec -> dec : insert(), move() o A2 cancel()
+else A3 un docente calificó o retiró la calificación
+  obs -> dec : cancel(manual) o move()
+else A4 el cuestionario tiene su nota
+  obs -> mod : release_override()
+else A5 fechas, grupos o ajustes
+  obs -> task : encola
+  task -> dec : ensure() por cada pendiente
 end
 
 @enduml

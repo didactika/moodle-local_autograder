@@ -1,71 +1,77 @@
 ---
 id: UC-001
 name: configureAutograder
-title: Configurar Autograder en una actividad
+title: Activar Autograder en una actividad
 actor: Teacher
 package: Configuration
 status: draft
 origin: code
 sourceOfTruth: code
 requirement: RF-001
-includes: 
-extends: 
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
-# UC-001 Configurar Autograder en una actividad
+# UC-001 Activar Autograder en una actividad
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
-| [Casos de uso](../../use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/configureAutograder/README.md) | [Diseño](../../../design/use-cases/configureAutograder/README.md) | [Implementación](../../../implementation/use-cases/configureAutograder/README.md) | [Pruebas](../../../implementation/use-cases/configureAutograder/README.md#pruebas) |
+| [Casos de uso](../../../requirements/use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/configureAutograder/README.md) | [Diseño](../../../design/use-cases/configureAutograder/README.md) | [Implementación](../../../implementation/use-cases/configureAutograder/README.md) | [Pruebas](../../../implementation/use-cases/configureAutograder/README.md#pruebas) |
 
 ## Información del caso de uso
 
 | Campo | Valor |
 | --- | --- |
 | Actor | Docente |
-| Paquete | Configuration |
-| Objetivo | Activar Autograder en una actividad y elegir la calificación y el tiempo de espera. |
+| Paquete | Configuración |
+| Objetivo | Elegir la calificación que reciben los estudiantes que participan, y cuándo. |
 | Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
 | Requisito | RF-001 |
-| Entidades del dominio | Configuration, Decision |
+| Entidades del dominio | Configuración, Decisión, Tipo de actividad |
 
 ## Contexto
 
-Un docente decide, actividad por actividad, si los estudiantes que participaron se califican automáticamente, con qué calificación y cuánto después de la fecha límite.
+La sección **Autograder** está en los ajustes de la actividad, con **Activar Autograder**, **Calificación a asignar** y el tiempo de espera en **Días**, **Horas** y **Minutos**.
+
+Cómo se hace: [Activar Autograder en una actividad](page:guides/teachers/enable-on-an-activity).
 
 ## Precondiciones
 
 - El docente tiene `local/autograder:configure` en la actividad.
-- El tipo de la actividad está habilitado en el sitio y la actividad se califica.
+- El sitio permite el tipo de la actividad.
 
 ## Postcondiciones
 
-- Éxito: la configuración queda guardada y las decisiones de la actividad se planifican.
-- Fallo: no se guarda nada y el formulario muestra qué corregir, o Autograder queda desactivado con el motivo.
+- Éxito: La configuración queda guardada y los estudiantes que ya hicieron la actividad tienen su decisión.
+- Fallo: No se guarda nada, o Autograder queda desactivado con un aviso que dice por qué.
 
 ## Flujo principal
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Abre los ajustes de la actividad y activa **Activar Autograder**. | Muestra el campo de calificación que corresponde al tipo de calificación de la actividad. |
-| 2 | Elige la calificación a asignar y el tiempo de espera, y guarda. | Valida la calificación, el máximo y el tiempo. |
-| 3 |  | Guarda la configuración en `local_autograder_config` y lanza el evento de creación o de actualización. |
-| 4 |  | Planifica la decisión de cada estudiante que ya hizo la actividad. |
+| 1 | Marca **Activar Autograder** en los ajustes de la actividad. | Muestra el campo de calificación que corresponde a la actividad: un número o un elemento de su escala. |
+| 2 | Pone la calificación y el tiempo de espera, y guarda. | Comprueba la calificación y el tiempo. |
+| 3 |  | Guarda la configuración y decide a todos los estudiantes de la actividad. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 2 | La calificación está vacía, es negativa o supera el máximo. | Muestra el error bajo el campo; no se guarda nada. | Paso 1 |
-| A2 | 3 | La actividad usa una rúbrica o una guía de evaluación sin selección. | Guarda Autograder desactivado y enlaza a la selección. | Paso 4 |
-| A3 | 3 | El tipo necesita finalización y no tiene condición que el estudiante pueda cumplir. | Guarda Autograder desactivado y explica el motivo. | Paso 4 |
+| A1 | 2 | La calificación o el tiempo no son válidos, o la actividad no se califica. | Muestra el error junto al campo. | Paso 1 |
+| A2 | 2 | La actividad usa una rúbrica o una guía de evaluación sin resultado elegido. | Deja Autograder desactivado y enlaza con la página donde se elige el resultado. | Paso 0 |
+| A3 | 3 | El tipo se sigue por la finalización y ninguna condición se cumple sin una calificación. | Lo guarda desactivado y dice por qué. | Paso 0 |
+| A4 | 2 | El docente desmarca **Activar Autograder**. | Lo guarda desactivado y cancela las decisiones pendientes. | Paso 0 |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-007 | Desactivar Autograder en una actividad cancela las calificaciones que siguen pendientes. |
+| RN-007 | Desactivar Autograder en una actividad, o su tipo en el sitio, cancela las decisiones pendientes. Activarlo decide de nuevo a todos los estudiantes. |
+| RN-017 | El resultado elegido en una rúbrica o una guía de evaluación se usa solo mientras coincide con la definición: todos los criterios respondidos, con un nivel o una puntuación que siguen existiendo. |
+| RN-019 | Un tipo sin adaptador solo se sigue mediante la finalización de la actividad, con una condición que el estudiante pueda cumplir sin una calificación. |
 
 ## Especificación
 

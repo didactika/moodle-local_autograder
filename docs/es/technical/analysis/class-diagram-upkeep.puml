@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Mantenimiento" {
+  rectangle "Frontera" <<viewLayer>> {
+    boundary Scheduler
+    boundary System
+  }
+  rectangle "Control" <<controlLayer>> {
+    control NotifyFailuresController
+    control DecisionController
+    control GradeLogController
+  }
+}
+
+Scheduler --> NotifyFailuresController
+Scheduler --> DecisionController
+DecisionController --> GradeLogController
+System --> DecisionController
+
+legend
+  Sin dibujar: las entidades
+end legend
+
+@enduml

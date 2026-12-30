@@ -1,18 +1,22 @@
 ---
-title: Cuándo Autograder no califica
-summary: Los casos en que una calificación programada se cancela o no llega a darse.
+title: Cuándo no califica Autograder
+summary: Los casos en los que una calificación pendiente se cancela o no se da nunca.
 order: 30
 ---
 
-Autograder está construido para que nunca ocupe el lugar de un docente. Estos son los casos en que una calificación programada no se da.
+Autograder nunca ocupa el lugar de un docente. En estos casos no da la calificación.
 
 <FeatureGrid columns={2}>
-  <Feature icon="school-rounded" title="Un docente califica antes al estudiante">La calificación programada se cancela de forma permanente. Una calificación manual siempre tiene prioridad, y un estudiante calificado a mano no se vuelve a calificar.</Feature>
-  <Feature icon="undo-rounded" title="El estudiante deshace su trabajo">Por ejemplo, al desmarcar la finalización, retirar una entrega o abandonar el curso. La calificación programada se cancela, y se programa de nuevo si el estudiante completa la actividad más adelante.</Feature>
-  <Feature icon="quiz-rounded" title="La actividad se califica sola">Un cuestionario que se corrige automáticamente conserva su propia calificación. Autograder solo califica un cuestionario mientras una pregunta, como un ensayo, espera ser corregida a mano. En cuanto el docente la corrige, la calificación del cuestionario sustituye a la de Autograder.</Feature>
-  <Feature icon="toggle-off-rounded" title="Autograder está desactivado">Desactivarlo en una actividad, o deshabilitar el tipo de actividad, cancela las calificaciones programadas. Cada actividad conserva su propia configuración, de modo que al activarlo de nuevo se recupera.</Feature>
+  <Feature icon="school-rounded" title="Un docente califica antes">La calificación del docente se queda. Si la retira antes de la fecha, el estudiante vuelve a esperar.</Feature>
+  <Feature icon="undo-rounded" title="El estudiante deshace el trabajo">Por ejemplo, al desmarcar la finalización o retirar una entrega. La calificación pendiente se cancela, y se decide de nuevo si el estudiante hace la actividad más tarde.</Feature>
+  <Feature icon="quiz-rounded" title="El cuestionario se corrige solo">Un cuestionario sin preguntas de corrección manual conserva su propia calificación. Autograder solo lo califica mientras una pregunta, como un ensayo, espera al docente. Cuando se corrige, la calificación del cuestionario ocupa su lugar.</Feature>
+  <Feature icon="toggle-off-rounded" title="Autograder está desactivado">Al desactivarlo en la actividad, o su tipo en el sitio, se cancelan las calificaciones pendientes. Al activarlo otra vez, se decide de nuevo a los estudiantes.</Feature>
 </FeatureGrid>
 
-## Se comprueba de nuevo cuando vence la calificación
+## Todo se comprueba al llegar la fecha
 
-Autograder no da por válido lo que era cierto cuando se programó la calificación. Todo lo que importa se comprueba de nuevo en el momento de calificar: que el estudiante sigue matriculado, que la actividad sigue existiendo y que un docente puede calificarla. Un estudiante que ya no cumple estas condiciones no se califica, y el informe muestra el motivo.
+Antes de calificar, Autograder lo lee todo de nuevo: que la actividad sigue ahí y tiene Autograder activado, que el estudiante sigue matriculado y ha hecho el trabajo, que nadie lo ha calificado y que la fecha es la misma. Si algo cambió, la calificación se mueve o se cancela.
+
+## Borrar y reiniciar
+
+Al borrar una actividad o un curso se borra lo que Autograder guardaba de ellos. Al reiniciar un curso se borran sus decisiones y su historial, pero se conservan los ajustes de las actividades para la siguiente edición.

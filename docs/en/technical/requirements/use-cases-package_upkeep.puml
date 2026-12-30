@@ -1,0 +1,26 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Scheduler" as A_Scheduler
+actor "System" as A_System
+
+rectangle "local_autograder" {
+  package "Upkeep" {
+    usecase "Report the failed grades to the teachers" as UC_notifyFailures
+    usecase "Delete the old history" as UC_purgeHistory
+    usecase "Delete what belongs to nothing any more" as UC_deleteObsoleteData
+  }
+}
+
+A_Scheduler --> UC_notifyFailures
+A_Scheduler --> UC_purgeHistory
+A_System --> UC_deleteObsoleteData
+
+legend
+  Not drawn: 12 use cases of other packages
+end legend
+
+@enduml

@@ -1,13 +1,13 @@
 ---
 id: UC-010
 name: purgeHistory
-title: Eliminar el historial antiguo
+title: Borrar el historial antiguo
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-010 Eliminar el historial antiguo — implementación
+# UC-010 Borrar el historial antiguo — implementación
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,11 +19,15 @@ Diseño: [README](../../../design/use-cases/purgeHistory/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `purge_history` | tarea | `classes/task/purge_history.php` | sí |
-| `db/tasks.php` | archivo | `db/tasks.php` | sí |
+| `purge_history::execute` | tarea | `classes/task/purge_history.php:42` | sí |
+| `decision_repository::purge_settled_before` | método | `classes/local/decision/decision_repository.php:535` | sí |
+| `grade_log_repository::purge_before` | método | `classes/local/grading/grade_log_repository.php:129` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Las decisiones terminadas anteriores a la fecha se eliminan y las pendientes no | flujo principal, RN-009 | `tests/local/decision_repository_test.php` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| La limpieza respeta las decisiones pendientes | flujo principal, RN-009 | `tests/local/decision_repository_test.php:233` | pasa |
+| La tarea borra solo lo terminado y antiguo | flujo principal, RN-009 | `tests/task/purge_history_test.php:32` | pasa |
+| Con cero días se conserva todo | A1 | `tests/task/purge_history_test.php:58` | pasa |
+| Sin prueba automática | A2 |  | sin ejecutar |

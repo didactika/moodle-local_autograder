@@ -1,75 +1,74 @@
 ---
 id: UC-010
 name: purgeHistory
-title: Eliminar el historial antiguo
-actor: System
-package: Maintenance
-requirement: RF-010
-includes: 
-extends: 
+title: Borrar el historial antiguo
+actor: Scheduler
+package: Upkeep
 status: draft
 origin: code
 sourceOfTruth: code
+requirement: RF-010
+includes:
+extends:
+entryPoints:
+interface: api
 ---
 
-# UC-010 Eliminar el historial antiguo
+# UC-010 Borrar el historial antiguo
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
-| [Casos de uso](../../use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/purgeHistory/README.md) | [Diseño](../../../design/use-cases/purgeHistory/README.md) | [Implementación](../../../implementation/use-cases/purgeHistory/README.md) | [Pruebas](../../../implementation/use-cases/purgeHistory/README.md#pruebas) |
+| [Casos de uso](../../../requirements/use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/purgeHistory/README.md) | [Diseño](../../../design/use-cases/purgeHistory/README.md) | [Implementación](../../../implementation/use-cases/purgeHistory/README.md) | [Pruebas](../../../implementation/use-cases/purgeHistory/README.md#pruebas) |
 
 ## Información del caso de uso
 
 | Campo | Valor |
 | --- | --- |
-| Actor | Sistema |
-| Paquete | Maintenance |
-| Objetivo | Eliminar las decisiones terminadas y las entradas del registro que son más antiguas que la retención del sitio. |
+| Actor | Planificador |
+| Paquete | Mantenimiento |
+| Objetivo | No conservar más historial del que quiere el sitio. |
 | Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
 | Requisito | RF-010 |
-| Entidades del dominio | Decision, GradeLog, SitePolicy |
+| Entidades del dominio | Decisión, Registro de calificación, Política del sitio |
 
 ## Contexto
 
-Las decisiones y el registro de calificaciones crecen con cada estudiante y actividad. El sitio elige cuántos días los conserva y una tarea elimina los más antiguos una vez al día. Las decisiones pendientes nunca se eliminan.
+La tarea se ejecuta cada día a las 3:30. **Conservar el historial durante (días)** vale 120 tras la instalación.
+
+Cómo se hace: [Privacidad y copias de seguridad](page:reference/privacy).
 
 ## Precondiciones
 
-- La retención es mayor que cero.
+- El cron se ejecuta.
 
 ## Postcondiciones
 
-- Éxito: las decisiones terminadas y las entradas del registro más antiguas que la retención ya no existen.
-- Fallo: con una retención de cero, no se elimina nada.
+- Éxito: Ninguna decisión cerrada ni línea del registro es más antigua que los días fijados.
+- Fallo: La siguiente ejecución continúa.
 
 ## Flujo principal
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 |  | Se ejecuta cada día a las 03:30 y lee la retención en días. |
-| 2 |  | Elimina las decisiones terminadas (calificadas, canceladas, fallidas o manuales) anteriores a esa fecha, por lotes. |
-| 3 |  | Elimina las entradas del registro anteriores a esa fecha. |
-| 4 |  | Indica cuántas eliminó. |
+| 1 | Inicia la tarea. | Lee los días que se conservan. |
+| 2 |  | Borra las decisiones cerradas y las líneas del registro más antiguas. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | La retención es cero. | Conserva todo y termina. | Fin |
+| A1 | 1 | El ajuste vale 0. | Conserva todo. | Paso 0 |
+| A2 | 2 | Hay más de 50 000 filas de un tipo. | Borra 50 000 y deja el resto para el día siguiente. | Paso 0 |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-009 | Las decisiones terminadas y las entradas del registro más antiguas que el ajuste de retención se eliminan a diario; las decisiones pendientes nunca se eliminan. |
+| RN-009 | Las decisiones cerradas y las líneas del registro más antiguas que los días de historial se borran cada día. Con 0 días, se conserva todo. |
 
 ## Especificación
 
 Fuente de verdad del comportamiento: [specification.puml](./specification.puml)
 
 ![Especificación](./specification.svg)
-
-## Prototipos
-
-![Prototipos](./wireframes.svg)

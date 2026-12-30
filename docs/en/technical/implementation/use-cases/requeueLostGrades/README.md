@@ -1,13 +1,13 @@
 ---
 id: UC-009
 name: requeueLostGrades
-title: Queue again the grades that lost their task
+title: Requeue the grades that lost their task
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-009 Queue again the grades that lost their task — implementation
+# UC-009 Requeue the grades that lost their task — implementation
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,11 +19,14 @@ Design: [README](../../../design/use-cases/requeueLostGrades/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `reconcile_pending` | task | `classes/task/reconcile_pending.php` | yes |
-| `db/tasks.php` | file | `db/tasks.php` | yes |
+| `reconcile_pending::execute` | task | `classes/task/reconcile_pending.php:45` | yes |
+| `decision_repository::orphaned_pending` | method | `classes/local/decision/decision_repository.php:172` | yes |
+| `decision_repository::schedule` | method | `classes/local/decision/decision_repository.php:362` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| The orphaned decisions are found and queued again | main flow, RN-013 | `tests/local/decision_repository_test.php` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| A decision that lost its task is queued again | main flow, RN-013 | `tests/task/grade_student_test.php:308` | passing |
+| Only due decisions without a task are found | A1 | `tests/local/decision_repository_test.php:211` | passing |
+| No automated test | A2 |  | not run |

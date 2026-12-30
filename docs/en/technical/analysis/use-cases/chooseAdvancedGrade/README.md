@@ -1,13 +1,13 @@
 ---
 id: UC-005
 name: chooseAdvancedGrade
-title: Choose the result of a rubric or marking guide
+title: Choose the result of a rubric or a marking guide
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-005 Choose the result of a rubric or marking guide — analysis realization
+# UC-005 Choose the result of a rubric or a marking guide — analysis realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,15 +19,19 @@ Requirements: [README](../../../requirements/use-cases/chooseAdvancedGrade/READM
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Choice of the result | boundary | Shows the criteria and collects one answer for each. |
-| Advanced grading | control | Reads the definition, encodes and decodes the choice and tells whether it is current. |
-| Configuration store | control | Saves the choice with the configuration. |
-| Configuration | entity | Holds the choice of the result. |
+| ChooseAdvancedGradeView | boundary | The page that the actor uses. |
+| ConfigurationController | control | Checks and saves the settings of an activity. |
+| Configuration | entity | The settings of Autograder in one activity: whether it is on, the grade to assign and the time to wait. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | The view goes back without calling `saveFilling`. |
+| A2 | `isDefined` returns false. |
+| A3 | The grading element of Moodle returns the error. |
+| A4 | The view sends nothing. |
 
 ## Collaboration
 
 ![Collaboration](./collaboration.svg)
-
-## Notes
-
-A teacher who edits the rubric afterwards makes the previous choice stale; the form of the activity says so and asks for the choice again.

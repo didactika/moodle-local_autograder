@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrator" as A
+participant "Privacy of Moodle" as core
+participant "provider" as prov
+database "Database" as db
+
+A -> core : approves the request
+alt a person
+  core -> prov : delete_data_for_user()
+  prov -> db : delete decisions, log and tasks
+  prov -> db : clear graderid and usermodified
+else A1 a whole activity
+  core -> prov : delete_data_for_all_users_in_context()
+  prov -> db : delete the three tables
+end
+
+@enduml

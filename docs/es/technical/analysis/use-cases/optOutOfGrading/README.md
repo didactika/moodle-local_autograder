@@ -1,13 +1,13 @@
 ---
 id: UC-006
 name: optOutOfGrading
-title: Excluirme de que se registren calificaciones a mi nombre
+title: Pedir no firmar calificaciones automáticas
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-006 Excluirme de que se registren calificaciones a mi nombre — realización del análisis
+# UC-006 Pedir no firmar calificaciones automáticas — realización del análisis
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,15 +19,19 @@ Requisitos: [README](../../../requirements/use-cases/optOutOfGrading/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Página de preferencia | frontera | Muestra la opción y la guarda. |
-| Selector de docente | control | Deja fuera a los usuarios que se excluyeron cuando elige quién firma. |
-| Política del sitio | entidad | Indica si se ofrece la exclusión. |
-| Exclusión | entidad | La preferencia del usuario. |
+| OptOutOfGradingView | frontera | La página que usa el actor. |
+| OptOutController | control | Guarda el deseo de un docente de no firmar. |
+| Política del sitio | entidad | Los ajustes del sitio: avisos, historial, roles de docente, selección del docente, calificador de reserva y exclusión. |
+| Exclusión | entidad | El deseo de un docente de que no se registren calificaciones automáticas a su nombre. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `isOffered` devuelve falso. |
+| A2 | La vista comprueba antes la capacidad. |
+| A3 | `savePreference` con el valor desactivado. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-Con pocos docentes, las exclusiones pueden dejar a un estudiante sin nadie que firme la calificación; entonces firma el calificador de reserva del sitio y, sin él, la calificación falla.

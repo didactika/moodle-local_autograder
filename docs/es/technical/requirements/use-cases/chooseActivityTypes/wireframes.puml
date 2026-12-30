@@ -1,15 +1,13 @@
 @startsalt
-{
-  {* Local plugins | Autograder | Activity types }
-  ==
-  Activity types
-  --
+{+
+  <b>Tipos de actividad</b>
+  {[Todos 5] | [Activados 3] | [Desactivados 2]}
   {#
-    Assignment | [X]
-    Forum | [X]
-    Quiz | [X]
-    Lesson | [ ]
-    SCORM package | [ ]
+    Nombre | Lo que lee Autograder | Autograder
+    Tarea | Lee las entregas de los estudiantes | [X]
+    Foro | Lee los mensajes de los estudiantes | [X]
+    Taller | Sigue la finalización de la actividad | [ ]
   }
+  5 tipos de actividad
 }
 @endsalt

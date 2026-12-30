@@ -1,0 +1,26 @@
+---
+title: Choose who signs the grades
+summary: Set who counts as a teacher, how one is chosen and who signs when nobody can.
+order: 20
+---
+
+This page is for administrators. [Who signs the grade](page:concepts/who-the-grade-is-attributed-to) explains how a teacher is chosen for each student.
+
+<Steps>
+1. Go to **Site administration > Plugins > Local plugins > Autograder** and open the tab **Teachers**.
+2. In **Teaching roles**, leave **Automatic: any role that can grade**, or choose **Selected roles only** and tick them in **Selected teaching roles**.
+3. In **Teacher selection**, choose who signs between teachers who are equally close to the student: **Lowest user ID**, always the same one, or **Most recent course access**, the one who opened the course last.
+4. In **Fallback grader**, search for the user who signs when no teacher can.
+5. Tick **Allow teachers to opt out** if each teacher may [ask not to sign](page:guides/teachers/teacher-opt-out).
+6. Save the changes.
+</Steps>
+
+<Screenshot src="asset:lg-settings-teachers.webp" alt="The Teachers tab of the settings, with the teaching roles, the teacher selection and the fallback grader" caption="The Teachers tab." url="/admin/settings.php?section=local_autograder_settings" width={1440} height={900} />
+
+The next grades follow the new rules, also those of the students who are already waiting.
+
+## The fallback grader
+
+- Only a user with a role that can grade is accepted, and never a site administrator.
+- Autograder does not check that they can grade each activity. Choose someone who can grade in every course that uses it.
+- Without one, a student whom no teacher can grade is not graded, and the failure is recorded.

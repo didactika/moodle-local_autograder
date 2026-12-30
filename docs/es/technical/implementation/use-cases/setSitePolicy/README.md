@@ -1,13 +1,13 @@
 ---
 id: UC-007
 name: setSitePolicy
-title: Establecer la política del sitio
+title: Fijar quién firma y qué se conserva
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-007 Establecer la política del sitio — implementación
+# UC-007 Fijar quién firma y qué se conserva — implementación
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,15 +19,18 @@ Diseño: [README](../../../design/use-cases/setSitePolicy/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `settings.php` | ajuste de administración | `settings.php` | sí |
-| `fallback_grader_setting` | ajuste de administración | `classes/local/config/fallback_grader_setting.php` | sí |
-| `search_graders` | servicio web | `classes/external/search_graders.php` | sí |
-| `grader_search` | servicio | `classes/local/config/grader_search.php` | sí |
-| `teacher_source` | servicio | `classes/local/grading/teacher_source.php` | sí |
+| `settings.php` | página de ajustes | `settings.php:44` | sí |
+| `fallback_grader_setting` | ajuste | `classes/local/config/fallback_grader_setting.php:46` | sí |
+| `search_graders::execute` | servicio web | `classes/external/search_graders.php:77` | sí |
+| `grader_search::search` | método | `classes/local/config/grader_search.php:57` | sí |
+| `notify_failures::setting_changed` | método | `classes/task/notify_failures.php:115` | sí |
+| `local_autograder/grader_search` | script | `amd/src/grader_search.js:41` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Quién es elegido para firmar, con los roles y el desempate del sitio | RN-004, RN-016 | `tests/local/grader_picker_test.php` |
-| El calificador de reserva se busca mientras se escribe el nombre y se guarda | flujo principal | `tests/behat/pages.feature` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| El calificador de reserva firma en un curso sin nadie | RN-004 | `tests/local/grader_picker_test.php:99` | pasa |
+| Entre dos docentes posibles se elige de forma predecible | flujo principal | `tests/local/grader_picker_test.php:279` | pasa |
+| Activar el resumen deja fuera los fallos anteriores | A3 | `tests/task/notify_failures_test.php:151` | pasa |
+| Sin prueba automática | A1, A2 |  | sin ejecutar |

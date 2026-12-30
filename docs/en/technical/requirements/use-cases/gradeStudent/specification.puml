@@ -2,27 +2,35 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "gradeStudent" as gradeStudent {
-  state " " as Waiting
-  state " " as Checking
-  state " " as Picking
-  state " " as Writing
-  state " " as Settled
-
-  [*] --> Waiting : A decision is pending with its time
-  Waiting --> Checking : The task of the decision runs
-  Checking --> Settled : System cancels it, for instance a teacher graded first
-  Checking --> Waiting : System moves it, for instance an extension arrived
-  Checking --> Picking : Everything holds at the time of the grade
-  Picking --> Writing : System chooses the teacher, or the fallback grader
-  Picking --> Settled : System fails it, there is nobody to grade as
-  Writing --> Settled : System saves the grade through the activity, or fails it
-  Settled --> [*] : System keeps the record in the log
-
-  note on link
-    System: checks again, chooses, writes, records
-  end note
+  state "Reading everything again" as Checking
+  state still <<choice>>
+  state "Choosing who signs" as Choosing
+  state someone <<choice>>
+  state "Writing the grade" as Writing
+  state written <<choice>>
+  state "Student graded" as Graded
+  state "Decision closed or moved" as Closed
+  state "Decision failed" as Failed
+  [*] -down[bold]-> Checking : Scheduler: starts the task
+  Checking -down[bold]-> still
+  still -right[dashed]-> Closed : [no longer applies] A1
+  still -right[dashed]-> Closed : [graded by a teacher] A2
+  still -right[dashed]-> Closed : [date moved] A3
+  still -down[bold]-> Choosing : [due]
+  Choosing -down[bold]-> someone
+  someone -right[dashed]-> Failed : error: [nobody] A4
+  someone -down[bold]-> Writing : [a grader]
+  Writing -down[bold]-> written
+  written -right[dashed]-> Failed : error: [refused twice] A5
+  written -down[bold]-> Graded : [written]
+  Graded -down[bold]-> [*]
+  Closed -down-> [*]
+  Failed -down-> [*]
 }
 
 @enduml

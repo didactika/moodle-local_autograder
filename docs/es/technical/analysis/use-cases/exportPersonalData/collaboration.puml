@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Administrador" as actor1
+
+package "Datos del sitio" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ExportPersonalDataView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ExportPersonalDataController" as ExportPersonalDataController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Decisión" as Decision
+    entity "Registro de calificación" as GradeLog
+    entity "Configuración" as Configuration
+    entity "Exclusión" as OptOut
+  }
+}
+
+actor1 -down-> view : 1: aprueba la solicitud
+view -down-> ExportPersonalDataController : 2: exportPersonalData(person)
+ExportPersonalDataController -down-> Decision : 3: findByPerson(person)
+ExportPersonalDataController -down-> GradeLog : 4: findByPerson(person)
+ExportPersonalDataController -down-> Configuration : 5: findByPerson(person)
+ExportPersonalDataController -down-> OptOut : 6: findByPerson(person)
+
+@enduml

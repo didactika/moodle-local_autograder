@@ -1,0 +1,26 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Scheduler" as A_Scheduler
+actor "System" as A_System
+
+rectangle "local_autograder" {
+  package "Grading" {
+    usecase "Grade a student when the date arrives" as UC_gradeStudent
+    usecase "Reconsider a decision after a change" as UC_reconsiderDecision
+    usecase "Requeue the grades that lost their task" as UC_requeueLostGrades
+  }
+}
+
+A_Scheduler --> UC_gradeStudent
+A_System --> UC_reconsiderDecision
+A_Scheduler --> UC_requeueLostGrades
+
+legend
+  Not drawn: 12 use cases of other packages
+end legend
+
+@enduml

@@ -1,12 +1,7 @@
 @startsalt
-{
-  {* Preferences | Autograder }
-  ==
-  Autograder
-  --
-  {
-    [ ] Do not record grades in my name
-    [Save changes]
-  }
+{+
+  <b>Preferencias de Autograder</b>
+  [X] No registrar nunca calificaciones automáticas a mi nombre
+  {[Guardar cambios]}
 }
 @endsalt

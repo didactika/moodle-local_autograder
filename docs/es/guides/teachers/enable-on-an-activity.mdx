@@ -1,0 +1,39 @@
+---
+title: Activar Autograder en una actividad
+summary: Activa Autograder, elige la calificación y cuánto esperar, y cámbialo después.
+order: 10
+---
+
+Esta página es para docentes. Necesitas `local/autograder:configure` en la actividad, que los profesores con edición tienen por defecto, y una actividad con calificación cuyo tipo [permita](page:guides/administrators/choose-activity-types) el sitio.
+
+<Steps>
+1. Abre los ajustes de la actividad y despliega la sección **Autograder**.
+2. Marca **Activar Autograder**.
+3. Rellena **Calificación a asignar**.
+4. Fija el tiempo de espera en **Días**, **Horas** y **Minutos**. Con todo a 0, la calificación vence en la propia fecha de cierre.
+5. Guarda los ajustes.
+</Steps>
+
+<Screenshot src="asset:lg-activity-form.webp" alt="La sección Autograder en los ajustes de una tarea, con el interruptor, la calificación a asignar y el tiempo de espera" caption="La sección Autograder de una tarea." url="/course/modedit.php" width={820} height={410} />
+
+Los estudiantes que ya hicieron la actividad se deciden la próxima vez que se ejecuta el cron.
+
+## La calificación a asignar
+
+| La actividad se califica con | Qué eliges |
+|---|---|
+| Puntos | Un número de 0 al máximo de la actividad |
+| Una escala | Un elemento de la escala |
+| Una rúbrica | Un nivel en cada criterio, en [una página aparte](page:guides/teachers/rubrics-and-marking-guides) |
+| Una guía de evaluación | Una puntuación en cada criterio, en [una página aparte](page:guides/teachers/rubrics-and-marking-guides) |
+
+## Cuando se guarda desactivado
+
+Moodle guarda los ajustes de la actividad, pero Autograder queda desactivado y un mensaje dice por qué:
+
+- La rúbrica o la guía de evaluación no tiene un resultado elegido. Elígelo y activa Autograder.
+- El tipo se sigue por la finalización, como las lecciones y los talleres, y no hay ninguna condición que el estudiante pueda cumplir sin una calificación. Añade una, como ver la actividad o marcarla como hecha.
+
+## Cambiarlo después
+
+Una calificación o un tiempo de espera nuevos se aplican a los estudiantes que esperan. Al desmarcar **Activar Autograder** se cancelan sus calificaciones. Las calificaciones ya puestas se quedan como están.

@@ -1,36 +1,27 @@
 ---
-title: Who the grade is attributed to
+title: Who signs the grade
 summary: How Autograder chooses the teacher in whose name each grade is recorded.
 order: 20
 ---
 
-Autograder never records a grade as itself or as a site administrator. It chooses one of the teachers of the student, and the grade appears under that teacher's name in the activity, in the gradebook and in the grade history.
+Autograder never signs as itself or as a site administrator. The grade carries the name of a teacher of the student in the activity, in the gradebook and in the grade history.
 
 ## How the teacher is chosen
 
-<Steps>
-1. **Course teachers.** Users with a teaching role assigned in the course and an active enrolment in it. The site setting **Teaching roles** decides whether every role that can grade counts or only the selected roles.
-2. **Permission to grade.** Only teachers who can grade the activity and can see the student in it. In an activity with separate groups, a teacher without access to all groups can only grade the students of their own groups.
-3. **Group match.** The teacher who shares the most groups with the student is preferred. If no teacher shares a group, a teacher with no group is chosen, and failing that, any remaining teacher. In a course with separate groups and a default grouping, only the groups of that grouping are considered.
-4. **Tie-break.** If several teachers are equally suitable, the one with the lowest user ID or the one who accessed the course most recently is chosen, depending on the site setting **Teacher selection**.
-</Steps>
+1. **The teachers of the course.** Those with a teaching role in the course itself, not in its category, and an active enrolment.
+2. **Those who can grade the student.** They have the capability to grade the activity and, with separate groups, share a group with the student or can access all groups.
+3. **The closest one.** The teacher who shares the most groups with the student. If nobody shares one, a teacher in no group; if there is none, any of the rest.
+4. **The tie.** Between equals, the one with the lowest user ID or the one who opened the course last, as the site says in **Teacher selection**.
 
-Teachers who chose not to have grades recorded in their name are left out, when the site allows that choice. See [Teacher opt-out](page:guides/teacher-opt-out).
+A teacher who [asked not to sign](page:guides/teachers/teacher-opt-out) is left out, if the site offers that choice.
 
-## When no teacher qualifies
+## When no teacher can sign
 
-The grade is attributed to the **fallback grader** of the site. If no fallback grader is set, the student is not graded and the failure is recorded: the student appears as **Failed** in the report, with the reason.
+The **fallback grader** of the site signs. They also sign when Moodle refuses the grade of the chosen teacher. Without a fallback grader, the student is not graded and the failure is recorded with its reason.
 
 > [!WARNING]
-> Unlike the teachers, the fallback grader is not checked against each activity. Choose someone who is allowed to grade wherever Autograder is used.
+> Autograder does not check that the fallback grader can grade each activity. Choose someone who can grade wherever Autograder is used.
 
-## Which capability decides who can grade
+## Which capability it asks for
 
-Autograder does not add a capability to decide who a grade can be attributed to. It uses the grading capability of the activity itself.
-
-| Activity | Capability |
-|---|---|
-| Assignment | `mod/assign:grade` |
-| Forum | `mod/forum:grade` |
-| Quiz | `mod/quiz:grade` |
-| Any other type | `moodle/grade:edit` |
+The one of the activity, `mod/<type>:grade`, such as `mod/assign:grade`. For a type that does not have it, `moodle/grade:edit`.

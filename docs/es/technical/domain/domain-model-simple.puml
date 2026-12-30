@@ -1,17 +1,29 @@
 @startuml
 !theme plain
+skinparam linetype polyline
 hide empty members
 hide circle
-skinparam linetype polyline
+skinparam nodesep 45
+skinparam ranksep 60
 top to bottom direction
 
-class Configuration
-class Decision
-class Student
-class Grader
+class "Decisión" as Decision
+class "Configuración" as Configuration
+class "Estudiante" as Student
+class "Docente calificador" as Grader
+class "Registro de calificación" as GradeLog
+class "Fecha de vencimiento" as DueDate
+class "Tipo de actividad" as ActivityType
+class "Política del sitio" as SitePolicy
+class "Exclusión" as OptOut
 
-Configuration "1" -down- "0..*" Decision
-Student "1" -down- "0..*" Decision
-Grader "0..1" -down- "0..*" Decision
+Configuration "1" -up- "0..*" Decision : planifica
+Student "1" -up- "0..*" Decision : es calificado por
+Grader "0..1" -up- "0..*" Decision : firma
+Decision "1" o-down- "0..*" GradeLog : registra
+Decision "1" *-down- "1" DueDate : vence en
+ActivityType "1" .up.> "0..*" Configuration : permite
+SitePolicy "1" .up.> "0..*" Grader : elige
+OptOut "0..1" .up.> "1" Grader : excluye
 
 @enduml

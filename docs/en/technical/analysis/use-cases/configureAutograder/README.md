@@ -1,13 +1,13 @@
 ---
 id: UC-001
 name: configureAutograder
-title: Configure Autograder in an activity
+title: Turn Autograder on in an activity
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-001 Configure Autograder in an activity — analysis realization
+# UC-001 Turn Autograder on in an activity — analysis realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,16 +19,22 @@ Requirements: [README](../../../requirements/use-cases/configureAutograder/READM
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Activity form | boundary | Collects the grade and the time to wait. |
-| Form section | control | Validates and saves the section. |
-| Configuration store | control | Inserts or updates the configuration. |
-| Decision planner | control | Plans the decisions of the activity. |
-| Configuration | entity | The settings of the activity. |
+| ConfigureAutograderView | boundary | The page that the actor uses. |
+| ConfigurationController | control | Checks and saves the settings of an activity. |
+| DueDateController | control | Tells whether the student did the activity and when the grade is due. |
+| DecisionController | control | The only one that creates, moves and settles decisions. |
+| Configuration | entity | The settings of Autograder in one activity: whether it is on, the grade to assign and the time to wait. |
+| Decision | entity | What Autograder has decided for one student in one activity: wait, grade, cancel or fail. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | The view shows the errors that `checkSettings` returns. |
+| A2 | `saveConfiguration` with the switch off. |
+| A3 | `canTellWhenDone` returns false. |
+| A4 | `cancelPending` in place of `decideStudents`. |
 
 ## Collaboration
 
 ![Collaboration](./collaboration.svg)
-
-## Notes
-
-The section is added to every activity form through the form hooks of Moodle and is saved after the activity itself.

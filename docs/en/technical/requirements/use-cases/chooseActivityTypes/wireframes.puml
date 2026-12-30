@@ -1,15 +1,13 @@
 @startsalt
-{
-  {* Local plugins | Autograder | Activity types }
-  ==
-  Activity types
-  --
+{+
+  <b>Activity types</b>
+  {[All 5] | [On 3] | [Off 2]}
   {#
-    Assignment | [X]
-    Forum | [X]
-    Quiz | [X]
-    Lesson | [ ]
-    SCORM package | [ ]
+    Name | What Autograder reads | Autograder
+    Assignment | Reads the hand-ins of students | [X]
+    Forum | Reads the posts of students | [X]
+    Workshop | Follows the completion of the activity | [ ]
   }
+  5 activity types
 }
 @endsalt

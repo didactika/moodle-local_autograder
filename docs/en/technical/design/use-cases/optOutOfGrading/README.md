@@ -1,13 +1,13 @@
 ---
 id: UC-006
 name: optOutOfGrading
-title: Opt out of having grades recorded in my name
+title: Ask not to sign automatic grades
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-006 Opt out of having grades recorded in my name — design realization
+# UC-006 Ask not to sign automatic grades — design realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,11 +19,10 @@ Analysis: [README](../../../analysis/use-cases/optOutOfGrading/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `optout.php` | page | `optout.php` |
-| `optout_form` | form | `classes/form/optout_form.php` |
-| `local_autograder_extend_navigation_user_settings` | hook | `lib.php:76` |
-| `local_autograder_user_preferences` | hook | `lib.php:99` |
-| `grader_picker::usable` | service | `classes/local/grading/grader_picker.php:96` |
+| `local_autograder_extend_navigation_user_settings` | callback | `lib.php:76` |
+| `optout.php` | page | `optout.php:36` |
+| `optout_form` | form | `classes/form/optout_form.php:32` |
+| `grader_picker::usable` | method | `classes/local/grading/grader_picker.php:96` |
 
 ## Sequence
 
@@ -33,10 +32,10 @@ Analysis: [README](../../../analysis/use-cases/optOutOfGrading/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `optout.php?userid=` | the user and the option | a redirect with a message | the site does not offer it, no permission over the profile |
+| `optout.php` | `userid`, `optout` | redirect to the preferences | `preference:notoffered`; the capability is missing |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `user_preferences` (`local_autograder_optout`) | update |
+| `user_preferences` (`local_autograder_optout`) | create or update |

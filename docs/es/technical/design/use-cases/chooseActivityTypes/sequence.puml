@@ -2,20 +2,22 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Administrator" as actor
+actor "Administrador" as A
 participant "modules.php" as page
-participant "eligibility" as eligibility
-participant "cancel_module" as task
-database "local_autograder_decision" as table
+participant "eligibility" as el
+participant "catch_up_module /\ncancel_module" as task
 
-actor -> page : flips the switch (modname, enabled, sesskey)
-page -> eligibility : set_module_type_enabled(modname, enabled)
-eligibility -> eligibility : is_module_type_supported(modname)
-alt the type is switched off
-  eligibility -> task : queue the cancellation of its activities
-  task -> table : cancelled, with the reason
+A -> page : modname, enabled, sesskey
+page -> el : set_module_type_enabled()
+el --> page : A2 no cumple
+el -> el : apply_type_switch()
+alt activar
+  el -> task : encola catch_up_module por actividad
+else A1 desactivar
+  el -> task : encola cancel_module por actividad
 end
-page --> actor : redirect with a message
+page --> A : aviso
 
 @enduml

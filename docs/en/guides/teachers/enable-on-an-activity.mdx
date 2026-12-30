@@ -1,0 +1,39 @@
+---
+title: Enable Autograder on an activity
+summary: Turn Autograder on, choose the grade and how long to wait, and change it later.
+order: 10
+---
+
+This page is for teachers. You need `local/autograder:configure` in the activity, which editing teachers have by default, and an activity with a grade whose type the site [allows](page:guides/administrators/choose-activity-types).
+
+<Steps>
+1. Open the settings of the activity and expand the section **Autograder**.
+2. Tick **Enable Autograder**.
+3. Fill in **Grade to assign**.
+4. Set the time to wait in **Days**, **Hours** and **Minutes**. With everything at 0, the grade is due on the close date itself.
+5. Save the settings.
+</Steps>
+
+<Screenshot src="asset:lg-activity-form.webp" alt="The Autograder section in the settings of an assignment, with the switch, the grade to assign and the time to wait" caption="The Autograder section of an assignment." url="/course/modedit.php" width={820} height={410} />
+
+The students who already did the activity are decided the next time cron runs.
+
+## The grade to assign
+
+| The activity is graded with | What you choose |
+|---|---|
+| Points | A number from 0 to the maximum of the activity |
+| A scale | An item of the scale |
+| A rubric | A level in each criterion, on [a page of its own](page:guides/teachers/rubrics-and-marking-guides) |
+| A marking guide | A score in each criterion, on [a page of its own](page:guides/teachers/rubrics-and-marking-guides) |
+
+## When it is saved switched off
+
+Moodle saves the settings of the activity, but Autograder stays off and a message says why:
+
+- The rubric or the marking guide has no result chosen. Choose it and turn Autograder on.
+- The type is followed by completion, such as lessons and workshops, and there is no condition that the student can meet without a grade. Add one, such as viewing the activity or marking it as done.
+
+## Change it later
+
+A new grade or time to wait applies to the students who are waiting. Unticking **Enable Autograder** calls off their grades. The grades already given stay as they are.

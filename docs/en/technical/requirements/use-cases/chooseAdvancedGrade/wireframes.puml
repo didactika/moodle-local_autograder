@@ -1,15 +1,11 @@
 @startsalt
-{
-  {* Activity settings | Autograder | Choose the result }
-  ==
-  Choose the result for Reflection on a learning story
-  --
+{+
+  <b>Levels Autograder marks</b>
+  Fill this in exactly as you would when grading a student.
   {#
-    Criterion | Level or score
-    Argument | Good (4)
-    Evidence | Excellent (5)
-    Presentation | Fair (2)
+    Participation | () None, 0 | (X) Some, 5 | () Full, 10
+    On time | () No, 0 | (X) Yes, 5 | .
   }
-  [Save] | [Cancel]
+  {[Save what Autograder marks] | [Cancel]}
 }
 @endsalt

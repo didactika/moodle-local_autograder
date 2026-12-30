@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Teacher" as A
+participant "Restore of Moodle" as core
+participant "restore_local_autograder_plugin" as plugin
+participant "config_repository" as cfg
+participant "catch_up_module" as task
+
+A -> core : performs the restore
+core -> plugin : process_autograder_config()
+core -> plugin : after_restore_module()
+plugin -> plugin : type allowed and graded? (A1)
+plugin -> plugin : remapped_filling() (A2)
+plugin -> cfg : upsert_for_cm()
+opt on, not A2 or A3
+  plugin -> task : queue
+end
+
+@enduml

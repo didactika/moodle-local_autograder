@@ -1,30 +1,32 @@
 ---
 id: UC-009
 name: requeueLostGrades
-title: Queue again the grades that lost their task
-actor: System
+title: Requeue the grades that lost their task
+actor: Scheduler
 package: Grading
-requirement: RF-009
-includes: 
-extends: 
 status: draft
 origin: code
 sourceOfTruth: code
+requirement: RF-009
+includes:
+extends:
+entryPoints:
+interface: api
 ---
 
-# UC-009 Queue again the grades that lost their task
+# UC-009 Requeue the grades that lost their task
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
-| [Use cases](../../use-case-overview.svg) | **Requirements** | [Analysis](../../../analysis/use-cases/requeueLostGrades/README.md) | [Design](../../../design/use-cases/requeueLostGrades/README.md) | [Implementation](../../../implementation/use-cases/requeueLostGrades/README.md) | [Tests](../../../implementation/use-cases/requeueLostGrades/README.md#tests) |
+| [Use cases](../../../requirements/use-case-overview.svg) | **Requirements** | [Analysis](../../../analysis/use-cases/requeueLostGrades/README.md) | [Design](../../../design/use-cases/requeueLostGrades/README.md) | [Implementation](../../../implementation/use-cases/requeueLostGrades/README.md) | [Tests](../../../implementation/use-cases/requeueLostGrades/README.md#tests) |
 
 ## Use-case information
 
 | Field | Value |
 | --- | --- |
-| Actor | System |
+| Actor | Scheduler |
 | Package | Grading |
-| Goal | Make sure that no decision that is already due stays without a task that will grade it. |
+| Goal | Grade a student even if the task of their decision was lost. |
 | Type | Primary, essential |
 | Level | User goal |
 | Requirement | RF-009 |
@@ -32,44 +34,41 @@ sourceOfTruth: code
 
 ## Context
 
-Each decision has a task for its own moment. A queue emptied by hand, a site moved between servers or a fault can leave a due decision without one. This safety net runs every thirty minutes and, on a healthy site, finds nothing.
+The task runs every 30 minutes.
+
+How it is done: [Troubleshooting](page:guides/troubleshooting).
 
 ## Preconditions
 
-- There are pending decisions.
+- Cron runs.
 
 ## Postconditions
 
-- Success: every due decision without a task has one again.
-- Failure: a batch that is full is continued by the next run.
+- Success: Every decision that is due has a task.
+- Failure: The next run looks again.
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 |  | Runs every thirty minutes and looks for pending decisions that are already due and have no task. |
-| 2 |  | Queues a grading task for each one. |
-| 3 |  | Says how many it queued again and, when the batch was full, that the next run will continue. |
+| 1 | Starts the task. | Finds the pending decisions that are due and have no task. |
+| 2 |  | Queues a new task for each. |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | There are none. | Does nothing. | End |
+| A1 | 1 | There are none. | Ends. | Step 0 |
+| A2 | 2 | There are 500 or more. | Queues 500 and leaves the rest for the next run. | Step 0 |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
-| RN-013 | A pending decision that is due and has no task behind it is queued again; a healthy site finds none. |
-| RN-005 | Everything that matters is checked again when the grade is due. |
+| RN-013 | A pending decision that is due and has lost its task is queued again. |
 
 ## Specification
 
 Behaviour source of truth: [specification.puml](./specification.puml)
 
 ![Specification](./specification.svg)
-
-## Wireframes
-
-![Wireframes](./wireframes.svg)

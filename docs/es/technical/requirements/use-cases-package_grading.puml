@@ -1,0 +1,26 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Planificador" as A_Scheduler
+actor "Sistema" as A_System
+
+rectangle "local_autograder" {
+  package "Calificación" {
+    usecase "Calificar a un estudiante cuando llega la fecha" as UC_gradeStudent
+    usecase "Reconsiderar una decisión tras un cambio" as UC_reconsiderDecision
+    usecase "Volver a encolar las calificaciones que perdieron su tarea" as UC_requeueLostGrades
+  }
+}
+
+A_Scheduler --> UC_gradeStudent
+A_System --> UC_reconsiderDecision
+A_Scheduler --> UC_requeueLostGrades
+
+legend
+  No dibujados: 12 casos de uso de otros paquetes
+end legend
+
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrador" as A_Administrator
+actor "Docente" as A_Teacher
+
+rectangle "local_autograder" {
+  package "Datos del sitio" {
+    usecase "Incluir la configuración en una copia de seguridad" as UC_backupConfiguration
+    usecase "Exportar los datos de una persona" as UC_exportPersonalData
+    usecase "Borrar los datos de personas" as UC_deletePersonalData
+    usecase "Restaurar una actividad con su configuración" as UC_restoreConfiguration
+  }
+}
+
+A_Teacher --> UC_backupConfiguration
+A_Administrator --> UC_exportPersonalData
+A_Administrator --> UC_deletePersonalData
+A_Teacher --> UC_restoreConfiguration
+
+legend
+  No dibujados: 11 casos de uso de otros paquetes
+end legend
+
+@enduml

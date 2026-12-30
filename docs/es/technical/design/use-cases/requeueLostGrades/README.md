@@ -1,13 +1,13 @@
 ---
 id: UC-009
 name: requeueLostGrades
-title: Poner de nuevo en cola las calificaciones que perdieron su tarea
+title: Volver a encolar las calificaciones que perdieron su tarea
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-009 Poner de nuevo en cola las calificaciones que perdieron su tarea — realización del diseño
+# UC-009 Volver a encolar las calificaciones que perdieron su tarea — realización del diseño
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -20,8 +20,8 @@ Análisis: [README](../../../analysis/use-cases/requeueLostGrades/README.md)
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
 | `reconcile_pending::execute` | tarea | `classes/task/reconcile_pending.php:45` |
-| `decision_repository::orphaned_pending` | servicio | `classes/local/decision/decision_repository.php:172` |
-| `decision_repository::schedule` | servicio | `classes/local/decision/decision_repository.php:362` |
+| `decision_repository::orphaned_pending` | método | `classes/local/decision/decision_repository.php:172` |
+| `decision_repository::schedule` | método | `classes/local/decision/decision_repository.php:362` |
 
 ## Secuencia
 
@@ -31,11 +31,11 @@ Análisis: [README](../../../analysis/use-cases/requeueLostGrades/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `reconcile_pending::execute()` | ninguna | una tarea de calificación en cola por cada huérfana | ninguno |
+| `local_autograder\task\reconcile_pending` | ninguna | una tarea `grade_student` por decisión | ninguno |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_autograder_decision` | lectura |
-| `task_adhoc` | inserción (las tareas de calificación) |
+| `local_autograder_decision` | lectura, cambio |
+| `task_adhoc` | lectura, creación |

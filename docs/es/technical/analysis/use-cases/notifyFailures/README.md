@@ -1,13 +1,13 @@
 ---
 id: UC-008
 name: notifyFailures
-title: Avisar a los docentes de los estudiantes que no se pudieron calificar
+title: Avisar a los docentes de las calificaciones fallidas
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-008 Avisar a los docentes de los estudiantes que no se pudieron calificar — realización del análisis
+# UC-008 Avisar a los docentes de las calificaciones fallidas — realización del análisis
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,15 +19,19 @@ Requisitos: [README](../../../requirements/use-cases/notifyFailures/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Tarea de fallos | control | Encuentra los fallos, los agrupa y envía los resúmenes. |
-| Decisión | entidad | El registro que falló, con su motivo. |
-| Ajuste del sitio | entidad | Si los avisos están activados y el instante de la última ejecución. |
-| Mensaje | frontera | Lo que lee el docente. |
+| Scheduler | frontera | Donde Moodle o el cron lo inicia. |
+| NotifyFailuresController | control | Agrupa los fallos por actividad y por persona, y envía un mensaje a cada una. |
+| Política del sitio | entidad | Los ajustes del sitio: avisos, historial, roles de docente, selección del docente, calificador de reserva y exclusión. |
+| Decisión | entidad | Lo que Autograder ha decidido para un estudiante en una actividad: esperar, calificar, cancelar o fallar. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | El control termina en el acto. |
+| A2 | El control guarda la hora. |
+| A3 | `sendSummary` recorta la lista. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-El resumen va a las personas que pueden actuar, no al docente a cuyo nombre se habría registrado una calificación: una decisión fallida no guarda calificador.

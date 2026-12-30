@@ -1,20 +1,37 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Moodle" as user <<actor>>
-class "Event observer" as observer <<control>>
-class "Decision planner" as planner <<control>>
-class "Decision store" as store <<control>>
-class "Configuration" as config <<entity>>
-class "Decision" as decision <<entity>>
+actor "System" as actor1
 
-user --> observer : 1: event (completion, submission, override, enrolment)
-observer --> config : 2: is Autograder on here?
-observer --> store : 3: ensure(student, activity)
-store --> planner : 4: plan from live data
-store --> decision : 5: create, move or call off
+package "Grading" as pkg {
+  rectangle "Incoming" <<externalLayer>> {
+    boundary "System" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DecisionController" as DecisionController
+    control "DueDateController" as DueDateController
+    control "GradeLogController" as GradeLogController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Configuration" as Configuration
+    entity "DueDate" as DueDate
+    entity "Decision" as Decision
+    entity "GradeLog" as GradeLog
+  }
+}
+
+actor1 -down-> view : 1: event
+view -down-> DecisionController : 2: reconsider(activity, student)
+DecisionController -down-> Configuration : 3: isEnabled(activity)
+DecisionController -right-> DueDateController : 4: planDate(activity, student) : date
+DueDateController -down-> DueDate : 5: calculate(overrides, closeDate)
+DecisionController -down-> Decision : 6: move(date)
+DecisionController -down-> Decision : 7: releaseGrade()
+DecisionController -left-> GradeLogController : 8: recordOutcome(decision)
+GradeLogController -down-> GradeLog : 9: create(outcome)
 
 @enduml

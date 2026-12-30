@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "restoreConfiguration" as restoreConfiguration {
+  state "Actividad creada" as Created
+  state allowed <<choice>>
+  state "Adaptando la rúbrica o la guía" as Mapping
+  state usable <<choice>>
+  state "Restaurada con Autograder activado" as On
+  state "Restaurada con Autograder desactivado" as Off
+  [*] -down[bold]-> Created : Docente: ejecuta la restauración
+  Created -down[bold]-> allowed
+  allowed -right[dashed]-> [*] : [tipo desactivado o sin nota] A1
+  allowed -down[bold]-> Mapping : [permitido]
+  Mapping -down[bold]-> usable
+  usable -right[dashed]-> Off : [el resultado no coincide] A2
+  usable -right[dashed]-> Off : [estaba desactivado] A3
+  usable -down[bold]-> On : [puede calificar]
+  On -down[bold]-> [*] : estudiantes decididos de nuevo
+  Off -down-> [*]
+}
+
+@enduml

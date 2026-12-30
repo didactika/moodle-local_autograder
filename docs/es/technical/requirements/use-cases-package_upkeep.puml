@@ -1,0 +1,26 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Planificador" as A_Scheduler
+actor "Sistema" as A_System
+
+rectangle "local_autograder" {
+  package "Mantenimiento" {
+    usecase "Avisar a los docentes de las calificaciones fallidas" as UC_notifyFailures
+    usecase "Borrar el historial antiguo" as UC_purgeHistory
+    usecase "Borrar lo que ya no pertenece a nada" as UC_deleteObsoleteData
+  }
+}
+
+A_Scheduler --> UC_notifyFailures
+A_Scheduler --> UC_purgeHistory
+A_System --> UC_deleteObsoleteData
+
+legend
+  No dibujados: 12 casos de uso de otros paquetes
+end legend
+
+@enduml

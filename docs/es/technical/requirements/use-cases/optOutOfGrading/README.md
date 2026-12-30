@@ -1,70 +1,72 @@
 ---
 id: UC-006
 name: optOutOfGrading
-title: Excluirme de que se registren calificaciones a mi nombre
+title: Pedir no firmar calificaciones automáticas
 actor: Teacher
-package: Configuration
-requirement: RF-007
-includes: 
-extends: 
+package: Site
 status: draft
 origin: code
 sourceOfTruth: code
+requirement: RF-007
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
-# UC-006 Excluirme de que se registren calificaciones a mi nombre
+# UC-006 Pedir no firmar calificaciones automáticas
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
-| [Casos de uso](../../use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/optOutOfGrading/README.md) | [Diseño](../../../design/use-cases/optOutOfGrading/README.md) | [Implementación](../../../implementation/use-cases/optOutOfGrading/README.md) | [Pruebas](../../../implementation/use-cases/optOutOfGrading/README.md#pruebas) |
+| [Casos de uso](../../../requirements/use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/optOutOfGrading/README.md) | [Diseño](../../../design/use-cases/optOutOfGrading/README.md) | [Implementación](../../../implementation/use-cases/optOutOfGrading/README.md) | [Pruebas](../../../implementation/use-cases/optOutOfGrading/README.md#pruebas) |
 
 ## Información del caso de uso
 
 | Campo | Valor |
 | --- | --- |
 | Actor | Docente |
-| Paquete | Configuration |
-| Objetivo | Pedir que Autograder no registre nunca una calificación a nombre del usuario. |
+| Paquete | Ajustes del sitio |
+| Objetivo | Mantener el nombre del docente fuera de las calificaciones automáticas. |
 | Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
 | Requisito | RF-007 |
-| Entidades del dominio | OptOut, Grader, SitePolicy |
+| Entidades del dominio | Exclusión, Política del sitio, Docente calificador |
 
 ## Contexto
 
-Autograder registra cada calificación a nombre de un docente del estudiante. Un docente que no desea firmar calificaciones dadas por Autograder puede indicarlo en sus preferencias, cuando el sitio lo ofrece.
+Las preferencias del usuario tienen la página **Preferencias de Autograder** mientras el sitio ofrezca la exclusión.
+
+Cómo se hace: [Mantener tu nombre fuera de las calificaciones automáticas](page:guides/teachers/teacher-opt-out).
 
 ## Precondiciones
 
-- El sitio permite la exclusión.
-- El usuario puede editar su propio perfil, o el del usuario indicado, con `moodle/user:editownprofile` o `moodle/user:editprofile`.
+- El sitio tiene activado **Permitir que los docentes se excluyan**.
 
 ## Postcondiciones
 
-- Éxito: la preferencia queda guardada y el usuario deja de ser elegido para firmar calificaciones.
-- Fallo: la página se rechaza y la preferencia queda como estaba.
+- Éxito: Las siguientes calificaciones las firma otro docente.
+- Fallo: La preferencia queda como estaba.
 
 ## Flujo principal
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Abre **Autograder** desde las preferencias del usuario. | Comprueba los permisos y que el sitio ofrece la preferencia, y muestra el formulario con el valor actual. |
-| 2 | Marca o desmarca la opción y guarda. | Almacena la preferencia y vuelve a las preferencias con un mensaje. |
-| 3 |  | A partir de ese momento, deja al usuario fuera de los docentes que pueden firmar una calificación, mientras el sitio permita la exclusión. |
+| 1 | Abre **Preferencias de Autograder**. | Muestra la casilla con su valor. |
+| 2 | Marca **No registrar nunca calificaciones automáticas a mi nombre** y guarda. | Guarda la preferencia y vuelve a las preferencias del usuario. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | El sitio no ofrece la preferencia. | Rechaza la página con un mensaje, aunque se escriba su dirección. | Fin |
-| A2 | 1 | El usuario no tiene permiso sobre ese perfil. | Rechaza la página. | Fin |
-| A3 | 2 | El usuario cancela. | Vuelve a las preferencias sin guardar. | Fin |
+| A1 | 1 | El sitio no ofrece la exclusión. | Oculta el enlace y rechaza la página. | Paso 0 |
+| A2 | 1 | Es la página de otro usuario. | Pide la capacidad de editar ese perfil. | Paso 2 |
+| A3 | 2 | El docente desmarca la casilla. | Deja que se vuelva a elegir al docente. | Paso 0 |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-011 | Un docente que se excluyó nunca es elegido para firmar una calificación, pero solo mientras el sitio permita la exclusión. |
+| RN-011 | Un docente que se excluyó nunca se elige para firmar, pero solo mientras el sitio ofrezca la exclusión. |
 
 ## Especificación
 

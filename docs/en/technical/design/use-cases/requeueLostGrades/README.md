@@ -1,13 +1,13 @@
 ---
 id: UC-009
 name: requeueLostGrades
-title: Queue again the grades that lost their task
+title: Requeue the grades that lost their task
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-009 Queue again the grades that lost their task — design realization
+# UC-009 Requeue the grades that lost their task — design realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -20,8 +20,8 @@ Analysis: [README](../../../analysis/use-cases/requeueLostGrades/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `reconcile_pending::execute` | task | `classes/task/reconcile_pending.php:45` |
-| `decision_repository::orphaned_pending` | service | `classes/local/decision/decision_repository.php:172` |
-| `decision_repository::schedule` | service | `classes/local/decision/decision_repository.php:362` |
+| `decision_repository::orphaned_pending` | method | `classes/local/decision/decision_repository.php:172` |
+| `decision_repository::schedule` | method | `classes/local/decision/decision_repository.php:362` |
 
 ## Sequence
 
@@ -31,11 +31,11 @@ Analysis: [README](../../../analysis/use-cases/requeueLostGrades/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `reconcile_pending::execute()` | none | a grading task queued for each orphan | none |
+| `local_autograder\task\reconcile_pending` | none | a `grade_student` task for each decision | none |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_autograder_decision` | read |
-| `task_adhoc` | insert (the grading tasks) |
+| `local_autograder_decision` | read, update |
+| `task_adhoc` | read, create |

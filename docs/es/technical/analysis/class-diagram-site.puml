@@ -1,0 +1,33 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Ajustes del sitio" {
+  rectangle "Frontera" <<viewLayer>> {
+    boundary ChooseActivityTypesView
+    boundary OptOutOfGradingView
+    boundary SetSitePolicyView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ActivityTypeController
+    control DecisionController
+    control OptOutController
+    control GraderController
+    control SitePolicyController
+  }
+}
+
+ChooseActivityTypesView --> ActivityTypeController
+ActivityTypeController --> DecisionController
+OptOutOfGradingView --> OptOutController
+SetSitePolicyView --> GraderController
+SetSitePolicyView --> SitePolicyController
+
+legend
+  Sin dibujar: las entidades
+end legend
+
+@enduml

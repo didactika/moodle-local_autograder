@@ -2,24 +2,24 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
 
 state "chooseActivityTypes" as chooseActivityTypes {
-  state " " as List
-  state " " as Saving
-  state " " as Cancelling
-
-  [*] --> List : Administrator opens the activity types
-  List --> Saving : Administrator flips the switch of a type
-  Saving --> List : System keeps the setting
-  Saving --> Cancelling : System saves the type as off
-  Saving --> List : System saves the type as on
-  Cancelling --> List : System cancels the pending grades of that type
-  List --> [*] : Administrator leaves the page
-
-  note on link
-    Administrator: flips a switch
-    System: saves, cancels the grades still pending
-  end note
+  state "Tipos a la vista" as Listed
+  state qualifies <<choice>>
+  state wanted <<choice>>
+  state "Tipo activado" as TypeOn
+  state "Tipo desactivado" as TypeOff
+  [*] -down[bold]-> Listed : Administrador: abre la página
+  Listed -down[bold]-> qualifies : usa un interruptor
+  qualifies -right[dashed]-> [*] : error: [no cumple] A2
+  qualifies -down[bold]-> wanted : [cumple]
+  wanted -down[bold]-> TypeOn : [activar]
+  wanted -down[dashed]-> TypeOff : [desactivar] A1
+  TypeOn -down[bold]-> [*] : estudiantes decididos de nuevo
+  TypeOff -down-> [*] : pendientes canceladas
 }
 
 @enduml

@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrator" as A
+participant "Privacy of Moodle" as core
+participant "provider" as prov
+database "Database" as db
+
+A -> core : approves the request
+core -> prov : get_contexts_for_userid()
+prov --> core : activities, or none (A1)
+core -> prov : export_user_data()
+prov -> db : decisions, log, configurations
+core -> prov : export_user_preferences()
+core --> A : file
+
+@enduml

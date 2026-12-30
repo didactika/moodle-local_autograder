@@ -1,34 +1,50 @@
 ---
-title: Settings
-summary: Every site setting of the plugin, its default and what it does.
-order: 40
+title: Settings and tasks
+summary: Every setting of the site, its default, and the tasks of the plugin.
+order: 10
 ---
 
-The settings are at **Site administration > Plugins > Local plugins > Autograder**. They are organised in two tabs.
-
-<Screenshot src="asset:lg-settings-general.webp" alt="The General tab of the settings of Autograder" caption="The General tab." url="/admin/settings.php?section=local_autograder_settings" />
+The settings are in **Site administration > Plugins > Local plugins > Autograder**, in two tabs.
 
 ## General
 
-| Setting | Default | Description |
+| Setting | Default | What it does |
 |---|---|---|
-| Notify students | Off | Sends students the grading notification of Moodle when an assignment or a forum is graded by Autograder, as a teacher can when grading manually |
-| Notify teachers of grading failures | Off | Sends a weekly summary to the teachers who configure Autograder, listing the students who could not be graded |
-| Keep history for (days) | 120 | Completed decisions and log entries older than this are deleted daily. Enter `0` to keep everything |
+| **Notify students** | Off | Sends the grading notification of Moodle when Autograder grades an assignment or a forum |
+| **Notify teachers of grading failures** | Off | Sends each week, to those who can configure Autograder in the activity, how many students could not be graded and why. It counts from the day it is turned on |
+| **Keep history for (days)** | 120 | Deletes every day the finished decisions and the history that are older. With 0, everything is kept |
 
-The tab also has the link to the [Activity types](page:guides/choose-activity-types) page.
+<Screenshot src="asset:lg-settings-general.webp" alt="The General tab of the settings of Autograder, with the notices and the days to keep the history" caption="The General tab." url="/admin/settings.php?section=local_autograder_settings" width={1440} height={900} />
+
+The tab also has the link to [Activity types](page:guides/administrators/choose-activity-types).
 
 ## Teachers
 
-| Setting | Default | Description |
+[Choose who signs the grades](page:guides/administrators/choose-who-signs) shows how to use them.
+
+| Setting | Default | What it does |
 |---|---|---|
-| Teaching roles | Automatic | **Automatic** includes every role that can grade. **Selected roles only** uses the roles chosen in the next setting |
-| Selected teaching roles | None | Only shown when **Selected roles only** is chosen |
-| Teacher selection | Lowest user ID | How to choose between equally suitable teachers: **Lowest user ID** or **Most recent course access** |
-| Fallback grader | None | The user the grades are attributed to when no teacher qualifies |
-| Allow teachers to opt out | Off | Lets teachers choose not to have grades recorded in their name. While disabled, existing opt-outs are ignored |
+| **Teaching roles** | Automatic: any role that can grade | Which roles count as teachers |
+| **Selected teaching roles** | The roles of the teacher and non-editing teacher archetypes | The roles that count with **Selected roles only** |
+| **Teacher selection** | Lowest user ID | Who signs between teachers equally close to the student |
+| **Fallback grader** | None | Who signs when no teacher can |
+| **Allow teachers to opt out** | Off | Lets each teacher ask not to sign. While it is off, what they asked is not taken into account |
 
-<Screenshot src="asset:lg-settings-teachers.webp" alt="The Teachers tab of the settings of Autograder" caption="The Teachers tab." url="/admin/settings.php?section=local_autograder_settings" />
+## Scheduled tasks
 
-> [!WARNING]
-> Unlike the teachers, the fallback grader is not checked against each activity. Choose someone who is allowed to grade wherever Autograder is used.
+They are in **Site administration > Server > Scheduled tasks**.
+
+| Task | Class | Default schedule | What it does |
+|---|---|---|---|
+| **Requeue Autograder decisions that lost their task** | `local_autograder\task\reconcile_pending` | Every 30 minutes | Queues again the grades that are due and lost their task |
+| **Purge finished Autograder decisions and grading log** | `local_autograder\task\purge_history` | Every day at 3:30 | Deletes the history older than the days to keep |
+| **Notify teachers of students Autograder could not grade** | `local_autograder\task\notify_failures` | Mondays, between 7:00 and 7:59 | Sends the weekly summary, if it is on |
+
+## Ad hoc tasks
+
+| Class | When it runs |
+|---|---|
+| `local_autograder\task\grade_student` | Once for each student who waits, on the date of the grade |
+| `local_autograder\task\catch_up_module` | When Autograder is turned on in an activity, when it is restored and when its course is reset |
+| `local_autograder\task\recalculate_module` | When the dates, the overrides, the groups or the settings of an activity change |
+| `local_autograder\task\cancel_module` | When Autograder is turned off in an activity or in its type |

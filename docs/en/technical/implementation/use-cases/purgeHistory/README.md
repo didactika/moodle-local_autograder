@@ -19,11 +19,15 @@ Design: [README](../../../design/use-cases/purgeHistory/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `purge_history` | task | `classes/task/purge_history.php` | yes |
-| `db/tasks.php` | file | `db/tasks.php` | yes |
+| `purge_history::execute` | task | `classes/task/purge_history.php:42` | yes |
+| `decision_repository::purge_settled_before` | method | `classes/local/decision/decision_repository.php:535` | yes |
+| `grade_log_repository::purge_before` | method | `classes/local/grading/grade_log_repository.php:129` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| The settled decisions older than the date are deleted and the pending ones are not | main flow, RN-009 | `tests/local/decision_repository_test.php` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| The purge spares pending decisions | main flow, RN-009 | `tests/local/decision_repository_test.php:233` | passing |
+| The task deletes only what is finished and old | main flow, RN-009 | `tests/task/purge_history_test.php:32` | passing |
+| A retention of zero keeps everything | A1 | `tests/task/purge_history_test.php:58` | passing |
+| No automated test | A2 |  | not run |

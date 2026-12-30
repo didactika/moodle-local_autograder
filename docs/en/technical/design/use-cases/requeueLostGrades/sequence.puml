@@ -2,18 +2,19 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-participant "Cron" as cron
+participant "Cron" as A
 participant "reconcile_pending" as task
-participant "decision_repository" as store
-database "local_autograder_decision" as table
+participant "decision_repository" as dec
+database "task_adhoc" as db
 
-cron -> task : execute() every 30 minutes
-task -> store : orphaned_pending(now)
-store -> table : pending, due, without a task
-store --> task : the orphans
-loop each orphan
-  task -> store : schedule(decision)
+A -> task : execute()
+task -> dec : orphaned_pending(now)
+dec --> task : A1 none, A2 500 at most
+loop each decision
+  task -> dec : schedule()
+  dec -> db : queue_adhoc_task()
 end
 
 @enduml

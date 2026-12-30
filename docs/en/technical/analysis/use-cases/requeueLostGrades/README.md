@@ -1,13 +1,13 @@
 ---
 id: UC-009
 name: requeueLostGrades
-title: Queue again the grades that lost their task
+title: Requeue the grades that lost their task
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-009 Queue again the grades that lost their task — analysis realization
+# UC-009 Requeue the grades that lost their task — analysis realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,14 +19,17 @@ Requirements: [README](../../../requirements/use-cases/requeueLostGrades/README.
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| Safety-net task | control | Looks for the orphaned decisions and asks to queue them. |
-| Decision store | control | Finds the orphaned decisions and schedules their tasks. |
-| Decision | entity | The pending record that lost its task. |
+| Scheduler | boundary | Where Moodle or the cron starts it. |
+| DecisionController | control | The only one that creates, moves and settles decisions. |
+| Decision | entity | What Autograder has decided for one student in one activity: wait, grade, cancel or fail. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | `findDueWithoutTask` returns nothing. |
+| A2 | `findDueWithoutTask` stops at 500. |
 
 ## Collaboration
 
 ![Collaboration](./collaboration.svg)
-
-## Notes
-
-The grading task that this one queues checks everything again before it writes a grade.

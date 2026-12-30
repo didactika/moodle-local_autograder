@@ -1,16 +1,15 @@
 @startsalt
-{
-  {* General | Grade | Autograder | Completion conditions }
-  ==
-  Autograder
-  --
-  [X] Enable Autograder
+{+
+  <b>Autograder</b>
+  [X] Activar Autograder
   {
-    Grade to assign | "8"
-    Days | "0"
-    Hours | "2"
-    Minutes | "0"
+    Calificación a asignar | "8        "
+    . | Esta actividad se califica sobre 10.
+    Días | "0        "
+    Horas | "2        "
+    Minutos | "0        "
   }
-  [ Save and display ] | [ Cancel ]
+  --
+  {[Guardar cambios y regresar al curso] | [Cancelar]}
 }
 @endsalt

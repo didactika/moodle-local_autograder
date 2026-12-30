@@ -1,13 +1,13 @@
 ---
 id: UC-008
 name: notifyFailures
-title: Tell the teachers which students could not be graded
+title: Report the failed grades to the teachers
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-008 Tell the teachers which students could not be graded — design realization
+# UC-008 Report the failed grades to the teachers — design realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -20,10 +20,9 @@ Analysis: [README](../../../analysis/use-cases/notifyFailures/README.md)
 | Design element | Kind | Code target |
 | --- | --- | --- |
 | `notify_failures::execute` | task | `classes/task/notify_failures.php:61` |
-| `notify_failures::setting_changed` | service | `classes/task/notify_failures.php:115` |
-| `notify_failures::recipients_for` | service | `classes/task/notify_failures.php:216` |
-| `notify_failures::send` | service | `classes/task/notify_failures.php:235` |
-| Message provider `failuredigest` | message | `db/messages.php` |
+| `notify_failures::failures_between` | method | `classes/task/notify_failures.php:132` |
+| `notify_failures::recipients_for` | method | `classes/task/notify_failures.php:216` |
+| `notify_failures::send` | method | `classes/task/notify_failures.php:235` |
 
 ## Sequence
 
@@ -33,7 +32,7 @@ Analysis: [README](../../../analysis/use-cases/notifyFailures/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `notify_failures::execute()` | none | one message per teacher concerned | none: a recipient that cannot be reached is skipped |
+| `local_autograder\task\notify_failures` | `lastnotified` | message `failuredigest`, `lastnotified` | none |
 
 ## Data touched
 
@@ -41,3 +40,4 @@ Analysis: [README](../../../analysis/use-cases/notifyFailures/README.md)
 | --- | --- |
 | `local_autograder_decision` | read |
 | `config_plugins` (`lastnotified`) | update |
+| `notifications` | create, through the messages of Moodle |

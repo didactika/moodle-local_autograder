@@ -1,13 +1,13 @@
 ---
 id: UC-001
 name: configureAutograder
-title: Configurar Autograder en una actividad
+title: Activar Autograder en una actividad
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-001 Configurar Autograder en una actividad — realización del análisis
+# UC-001 Activar Autograder en una actividad — realización del análisis
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,16 +19,22 @@ Requisitos: [README](../../../requirements/use-cases/configureAutograder/README.
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Formulario de la actividad | frontera | Recoge la calificación y el tiempo de espera. |
-| Sección del formulario | control | Valida y guarda la sección. |
-| Almacén de configuración | control | Inserta o actualiza la configuración. |
-| Planificador de decisiones | control | Planifica las decisiones de la actividad. |
-| Configuración | entidad | Los ajustes de la actividad. |
+| ConfigureAutograderView | frontera | La página que usa el actor. |
+| ConfigurationController | control | Comprueba y guarda los ajustes de una actividad. |
+| DueDateController | control | Dice si el estudiante hizo la actividad y cuándo vence la calificación. |
+| DecisionController | control | El único que crea, mueve y cierra decisiones. |
+| Configuración | entidad | Los ajustes de Autograder en una actividad: si está activado, la calificación que asigna y el tiempo de espera. |
+| Decisión | entidad | Lo que Autograder ha decidido para un estudiante en una actividad: esperar, calificar, cancelar o fallar. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | La vista muestra los errores que devuelve `checkSettings`. |
+| A2 | `saveConfiguration` con el interruptor apagado. |
+| A3 | `canTellWhenDone` devuelve falso. |
+| A4 | `cancelPending` en lugar de `decideStudents`. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-La sección se añade a todos los formularios de actividad mediante los ganchos de formulario de Moodle y se guarda después de la propia actividad.

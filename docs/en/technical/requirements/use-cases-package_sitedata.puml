@@ -1,0 +1,28 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrator" as A_Administrator
+actor "Teacher" as A_Teacher
+
+rectangle "local_autograder" {
+  package "SiteData" {
+    usecase "Include the configuration in a backup" as UC_backupConfiguration
+    usecase "Export the data of a person" as UC_exportPersonalData
+    usecase "Delete the data of people" as UC_deletePersonalData
+    usecase "Restore an activity with its configuration" as UC_restoreConfiguration
+  }
+}
+
+A_Teacher --> UC_backupConfiguration
+A_Administrator --> UC_exportPersonalData
+A_Administrator --> UC_deletePersonalData
+A_Teacher --> UC_restoreConfiguration
+
+legend
+  Not drawn: 11 use cases of other packages
+end legend
+
+@enduml

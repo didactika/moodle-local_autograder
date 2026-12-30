@@ -2,23 +2,29 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "reconsiderDecision" as reconsiderDecision {
-  state " " as Event
-  state " " as Looking
-  state " " as Pending
-  state " " as Called
-
-  [*] --> Event : Something changes, such as a submission or an override
-  Event --> Looking : System reacts to the event
-  Looking --> Pending : The student has done the activity, with its time
-  Looking --> Called : The student has not, or a teacher graded, or Autograder is off
-  Pending --> [*] : System schedules the task at the new time
-  Called --> [*] : System calls the decision off
-
-  note on link
-    System: plans again from live data
-  end note
+  state "Cambio recibido" as Received
+  state kind <<choice>>
+  state "Calculando la fecha" as Planning
+  state "Decisión pendiente con su tarea" as Waiting
+  state "Decisión cerrada" as Closed
+  state "Libro de calificaciones devuelto" as Released
+  [*] -down[bold]-> Received : Sistema: anuncia un cambio
+  Received -down[bold]-> kind
+  Received -left[dashed]-> [*] : [desactivado en la actividad] A1
+  kind -right[dashed]-> Closed : [se fue o deshizo] A2
+  kind -right[dashed]-> Closed : [calificó un docente] A3
+  kind -left[dashed]-> Released : [cuestionario con su nota] A4
+  kind -down[bold]-> Planning : [hizo la actividad]
+  kind -down[dashed]-> Planning : [fechas o grupos] A5
+  Planning -down[bold]-> Waiting
+  Closed -down[dashed]-> Waiting : [calificación retirada a tiempo] A3
+  Waiting -down[bold]-> [*]
+  Released -down-> [*]
 }
 
 @enduml

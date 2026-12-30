@@ -1,0 +1,26 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrador" as A_Administrator
+actor "Docente" as A_Teacher
+
+rectangle "local_autograder" {
+  package "Ajustes del sitio" {
+    usecase "Elegir los tipos de actividad" as UC_chooseActivityTypes
+    usecase "Pedir no firmar calificaciones automáticas" as UC_optOutOfGrading
+    usecase "Fijar quién firma y qué se conserva" as UC_setSitePolicy
+  }
+}
+
+A_Administrator --> UC_chooseActivityTypes
+A_Teacher --> UC_optOutOfGrading
+A_Administrator --> UC_setSitePolicy
+
+legend
+  No dibujados: 12 casos de uso de otros paquetes
+end legend
+
+@enduml

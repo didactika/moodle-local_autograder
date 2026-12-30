@@ -2,19 +2,23 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-participant "Cron" as cron
+participant "Cron" as A
 participant "notify_failures" as task
-database "local_autograder_decision" as table
-participant "Moodle messaging" as messaging
+database "Database" as db
+participant "message_send()" as msg
 
-cron -> task : execute()
-task -> task : notifyfailures and lastnotified
-task -> table : the failures between the last run and now
-task -> task : group by activity, find the recipients
-loop each teacher
-  task -> messaging : message_send(failuredigest)
+A -> task : execute()
+task -> task : setting off? (A1)
+task -> task : no lastnotified? (A2)
+task -> db : failures_between()
+loop each activity
+  task -> db : recipients_for()
 end
-task -> task : set lastnotified
+loop each teacher
+  task -> msg : 20 activities and the rest (A3)
+end
+task -> db : lastnotified
 
 @enduml

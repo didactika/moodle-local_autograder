@@ -1,13 +1,13 @@
 ---
 id: UC-009
 name: requeueLostGrades
-title: Poner de nuevo en cola las calificaciones que perdieron su tarea
+title: Volver a encolar las calificaciones que perdieron su tarea
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-009 Poner de nuevo en cola las calificaciones que perdieron su tarea — implementación
+# UC-009 Volver a encolar las calificaciones que perdieron su tarea — implementación
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,11 +19,14 @@ Diseño: [README](../../../design/use-cases/requeueLostGrades/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `reconcile_pending` | tarea | `classes/task/reconcile_pending.php` | sí |
-| `db/tasks.php` | archivo | `db/tasks.php` | sí |
+| `reconcile_pending::execute` | tarea | `classes/task/reconcile_pending.php:45` | sí |
+| `decision_repository::orphaned_pending` | método | `classes/local/decision/decision_repository.php:172` | sí |
+| `decision_repository::schedule` | método | `classes/local/decision/decision_repository.php:362` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Las decisiones huérfanas se encuentran y se ponen de nuevo en cola | flujo principal, RN-013 | `tests/local/decision_repository_test.php` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| Una decisión que perdió su tarea se vuelve a encolar | flujo principal, RN-013 | `tests/task/grade_student_test.php:308` | pasa |
+| Solo se encuentran decisiones vencidas sin tarea | A1 | `tests/local/decision_repository_test.php:211` | pasa |
+| Sin prueba automática | A2 |  | sin ejecutar |

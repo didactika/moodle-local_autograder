@@ -1,0 +1,35 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Data of the site" {
+  rectangle "Boundary" <<viewLayer>> {
+    boundary BackupConfigurationView
+    boundary ExportPersonalDataView
+    boundary DeletePersonalDataView
+    boundary RestoreConfigurationView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control BackupConfigurationController
+    control ExportPersonalDataController
+    control DeletePersonalDataController
+    control ActivityTypeController
+    control DecisionController
+  }
+}
+
+BackupConfigurationView --> BackupConfigurationController
+ExportPersonalDataView --> ExportPersonalDataController
+DeletePersonalDataView --> DeletePersonalDataController
+RestoreConfigurationView --> BackupConfigurationController
+BackupConfigurationController --> ActivityTypeController
+BackupConfigurationController --> DecisionController
+
+legend
+  Not drawn: the entities
+end legend
+
+@enduml

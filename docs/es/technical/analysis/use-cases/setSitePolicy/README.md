@@ -1,13 +1,13 @@
 ---
 id: UC-007
 name: setSitePolicy
-title: Establecer la política del sitio
+title: Fijar quién firma y qué se conserva
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-007 Establecer la política del sitio — realización del análisis
+# UC-007 Fijar quién firma y qué se conserva — realización del análisis
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,15 +19,20 @@ Requisitos: [README](../../../requirements/use-cases/setSitePolicy/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Página de ajustes | frontera | Muestra y valida los ajustes. |
-| Búsqueda de calificadores | control | Encuentra a los usuarios que pueden ser el calificador de reserva. |
-| Selector de docente | control | Aplica la política cuando elige quién firma. |
-| Política del sitio | entidad | Los ajustes almacenados. |
+| SetSitePolicyView | frontera | La página que usa el actor. |
+| GraderController | control | Elige quién firma la calificación de un estudiante. |
+| SitePolicyController | control | Guarda los ajustes del sitio. |
+| Docente calificador | entidad | El docente a cuyo nombre se registra una calificación, o el calificador de reserva del sitio. |
+| Política del sitio | entidad | Los ajustes del sitio: avisos, historial, roles de docente, selección del docente, calificador de reserva y exclusión. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `searchGraders` devuelve los candidatos. |
+| A2 | `saveSettings` devuelve el error. |
+| A3 | `saveSettings` guarda el momento. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-La búsqueda de usuarios es una función de servicio web que solo puede llamar quien puede cambiar los ajustes.

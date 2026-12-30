@@ -1,0 +1,43 @@
+{
+  "kind": "plugin",
+  "slug": "local-autograder",
+  "title": {
+    "en": "Autograder",
+    "es": "Autocalificador"
+  },
+  "summary": {
+    "en": "Grades completed activities that no teacher has graded, on time and in the name of the student's own teacher.",
+    "es": "Califica las actividades completadas que ningún docente ha calificado, a tiempo y a nombre de un docente del propio estudiante."
+  },
+  "directory": {
+    "published": "auto",
+    "url": null
+  },
+  "redirects": {
+    "guides/enable-on-an-activity": "guides/teachers/enable-on-an-activity",
+    "guides/rubrics-and-marking-guides": "guides/teachers/rubrics-and-marking-guides",
+    "guides/review-decisions": "guides/teachers/review-decisions",
+    "guides/teacher-opt-out": "guides/teachers/teacher-opt-out",
+    "guides/choose-activity-types": "guides/administrators/choose-activity-types",
+    "reference/capabilities": "reference/permissions",
+    "reference/privacy-and-backup": "reference/privacy",
+    "reference/scheduled-tasks": "reference/settings"
+  },
+  "standard": {
+    "actors": [
+      "teachers",
+      "administrators"
+    ],
+    "paths": {
+      "getting-started/first-steps": "getting-started/quick-start"
+    },
+    "external": [
+      "technical"
+    ],
+    "brand": "didactika",
+    "languages": [
+      "en",
+      "es"
+    ]
+  }
+}

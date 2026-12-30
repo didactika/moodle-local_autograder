@@ -1,17 +1,27 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "System" as user <<actor>>
-class "Safety-net task" as task <<control>>
-class "Decision store" as store <<control>>
-class "Decision" as decision <<entity>>
+actor "Scheduler" as actor1
 
-user --> task : 1: the task runs
-task --> store : 2: orphaned_pending(now)
-store --> decision : 3: finds the due ones without a task
-task --> store : 4: schedule(decision)
+package "Grading" as pkg {
+  rectangle "Incoming" <<externalLayer>> {
+    boundary "Scheduler" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "DecisionController" as DecisionController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Decision" as Decision
+  }
+}
+
+actor1 -down-> view : 1: every 30 minutes
+view -down-> DecisionController : 2: requeueLostGrades()
+DecisionController -down-> Decision : 3: findDueWithoutTask(limit)
+DecisionController -down-> Decision : 4: schedule()
 
 @enduml

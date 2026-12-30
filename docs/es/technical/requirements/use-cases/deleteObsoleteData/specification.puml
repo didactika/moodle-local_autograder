@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "deleteObsoleteData" as deleteObsoleteData {
+  state what <<choice>>
+  state "Datos de la actividad borrados" as Emptied
+  state "Datos del curso borrados" as CourseGone
+  state "Curso listo para otra edición" as Fresh
+  [*] -down[bold]-> what : Sistema: lo anuncia
+  what -down[bold]-> Emptied : [actividad]
+  what -down[dashed]-> CourseGone : [curso] A1
+  what -down[dashed]-> Fresh : [reinicio] A2
+  Emptied -down[bold]-> [*]
+  CourseGone -down-> [*]
+  Fresh -down-> [*] : estudiantes decididos de nuevo
+}
+
+@enduml

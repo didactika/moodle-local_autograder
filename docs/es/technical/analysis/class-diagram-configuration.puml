@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Configuración" {
+  rectangle "Frontera" <<viewLayer>> {
+    boundary ConfigureAutograderView
+    boundary ChooseAdvancedGradeView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ConfigurationController
+    control DueDateController
+    control DecisionController
+  }
+}
+
+ConfigureAutograderView --> ConfigurationController
+ConfigurationController --> DueDateController
+ConfigurationController --> DecisionController
+ChooseAdvancedGradeView --> ConfigurationController
+
+legend
+  Sin dibujar: las entidades
+end legend
+
+@enduml

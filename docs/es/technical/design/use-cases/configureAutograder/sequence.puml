@@ -2,22 +2,29 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Teacher" as actor
-participant "autograder_section" as section
-participant "config_repository" as repo
-database "local_autograder_config" as table
-participant "decision_repository" as decisions
+actor "Docente" as A
+participant "modedit.php\n(Moodle)" as page
+participant "autograder_section" as sec
+participant "config_repository" as cfg
+participant "catch_up_module /\ncancel_module" as task
+participant "decision_repository" as dec
 
-actor -> section : form data (enabled, grade, time)
-section -> section : validate(data)
-alt the data is not valid
-  section --> actor : error under the field
-else
-  section -> repo : upsert_for_cm(...)
-  repo -> table : insert or update
-  section -> decisions : plan the decisions of the activity
-  section --> actor : saved, or saved off with the reason
+A -> page : ajustes de la actividad
+page -> sec : add_elements()
+A -> page : guardar
+page -> sec : validate()
+sec --> page : A1 errores, A2 enlace al resultado
+page -> sec : save()
+sec -> sec : can_tell_when_done() (A3)
+sec -> cfg : upsert_for_cm()
+alt activado
+  sec -> task : encola catch_up_module
+  task -> dec : ensure() por cada estudiante
+else A2, A3, A4 desactivado
+  sec -> task : encola cancel_module
+  task -> dec : cancel_all_for_cm()
 end
 
 @enduml

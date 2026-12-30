@@ -1,0 +1,26 @@
+---
+title: Elegir quién firma las calificaciones
+summary: Fija quién cuenta como docente, cómo se elige y quién firma cuando nadie puede.
+order: 20
+---
+
+Esta página es para administradores. [Quién firma la calificación](page:concepts/who-the-grade-is-attributed-to) explica cómo se elige un docente para cada estudiante.
+
+<Steps>
+1. Ve a **Administración del sitio > Extensiones > Plugins locales > Autograder** y abre la pestaña **Docentes**.
+2. En **Roles de docente**, deja **Automático: cualquier rol que pueda calificar**, o elige **Solo los roles seleccionados** y márcalos en **Roles de docente seleccionados**.
+3. En **Selección del docente**, elige quién firma entre docentes igual de cercanos al estudiante: **ID de usuario más bajo**, siempre el mismo, o **Acceso más reciente al curso**, el que entró en el curso por última vez.
+4. En **Calificador de reserva**, busca al usuario que firma cuando no puede ningún docente.
+5. Marca **Permitir que los docentes se excluyan** si cada docente puede [pedir no firmar](page:guides/teachers/teacher-opt-out).
+6. Guarda los cambios.
+</Steps>
+
+<Screenshot src="asset:lg-settings-teachers.webp" alt="La pestaña Docentes de los ajustes, con los roles de docente, la selección del docente y el calificador de reserva" caption="La pestaña Docentes." url="/admin/settings.php?section=local_autograder_settings" width={1440} height={900} />
+
+Las siguientes calificaciones siguen las reglas nuevas, también las de los estudiantes que ya esperan.
+
+## El calificador de reserva
+
+- Solo se acepta un usuario con un rol que pueda calificar, y nunca un administrador del sitio.
+- Autograder no comprueba que pueda calificar cada actividad. Elige a alguien que pueda calificar en todos los cursos que lo usen.
+- Sin él, un estudiante al que ningún docente puede calificar no se califica, y el fallo se registra.
