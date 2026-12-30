@@ -19,13 +19,12 @@ Analysis: [README](../../../analysis/use-cases/chooseActivityTypes/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `set_module_type::execute` | service | `classes/external/set_module_type.php:57` |
-| `eligibility::set_module_type_enabled` | service | `classes/local/config/eligibility.php:111` |
-| `eligibility::is_module_type_supported` | service | `classes/local/config/eligibility.php:236` |
-| `eligibility::supported_module_types` | service | `classes/local/config/eligibility.php:211` |
-| `eligibility::withdraw_unsupported_types` | service | `classes/local/config/eligibility.php:182` |
-| Upgrade step | upgrade | `db/upgrade.php` |
-| `cancel_module` task | task | `classes/task/cancel_module.php:41` |
+| `modules.php` | page | `modules.php:35` |
+| `modules_page` | output class | `classes/output/modules_page.php:35` |
+| `Modules` | React component | `js/esm/src/Modules.tsx:35` |
+| `set_module_type::execute` | web service | `classes/external/set_module_type.php:57` |
+| `eligibility::set_module_type_enabled` | method | `classes/local/config/eligibility.php:111` |
+| `eligibility::apply_type_switch` | method | `classes/local/config/eligibility.php:156` |
 
 ## Sequence
 
@@ -35,12 +34,12 @@ Analysis: [README](../../../analysis/use-cases/chooseActivityTypes/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `local_autograder_set_module_type(modname, enabled)` | the type and the new state | the saved state | type that cannot be graded, no capability |
+| `local_autograder_set_module_type` | `modname`, `enabled` | `modname`, `enabled` | `invalid_parameter_exception`; the capability is missing |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `config_plugins` | update (enabled types) |
-| `capabilities` | read (the capability `mod/<type>:grade` of each type) |
-| `local_autograder_decision` | update (cancelled) |
+| `config_plugins` (`enabled_modules`) | update |
+| `task_adhoc` | create |
+| `local_autograder_decision` | create, update |

@@ -2,23 +2,25 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Administrator" as actor
-participant "Modules.tsx" as js
-participant "set_module_type" as service
-participant "eligibility" as eligibility
-participant "cancel_module" as task
-database "local_autograder_decision" as table
+actor "Administrator" as A
+participant "Modules.tsx" as page
+participant "set_module_type" as ws
+participant "eligibility" as el
+participant "catch_up_module /\ncancel_module" as task
 
-actor -> js : flips the switch
-js -> service : modname, enabled
-service -> eligibility : set_module_type_enabled(modname, enabled)
-eligibility -> eligibility : is_module_type_supported(modname)
-alt the type is switched off
-  eligibility -> task : queue the cancellation of its activities
-  task -> table : cancelled, with the reason
+A -> page : uses a switch
+page -> ws : modname, enabled
+ws -> el : set_module_type_enabled()
+el --> ws : A2 does not qualify
+el -> el : apply_type_switch()
+alt on
+  el -> task : queue catch_up_module for each activity
+else A1 off
+  el -> task : queue cancel_module for each activity
 end
-service --> js : the new state
-js --> actor : message; the switch goes back if refused
+ws --> page : modname, enabled
+page --> A : notice, or A3 the switch goes back
 
 @enduml

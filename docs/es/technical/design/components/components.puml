@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 55
+top to bottom direction
+
+package "local_autograder" {
+  component "Páginas y formulario" as pages
+  component "Observadores y tareas" as triggers
+  component "Servicios\nclasses/local" as core
+  component "Copia y privacidad" as data
+  component "Componentes de React\njs/esm/src" as js
+  component "Servicios web\nclasses/external" as ws
+}
+package "Moodle" {
+  component "Eventos y cron" as events
+  component "Libro de calificaciones" as grades
+  component "assign, forum, quiz" as mods
+  database "Base de datos" as db
+}
+
+js -down-> ws
+pages -down-> core
+pages -left-> js
+events -down-> triggers
+triggers -down-> core
+data -down-> core
+ws -down-> core
+core -down-> mods
+core -down-> grades
+core -down-> db
+
+@enduml
